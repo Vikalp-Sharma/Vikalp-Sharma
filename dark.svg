@@ -1,214 +1,388 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 576" width="1200" height="576">
 <defs>
+  <!-- Flowing Multi-Stop Accent Gradient -->
   <linearGradient id="ag" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#38BDF8"><animate attributeName="stop-color" values="#38BDF8;#A78BFA;#34D399;#F472B6;#38BDF8" dur="8s" repeatCount="indefinite"/></stop>
-    <stop offset="50%" stop-color="#A78BFA"><animate attributeName="stop-color" values="#A78BFA;#34D399;#F472B6;#38BDF8;#A78BFA" dur="8s" repeatCount="indefinite"/></stop>
-    <stop offset="100%" stop-color="#34D399"><animate attributeName="stop-color" values="#34D399;#F472B6;#38BDF8;#A78BFA;#34D399" dur="8s" repeatCount="indefinite"/></stop>
+    <stop offset="0%" stop-color="#38BDF8"><animate attributeName="stop-color" values="#38BDF8;#818CF8;#34D399;#F472B6;#38BDF8" dur="7s" repeatCount="indefinite"/></stop>
+    <stop offset="50%" stop-color="#818CF8"><animate attributeName="stop-color" values="#818CF8;#34D399;#F472B6;#38BDF8;#818CF8" dur="7s" repeatCount="indefinite"/></stop>
+    <stop offset="100%" stop-color="#34D399"><animate attributeName="stop-color" values="#34D399;#F472B6;#38BDF8;#818CF8;#34D399" dur="7s" repeatCount="indefinite"/></stop>
   </linearGradient>
-  <radialGradient id="gb" cx="20%" cy="25%" r="45%"><stop offset="0%" stop-color="#0284C7" stop-opacity="0.16"/><stop offset="100%" stop-color="#0284C7" stop-opacity="0"/></radialGradient>
-  <radialGradient id="gp" cx="85%" cy="30%" r="40%"><stop offset="0%" stop-color="#7C3AED" stop-opacity="0.14"/><stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/></radialGradient>
-  <radialGradient id="ge" cx="65%" cy="88%" r="38%"><stop offset="0%" stop-color="#10B981" stop-opacity="0.10"/><stop offset="100%" stop-color="#10B981" stop-opacity="0"/></radialGradient>
+
+  <!-- Traveling Header Energy Beam -->
+  <linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.9"/>
+    <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+  </linearGradient>
+
+  <!-- Soft Aurora Mesh Gradients -->
+  <radialGradient id="gb" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.18"/><stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gp" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7C3AED" stop-opacity="0.15"/><stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/></radialGradient>
+  <radialGradient id="ge" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#10B981" stop-opacity="0.11"/><stop offset="100%" stop-color="#10B981" stop-opacity="0"/></radialGradient>
+
+  <!-- Outer Border Prismatic Shimmer -->
   <linearGradient id="bs" x1="-0.5" y1="0" x2="0.5" y2="0" gradientUnits="objectBoundingBox">
-    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="40%" stop-color="#FFFFFF" stop-opacity="0"/>
-    <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.14"/>
-    <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    <animate attributeName="x1" values="-0.5;1.5" dur="4.5s" repeatCount="indefinite"/>
-    <animate attributeName="x2" values="0.5;2.5" dur="4.5s" repeatCount="indefinite"/>
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+    <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+    <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    <animate attributeName="x1" values="-0.5;1.5" dur="4.2s" repeatCount="indefinite"/>
+    <animate attributeName="x2" values="0.5;2.5" dur="4.2s" repeatCount="indefinite"/>
   </linearGradient>
-  <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.035"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+
+  <!-- Blue Badge Glint -->
+  <linearGradient id="badge_glint" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+  </linearGradient>
+
+  <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.040"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
   <filter id="nf" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="n"/><feColorMatrix type="saturate" values="0" in="n"/></filter>
   <filter id="ds" x="-3%" y="-3%" width="106%" height="108%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06"/></filter>
-  <clipPath id="mc"><rect width="1200" height="440" rx="18"/></clipPath>
-  <clipPath id="tc1"><rect x="76" y="156" height="24"><animate attributeName="width" values="0;200;200;0;0" keyTimes="0;0.050;0.121;0.143;1" dur="28s" repeatCount="indefinite"/></rect></clipPath>
-  <clipPath id="tc2"><rect x="76" y="156" height="24"><animate attributeName="width" values="0;0;175;175;0;0" keyTimes="0;0.143;0.193;0.264;0.286;1" dur="28s" repeatCount="indefinite"/></rect></clipPath>
-  <clipPath id="tc3"><rect x="76" y="156" height="24"><animate attributeName="width" values="0;0;200;200;0;0" keyTimes="0;0.286;0.336;0.407;0.429;1" dur="28s" repeatCount="indefinite"/></rect></clipPath>
-  <clipPath id="tc4"><rect x="76" y="156" height="24"><animate attributeName="width" values="0;0;175;175;0;0" keyTimes="0;0.429;0.479;0.550;0.571;1" dur="28s" repeatCount="indefinite"/></rect></clipPath>
-  <clipPath id="tc5"><rect x="76" y="156" height="24"><animate attributeName="width" values="0;0;192;192;0;0" keyTimes="0;0.571;0.621;0.693;0.714;1" dur="28s" repeatCount="indefinite"/></rect></clipPath>
-  <clipPath id="tc6"><rect x="76" y="156" height="24"><animate attributeName="width" values="0;0;183;183;0;0" keyTimes="0;0.714;0.764;0.836;0.857;1" dur="28s" repeatCount="indefinite"/></rect></clipPath>
-  <clipPath id="tc7"><rect x="76" y="156" height="24"><animate attributeName="width" values="0;0;175;175;0" keyTimes="0;0.857;0.907;0.979;1" dur="28s" repeatCount="indefinite"/></rect></clipPath>
+  <clipPath id="mc"><rect width="1200" height="576" rx="18"/></clipPath>
+  <clipPath id="badge_clip"><rect x="44" y="148" width="214" height="26" rx="13"/></clipPath>
+  <clipPath id="cc1"><rect x="448" y="70" width="712" height="98" rx="12"/></clipPath>
+  <clipPath id="cc2"><rect x="448" y="177" width="712" height="124" rx="12"/></clipPath>
+  <clipPath id="cc3"><rect x="448" y="310" width="712" height="124" rx="12"/></clipPath>
+  <clipPath id="cc4"><rect x="448" y="443" width="712" height="98" rx="12"/></clipPath>
+  <clipPath id="tc1"><rect x="66" y="186" width="170" height="20"><animate attributeName="width" values="170;170;0;0;170" keyTimes="0;0.1100;0.1667;0.9450;1" calcMode="spline" keySplines="0 0 1 1; 0.64 0 0.78 0; 0 0 1 1; 0.22 1 0.36 1" dur="24s" repeatCount="indefinite"/></rect></clipPath>
+  <clipPath id="tc2"><rect x="66" y="186" width="0" height="20"><animate attributeName="width" values="0;0;194;194;0;0" keyTimes="0;0.1667;0.2133;0.2967;0.3333;1" calcMode="spline" keySplines="0 0 1 1; 0.22 1 0.36 1; 0 0 1 1; 0.64 0 0.78 0; 0 0 1 1" dur="24s" repeatCount="indefinite"/></rect></clipPath>
+  <clipPath id="tc3"><rect x="66" y="186" width="0" height="20"><animate attributeName="width" values="0;0;170;170;0;0" keyTimes="0;0.3333;0.3800;0.4633;0.5000;1" calcMode="spline" keySplines="0 0 1 1; 0.22 1 0.36 1; 0 0 1 1; 0.64 0 0.78 0; 0 0 1 1" dur="24s" repeatCount="indefinite"/></rect></clipPath>
+  <clipPath id="tc4"><rect x="66" y="186" width="0" height="20"><animate attributeName="width" values="0;0;186;186;0;0" keyTimes="0;0.5000;0.5467;0.6300;0.6667;1" calcMode="spline" keySplines="0 0 1 1; 0.22 1 0.36 1; 0 0 1 1; 0.64 0 0.78 0; 0 0 1 1" dur="24s" repeatCount="indefinite"/></rect></clipPath>
+  <clipPath id="tc5"><rect x="66" y="186" width="0" height="20"><animate attributeName="width" values="0;0;178;178;0;0" keyTimes="0;0.6667;0.7133;0.7967;0.8333;1" calcMode="spline" keySplines="0 0 1 1; 0.22 1 0.36 1; 0 0 1 1; 0.64 0 0.78 0; 0 0 1 1" dur="24s" repeatCount="indefinite"/></rect></clipPath>
+  <clipPath id="tc6"><rect x="66" y="186" width="0" height="20"><animate attributeName="width" values="0;0;170;170;0;0" keyTimes="0;0.8333;0.8800;0.9633;0.9400;1" calcMode="spline" keySplines="0 0 1 1; 0.22 1 0.36 1; 0 0 1 1; 0.64 0 0.78 0; 0 0 1 1" dur="24s" repeatCount="indefinite"/></rect></clipPath>
 </defs>
 
-<rect width="1200" height="440" rx="18" fill="#030712"/>
+<!-- Background Canvas & Drifting Aurora -->
+<rect width="1200" height="576" rx="18" fill="#030712"/>
 <g clip-path="url(#mc)">
-  <ellipse cx="220" cy="140" rx="340" ry="220" fill="url(#gb)"><animate attributeName="cx" values="220;290;220" dur="18s" repeatCount="indefinite"/></ellipse>
-  <ellipse cx="960" cy="160" rx="300" ry="210" fill="url(#gp)"><animate attributeName="cx" values="960;880;960" dur="21s" repeatCount="indefinite"/></ellipse>
-  <ellipse cx="660" cy="410" rx="280" ry="170" fill="url(#ge)"><animate attributeName="cx" values="660;740;660" dur="16s" repeatCount="indefinite"/></ellipse>
+  <ellipse cx="220" cy="140" rx="340" ry="220" fill="url(#gb)">
+    <animate attributeName="cx" values="200;310;240;200" dur="18s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="130;190;110;130" dur="14s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="960" cy="190" rx="320" ry="230" fill="url(#gp)">
+    <animate attributeName="cx" values="980;860;950;980" dur="21s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="180;255;160;180" dur="17s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="660" cy="480" rx="300" ry="180" fill="url(#ge)">
+    <animate attributeName="cx" values="620;740;660;620" dur="16s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="490;420;500;490" dur="19s" repeatCount="indefinite"/>
+  </ellipse>
 </g>
-<rect width="1200" height="440" rx="18" filter="url(#nf)" opacity="0.022" clip-path="url(#mc)"/>
+<rect width="1200" height="576" rx="18" filter="url(#nf)" opacity="0.020" clip-path="url(#mc)"/>
 
 <g clip-path="url(#mc)">
-  <!-- Terminal Container -->
-  <rect x="20" y="20" width="1160" height="400" rx="14" fill="#0F172A" fill-opacity="0.62"/>
-  <rect x="20" y="20" width="1160" height="400" rx="14" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="0.8"/>
+  <!-- Main Terminal Container -->
+  <rect x="20" y="18" width="1160" height="540" rx="14" fill="#0B1120" fill-opacity="0.80"/>
+  <rect x="20" y="18" width="1160" height="540" rx="14" fill="none" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.85"/>
 
   <!-- Window Titlebar -->
-  <rect x="20" y="20" width="1160" height="36" rx="14" fill="#0F172A" fill-opacity="0.45"/>
-  <rect x="20" y="42" width="1160" height="14" fill="#0F172A" fill-opacity="0.45"/>
-  <line x1="20" y1="56" x2="1180" y2="56" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="0.6"/>
-  <circle cx="44" cy="38" r="5" fill="#FF5F57" fill-opacity="0.85"/><circle cx="62" cy="38" r="5" fill="#FEBC2E" fill-opacity="0.85"/><circle cx="80" cy="38" r="5" fill="#28C840" fill-opacity="0.85"/>
-  <text x="600" y="42" text-anchor="middle" fill="#94A3B8" font-family="Consolas,'Courier New',monospace" font-size="11.5">vikalp@cloudtale: ~</text>
+  <rect x="20" y="18" width="1160" height="36" rx="14" fill="#0F172A" fill-opacity="0.70"/>
+  <rect x="20" y="40" width="1160" height="14" fill="#0F172A" fill-opacity="0.70"/>
+  <line x1="20" y1="54" x2="1180" y2="54" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
 
-  <!-- Status Pill on Titlebar -->
-  <rect x="972" y="27" width="190" height="22" rx="11" fill="#0B1222" fill-opacity="0.85" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="0.6"/>
-  <circle cx="987" cy="38" r="3.5" fill="#10B981"><animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/></circle>
-  <text x="998" y="41.5" fill="#CBD5E1" font-family="Consolas,'Courier New',monospace" font-size="10">RESEARCHER @ CLOUDTALE</text>
+  <!-- Traveling Light Beam along Titlebar Divider -->
+  <rect x="-180" y="53.2" width="180" height="1.6" fill="url(#beam)" clip-path="url(#mc)">
+    <animate attributeName="x" values="-180;1220" dur="5.2s" repeatCount="indefinite"/>
+  </rect>
 
-  <!-- Left Identity Column -->
-  <text x="54" y="92" fill="#94A3B8" font-family="'Segoe UI',Arial,sans-serif" font-size="14">Hi 👋</text>
-  <text x="54" y="130" fill="#F8FAFC" font-family="'Segoe UI',Arial,sans-serif" font-size="30" font-weight="700">I'm Vikalp Sharma</text>
-  <rect x="54" y="140" width="210" height="2.5" rx="1.2" fill="url(#ag)" opacity="0.9"/>
+  <circle cx="44" cy="36" r="5" fill="#FF5F57" fill-opacity="0.88"/><circle cx="62" cy="36" r="5" fill="#FEBC2E" fill-opacity="0.88"/><circle cx="80" cy="36" r="5" fill="#28C840" fill-opacity="0.88"/>
+  <text x="600" y="40" text-anchor="middle" fill="#94A3B8" font-family="Consolas,'Courier New',monospace" font-size="11.8" font-weight="600">vikalp@smxf: ~</text>
 
-  <!-- Prompt & Typed Capabilities -->
-  <text x="56" y="172" fill="#64748B" font-family="Consolas,'Courier New',monospace" font-size="14" opacity="0.85">&gt;</text>
-  <rect x="76" y="160" width="8" height="14" fill="#22D3EE" fill-opacity="0.5"><animate attributeName="fill-opacity" values="0.6;0;0.6" dur="1s" repeatCount="indefinite"/></rect>
-<g clip-path="url(#tc1)"><text x="76" y="172" fill="url(#ag)" font-family="Consolas,'Courier New',monospace" font-size="14" font-weight="600">Researcher at CloudTale</text><rect x="278" y="159" width="2" height="15" fill="#22D3EE"><animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/></rect></g>
-<g clip-path="url(#tc2)"><text x="76" y="172" fill="url(#ag)" font-family="Consolas,'Courier New',monospace" font-size="14" font-weight="600">AI &amp; Prompt Engineer</text><rect x="253" y="159" width="2" height="15" fill="#22D3EE"><animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/></rect></g>
-<g clip-path="url(#tc3)"><text x="76" y="172" fill="url(#ag)" font-family="Consolas,'Courier New',monospace" font-size="14" font-weight="600">Full-Stack &amp; Python Dev</text><rect x="278" y="159" width="2" height="15" fill="#22D3EE"><animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/></rect></g>
-<g clip-path="url(#tc4)"><text x="76" y="172" fill="url(#ag)" font-family="Consolas,'Courier New',monospace" font-size="14" font-weight="600">UI &amp; Mobile Designer</text><rect x="253" y="159" width="2" height="15" fill="#22D3EE"><animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/></rect></g>
-<g clip-path="url(#tc5)"><text x="76" y="172" fill="url(#ag)" font-family="Consolas,'Courier New',monospace" font-size="14" font-weight="600">Robotics &amp; ROS Builder</text><rect x="270" y="159" width="2" height="15" fill="#22D3EE"><animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/></rect></g>
-<g clip-path="url(#tc6)"><text x="76" y="172" fill="url(#ag)" font-family="Consolas,'Courier New',monospace" font-size="14" font-weight="600">Arduino &amp; ESP32 Maker</text><rect x="261" y="159" width="2" height="15" fill="#22D3EE"><animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/></rect></g>
-<g clip-path="url(#tc7)"><text x="76" y="172" fill="url(#ag)" font-family="Consolas,'Courier New',monospace" font-size="14" font-weight="600">Godot &amp; GDScript Dev</text><rect x="253" y="159" width="2" height="15" fill="#22D3EE"><animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/></rect></g>
+  <!-- Titlebar Right Telemetry (clean, zero CloudTale text) -->
+  <rect x="1014" y="25" width="148" height="22" rx="11" fill="#0F172A" fill-opacity="0.88" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+  <circle cx="1029" cy="36" r="3.4" fill="#10B981">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="1040" y="39.5" fill="#CBD5E1" font-family="Consolas,'Courier New',monospace" font-size="10">50 VERIFIED SKILLS</text>
 
-  <line x1="54" y1="198" x2="426" y2="198" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="0.7"/>
+  <!-- ═══ LEFT COLUMN: IDENTITY, BLUE ROLE BADGE, PROMPT, INTEGRATED $ whoami & META ═══ -->
+  <text x="44" y="86" fill="#94A3B8" font-family="'Segoe UI','Noto Color Emoji','Apple Color Emoji',Arial,sans-serif" font-size="13.5">Hi 👋</text>
+  <text x="44" y="122" fill="#F8FAFC" font-family="'Segoe UI',Arial,sans-serif" font-size="29" font-weight="700">I'm Vikalp Sharma</text>
+  <rect x="44" y="131" width="252" height="2.4" rx="1.2" fill="url(#ag)" opacity="0.92"/>
 
-  <!-- Role Badge -->
-  <g>
-    <rect x="54" y="212" width="194" height="24" rx="12" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.7"/>
-    <text x="151" y="227.5" text-anchor="middle" fill="#38BDF8" font-family="'Segoe UI',Arial,sans-serif" font-size="11.5" font-weight="600">Researcher at CloudTale</text>
-  </g>
+  <!-- Blue Role Box (ONLY place mentioning Researcher at CloudTale) -->
+  <rect x="44" y="148" width="214" height="26" rx="13" fill="#0EA5E9" fill-opacity="0.15" stroke="#38BDF8" stroke-opacity="0.48" stroke-width="0.9"/>
+  <circle cx="60" cy="161" r="3.2" fill="#38BDF8"/>
+  <circle cx="60" cy="161" r="3.2" fill="none" stroke="#38BDF8" stroke-width="1" opacity="0">
+    <animate attributeName="r" values="3.2;8" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.7;0" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="158" y="165" text-anchor="middle" fill="#38BDF8" font-family="'Segoe UI',Arial,sans-serif" font-size="11.8" font-weight="600">Researcher at CloudTale</text>
+  <rect x="-80" y="148" width="64" height="26" fill="url(#badge_glint)" clip-path="url(#badge_clip)">
+    <animate attributeName="x" values="-80;320;320" keyTimes="0;0.42;1" dur="4.8s" repeatCount="indefinite"/>
+  </rect>
 
-  <!-- Terminal Metadata Rows -->
-  <g>
-    <text x="54" y="262" fill="#64748B" font-family="Consolas,'Courier New',monospace" font-size="12">→ org</text>
-    <text x="132" y="262" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="500">Vikalp-SMXF · CloudTale</text>
+  <!-- Synchronized Typing Prompt -->
+  <text x="46" y="201" fill="#64748B" font-family="Consolas,'Courier New',monospace" font-size="13.5" font-weight="700">&gt;</text>
+  <g clip-path="url(#tc1)">
+    <text x="66" y="201" fill="url(#ag)" font-family="Consolas,'Courier New',monospace" font-size="13.5" font-weight="600">AI &amp; Prompt Engineer</text>
   </g>
-  <g>
-    <text x="54" y="290" fill="#64748B" font-family="Consolas,'Courier New',monospace" font-size="12">→ stack</text>
-    <text x="132" y="290" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5">Python · C++ · C · Rust · GDScript</text>
+  <rect x="236" y="189" width="2.4" height="14" rx="1" fill="#22D3EE" opacity="1">
+    <animate attributeName="x" values="236;236;66;66;236" keyTimes="0;0.1100;0.1667;0.9450;1" calcMode="spline" keySplines="0 0 1 1; 0.64 0 0.78 0; 0 0 1 1; 0.22 1 0.36 1" dur="24s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.1100;0.1667;0.9450;1" dur="24s" repeatCount="indefinite"/>
+  </rect>
+  <g clip-path="url(#tc2)">
+    <text x="66" y="201" fill="url(#ag)" font-family="Consolas,'Courier New',monospace" font-size="13.5" font-weight="600">Full-Stack &amp; Python Dev</text>
   </g>
-  <g>
-    <text x="54" y="318" fill="#64748B" font-family="Consolas,'Courier New',monospace" font-size="12">→ focus</text>
-    <text x="132" y="318" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5">AI · Robotics · Embedded · Game Dev</text>
+  <rect x="66" y="189" width="2.4" height="14" rx="1" fill="#22D3EE" opacity="0">
+    <animate attributeName="x" values="66;66;260;260;66;66" keyTimes="0;0.1667;0.2133;0.2967;0.3333;1" calcMode="spline" keySplines="0 0 1 1; 0.22 1 0.36 1; 0 0 1 1; 0.64 0 0.78 0; 0 0 1 1" dur="24s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;1;0;0" keyTimes="0;0.1667;0.2133;0.2967;0.3333;1" dur="24s" repeatCount="indefinite"/>
+  </rect>
+  <g clip-path="url(#tc3)">
+    <text x="66" y="201" fill="url(#ag)" font-family="Consolas,'Courier New',monospace" font-size="13.5" font-weight="600">UI &amp; Mobile Designer</text>
   </g>
-  <g>
-    <text x="54" y="346" fill="#64748B" font-family="Consolas,'Courier New',monospace" font-size="12">→ skills</text>
-    <text x="132" y="346" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5">50 Verified Technical &amp; Domain Skills</text>
+  <rect x="66" y="189" width="2.4" height="14" rx="1" fill="#22D3EE" opacity="0">
+    <animate attributeName="x" values="66;66;236;236;66;66" keyTimes="0;0.3333;0.3800;0.4633;0.5000;1" calcMode="spline" keySplines="0 0 1 1; 0.22 1 0.36 1; 0 0 1 1; 0.64 0 0.78 0; 0 0 1 1" dur="24s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;1;0;0" keyTimes="0;0.3333;0.3800;0.4633;0.5000;1" dur="24s" repeatCount="indefinite"/>
+  </rect>
+  <g clip-path="url(#tc4)">
+    <text x="66" y="201" fill="url(#ag)" font-family="Consolas,'Courier New',monospace" font-size="13.5" font-weight="600">Robotics &amp; ROS Builder</text>
   </g>
-  <g>
-    <text x="54" y="374" fill="#64748B" font-family="Consolas,'Courier New',monospace" font-size="12">→ mail</text>
-    <text x="132" y="374" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5">minecreftsharma@gmail.com</text>
+  <rect x="66" y="189" width="2.4" height="14" rx="1" fill="#22D3EE" opacity="0">
+    <animate attributeName="x" values="66;66;252;252;66;66" keyTimes="0;0.5000;0.5467;0.6300;0.6667;1" calcMode="spline" keySplines="0 0 1 1; 0.22 1 0.36 1; 0 0 1 1; 0.64 0 0.78 0; 0 0 1 1" dur="24s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;1;0;0" keyTimes="0;0.5000;0.5467;0.6300;0.6667;1" dur="24s" repeatCount="indefinite"/>
+  </rect>
+  <g clip-path="url(#tc5)">
+    <text x="66" y="201" fill="url(#ag)" font-family="Consolas,'Courier New',monospace" font-size="13.5" font-weight="600">Arduino &amp; ESP32 Maker</text>
   </g>
+  <rect x="66" y="189" width="2.4" height="14" rx="1" fill="#22D3EE" opacity="0">
+    <animate attributeName="x" values="66;66;244;244;66;66" keyTimes="0;0.6667;0.7133;0.7967;0.8333;1" calcMode="spline" keySplines="0 0 1 1; 0.22 1 0.36 1; 0 0 1 1; 0.64 0 0.78 0; 0 0 1 1" dur="24s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;1;0;0" keyTimes="0;0.6667;0.7133;0.7967;0.8333;1" dur="24s" repeatCount="indefinite"/>
+  </rect>
+  <g clip-path="url(#tc6)">
+    <text x="66" y="201" fill="url(#ag)" font-family="Consolas,'Courier New',monospace" font-size="13.5" font-weight="600">Godot &amp; GDScript Dev</text>
+  </g>
+  <rect x="66" y="189" width="2.4" height="14" rx="1" fill="#22D3EE" opacity="0">
+    <animate attributeName="x" values="66;66;236;236;66;66" keyTimes="0;0.8333;0.8800;0.9633;0.9400;1" calcMode="spline" keySplines="0 0 1 1; 0.22 1 0.36 1; 0 0 1 1; 0.64 0 0.78 0; 0 0 1 1" dur="24s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;1;0;0" keyTimes="0;0.8333;0.8800;0.9633;0.9400;1" dur="24s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Integrated $ whoami Animated Terminal Card -->
+  <rect x="44" y="222" width="370" height="148" rx="11" fill="#070D19" fill-opacity="0.88" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.8"/>
+  <line x1="44" y1="250" x2="414" y2="250" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.6"/>
+  <text x="58" y="240" fill="#38BDF8" font-family="Consolas,'Courier New',monospace" font-size="11.2" font-weight="700">$ whoami</text>
+  <rect x="120" y="230.5" width="6.5" height="11.5" rx="1" fill="#22D3EE">
+    <animate attributeName="opacity" values="0.9;0.1;0.9" dur="1.05s" repeatCount="indefinite"/>
+  </rect>
+  <text x="400" y="240" text-anchor="end" fill="#64748B" font-family="Consolas,'Courier New',monospace" font-size="9.5">sys · profile</text>
+
+  <!-- Animated Spotlight Band + Left Pulse Accent across whoami capability rows -->
+  <rect x="52" y="259" width="352" height="31" rx="7" fill="#38BDF8" fill-opacity="0.065">
+    <animate attributeName="y" values="259;293;327;259" keyTimes="0;0.33;0.66;1" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#38BDF8;#818CF8;#34D399;#38BDF8" keyTimes="0;0.33;0.66;1" dur="9s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="54" y="263" width="2.4" height="23" rx="1.2" fill="#38BDF8" opacity="0.9">
+    <animate attributeName="y" values="263;297;331;263" keyTimes="0;0.33;0.66;1" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#38BDF8;#818CF8;#34D399;#38BDF8" keyTimes="0;0.33;0.66;1" dur="9s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- whoami Capabilities -->
+  <text x="66" y="274" fill="#38BDF8" font-family="Consolas,'Courier New',monospace" font-size="11.5" font-weight="700">&gt;</text>
+  <text x="80" y="274" fill="#F8FAFC" font-family="'Segoe UI',Arial,sans-serif" font-size="11.4" font-weight="600">AI, Prompt Engineering &amp; Debugging</text>
+  <text x="80" y="288" fill="#64748B" font-family="'Segoe UI',Arial,sans-serif" font-size="10.2">On-device neural pipelines, ASK &amp; automation</text>
+
+  <text x="66" y="308" fill="#818CF8" font-family="Consolas,'Courier New',monospace" font-size="11.5" font-weight="700">&gt;</text>
+  <text x="80" y="308" fill="#F8FAFC" font-family="'Segoe UI',Arial,sans-serif" font-size="11.4" font-weight="600">Full-Stack, Systems &amp; UI Engineering</text>
+  <text x="80" y="322" fill="#64748B" font-family="'Segoe UI',Arial,sans-serif" font-size="10.2">Python, C/C++, Flask, Scikit-Learn &amp; Mobile UI</text>
+
+  <text x="66" y="342" fill="#34D399" font-family="Consolas,'Courier New',monospace" font-size="11.5" font-weight="700">&gt;</text>
+  <text x="80" y="342" fill="#F8FAFC" font-family="'Segoe UI',Arial,sans-serif" font-size="11.4" font-weight="600">Robotics, Embedded &amp; Godot Game Dev</text>
+  <text x="80" y="356" fill="#64748B" font-family="'Segoe UI',Arial,sans-serif" font-size="10.2">ROS, Robot Control, ESP32, Arduino &amp; GDScript</text>
+
+  <!-- Metadata Card (bottom aligned identically with right pane) -->
+  <rect x="44" y="384" width="370" height="157" rx="11" fill="#0F172A" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.8"/>
+  <text x="60" y="411" fill="#64748B" font-family="Consolas,'Courier New',monospace" font-size="11.5">-&gt; org</text>
+  <text x="132" y="411" fill="#F8FAFC" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="600">Vikalp-SMXF</text>
+
+  <text x="60" y="437" fill="#64748B" font-family="Consolas,'Courier New',monospace" font-size="11.5">-&gt; stack</text>
+  <text x="132" y="437" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="11.8">Python · C++ · C · Flask · GDScript</text>
+
+  <text x="60" y="463" fill="#64748B" font-family="Consolas,'Courier New',monospace" font-size="11.5">-&gt; focus</text>
+  <text x="132" y="463" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="11.8">AI · Robotics · Embedded · Game Dev</text>
+
+  <text x="60" y="489" fill="#64748B" font-family="Consolas,'Courier New',monospace" font-size="11.5">-&gt; mail</text>
+  <text x="132" y="489" fill="#38BDF8" font-family="Consolas,'Courier New',monospace" font-size="11.8" font-weight="600">m4xcyan@gmail.com</text>
 
   <!-- Vertical Separator -->
-  <line x1="436" y1="74" x2="436" y2="400" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="0.7"/>
+  <line x1="431" y1="70" x2="431" y2="541" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.75"/>
 
-  <!-- Right 2x2 Skill Domain Cards -->
-<g>
-  <rect x="452" y="74" width="340" height="156" rx="12" fill="#0B1222" fill-opacity="0.78" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="0.8"/>
-  <circle cx="470" cy="96" r="4" fill="#22D3EE"/>
-  <text x="481" y="100" fill="#F8FAFC" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="600">AI, Research &amp; Automation</text>
-  <rect x="718" y="86" width="62" height="18" rx="9" fill="#22D3EE" fill-opacity="0.14" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="0.6"/>
-  <text x="749.0" y="98.5" text-anchor="middle" fill="#22D3EE" font-family="Consolas,'Courier New',monospace" font-size="10" font-weight="600">7 skills</text>
-  <rect x="466" y="118" width="146" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="539.0" y="131.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Artificial Intelligence (AI)</text>
-  <rect x="618" y="118" width="110" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="673.0" y="131.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Prompt Engineering</text>
-  <rect x="466" y="144" width="113" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="522.5" y="157.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Technical Research</text>
-  <rect x="585" y="144" width="68" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="619.0" y="157.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Debugging</text>
-  <rect x="466" y="170" width="127" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="529.5" y="183.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Alexa Skills Kit (ASK)</text>
-  <rect x="599" y="170" width="69" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="633.5" y="183.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Automation</text>
-  <rect x="466" y="196" width="126" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="529.0" y="209.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Test Automation Tools</text>
-</g>
-<g>
-  <rect x="806" y="74" width="344" height="156" rx="12" fill="#0B1222" fill-opacity="0.78" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="0.8"/>
-  <circle cx="824" cy="96" r="4" fill="#A78BFA"/>
-  <text x="835" y="100" fill="#F8FAFC" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="600">Software, Web &amp; UI Design</text>
-  <rect x="1076" y="86" width="62" height="18" rx="9" fill="#A78BFA" fill-opacity="0.14" stroke="#A78BFA" stroke-opacity="0.35" stroke-width="0.6"/>
-  <text x="1107.0" y="98.5" text-anchor="middle" fill="#A78BFA" font-family="Consolas,'Courier New',monospace" font-size="10" font-weight="600">15 skills</text>
-  <rect x="820" y="118" width="91" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="865.5" y="131.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Full-Stack Dev</text>
-  <rect x="917" y="118" width="86" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="960.0" y="131.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Back-End Web</text>
-  <rect x="1009" y="118" width="111" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="1064.5" y="131.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">UI / Mobile Design</text>
-  <rect x="820" y="144" width="51" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="845.5" y="157.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Python</text>
-  <rect x="877" y="144" width="57" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="905.5" y="157.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">C / C++</text>
-  <rect x="940" y="144" width="45" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="962.5" y="157.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Flask</text>
-  <rect x="991" y="144" width="78" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="1030.0" y="157.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Scikit-Learn</text>
-  <rect x="1075" y="144" width="52" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="1101.0" y="157.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Pandas</text>
-  <rect x="820" y="170" width="53" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="846.5" y="183.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Tkinter</text>
-  <rect x="879" y="170" width="88" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="923.0" y="183.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">CS &amp; Hardware</text>
-</g>
-<g>
-  <rect x="452" y="244" width="340" height="156" rx="12" fill="#0B1222" fill-opacity="0.78" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="0.8"/>
-  <circle cx="470" cy="266" r="4" fill="#34D399"/>
-  <text x="481" y="270" fill="#F8FAFC" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="600">Robotics &amp; Embedded IoT</text>
-  <rect x="718" y="256" width="62" height="18" rx="9" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-opacity="0.35" stroke-width="0.6"/>
-  <text x="749.0" y="268.5" text-anchor="middle" fill="#34D399" font-family="Consolas,'Courier New',monospace" font-size="10" font-weight="600">15 skills</text>
-  <rect x="466" y="288" width="39" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="485.5" y="301.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">ROS</text>
-  <rect x="511" y="288" width="60" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="541.0" y="301.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Robotics</text>
-  <rect x="577" y="288" width="84" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="619.0" y="301.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Robot Control</text>
-  <rect x="667" y="288" width="36" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="685.0" y="301.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">HRI</text>
-  <rect x="466" y="314" width="95" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="513.5" y="327.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Robotic Surgery</text>
-  <rect x="567" y="314" width="96" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="615.0" y="327.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Robotic Welding</text>
-  <rect x="669" y="314" width="86" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="712.0" y="327.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Arduino / IDE</text>
-  <rect x="466" y="340" width="49" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="490.5" y="353.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">ESP32</text>
-  <rect x="521" y="340" width="38" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="540.0" y="353.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">ESP</text>
-  <rect x="565" y="340" width="47" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="588.5" y="353.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Esprit</text>
-</g>
-<g>
-  <rect x="806" y="244" width="344" height="156" rx="12" fill="#0B1222" fill-opacity="0.78" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="0.8"/>
-  <circle cx="824" cy="266" r="4" fill="#F472B6"/>
-  <text x="835" y="270" fill="#F8FAFC" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="600">Game Dev &amp; Interactive</text>
-  <rect x="1076" y="256" width="62" height="18" rx="9" fill="#F472B6" fill-opacity="0.14" stroke="#F472B6" stroke-opacity="0.35" stroke-width="0.6"/>
-  <text x="1107.0" y="268.5" text-anchor="middle" fill="#F472B6" font-family="Consolas,'Courier New',monospace" font-size="10" font-weight="600">13 skills</text>
-  <rect x="820" y="288" width="46" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="843.0" y="301.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Godot</text>
-  <rect x="872" y="288" width="62" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="903.0" y="301.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">GDScript</text>
-  <rect x="940" y="288" width="65" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="972.5" y="301.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Game Dev</text>
-  <rect x="1011" y="288" width="80" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="1051.0" y="301.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Game Design</text>
-  <rect x="820" y="314" width="103" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="871.5" y="327.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Game Programming</text>
-  <rect x="929" y="314" width="96" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="977.0" y="327.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Mechanics &amp; Art</text>
-  <rect x="1031" y="314" width="83" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="1072.5" y="327.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Mobile Games</text>
-  <rect x="820" y="340" width="85" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="862.5" y="353.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Casual Games</text>
-  <rect x="911" y="340" width="82" height="20" rx="10" fill="#1E293B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6"/>
-  <text x="952.0" y="353.5" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.5">Game Testing</text>
-</g>
+  <!-- ═══ RIGHT PANE: ALL 50 VERIFIED SKILLS ═══ -->
+  <g>
+    <rect x="448" y="70" width="712" height="98" rx="12" fill="#0F172A" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.8"/>
+    <line x1="462" y1="70.6" x2="618" y2="70.6" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="308" y="70" width="140" height="1.5" fill="#22D3EE" fill-opacity="0.7" clip-path="url(#cc1)">
+      <animate attributeName="x" values="308;1200" begin="0.0s" dur="5.6s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="468" cy="89" r="3.8" fill="#22D3EE"/>
+    <circle cx="468" cy="89" r="3.8" fill="none" stroke="#22D3EE" stroke-width="1.1" opacity="0">
+      <animate attributeName="r" values="3.8;9.5" begin="0.0s" dur="3.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0" begin="0.0s" dur="3.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="480" y="93" fill="#F8FAFC" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700">AI, Research &amp; Automation</text>
+    <rect x="1086" y="79.5" width="60" height="18" rx="9" fill="#22D3EE" fill-opacity="0.13" stroke="#22D3EE" stroke-opacity="0.32" stroke-width="0.6"/>
+    <text x="1116.0" y="91.8" text-anchor="middle" fill="#22D3EE" font-family="Consolas,'Courier New',monospace" font-size="10" font-weight="600">7 skills</text>
+    <rect x="464" y="106" width="155" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="541.5" y="120.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Artificial Intelligence (AI)</text>
+    <rect x="625" y="106" width="118" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="684.0" y="120.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Prompt Engineering</text>
+    <rect x="749" y="106" width="122" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="810.0" y="120.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Technical Research</text>
+    <rect x="877" y="106" width="76" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="915.0" y="120.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Debugging</text>
+    <rect x="959" y="106" width="135" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="1026.5" y="120.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Alexa Skills Kit (ASK)</text>
+    <rect x="464" y="132" width="77" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="502.5" y="146.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Automation</text>
+    <rect x="547" y="132" width="135" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="614.5" y="146.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Test Automation Tools</text>
+  </g>
+  <g>
+    <rect x="448" y="177" width="712" height="124" rx="12" fill="#0F172A" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.8"/>
+    <line x1="462" y1="177.6" x2="618" y2="177.6" stroke="#A78BFA" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="308" y="177" width="140" height="1.5" fill="#A78BFA" fill-opacity="0.7" clip-path="url(#cc2)">
+      <animate attributeName="x" values="308;1200" begin="0.9s" dur="5.6s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="468" cy="196" r="3.8" fill="#A78BFA"/>
+    <circle cx="468" cy="196" r="3.8" fill="none" stroke="#A78BFA" stroke-width="1.1" opacity="0">
+      <animate attributeName="r" values="3.8;9.5" begin="0.9s" dur="3.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0" begin="0.9s" dur="3.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="480" y="200" fill="#F8FAFC" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700">Full-Stack, Python &amp; UI Design</text>
+    <rect x="1086" y="186.5" width="60" height="18" rx="9" fill="#A78BFA" fill-opacity="0.13" stroke="#A78BFA" stroke-opacity="0.32" stroke-width="0.6"/>
+    <text x="1116.0" y="198.8" text-anchor="middle" fill="#A78BFA" font-family="Consolas,'Courier New',monospace" font-size="10" font-weight="600">15 skills</text>
+    <rect x="464" y="213" width="78" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="503.0" y="227.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Programming</text>
+    <rect x="548" y="213" width="136" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="616.0" y="227.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Full-Stack Development</text>
+    <rect x="690" y="213" width="155" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="767.5" y="227.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Back-End Web Development</text>
+    <rect x="851" y="213" width="128" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="915.0" y="227.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">User Interface Design</text>
+    <rect x="985" y="213" width="138" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="1054.0" y="227.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Mobile Interface Design</text>
+    <rect x="464" y="239" width="174" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="551.0" y="253.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Python (Programming Language)</text>
+    <rect x="644" y="239" width="42" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="665.0" y="253.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">C++</text>
+    <rect x="692" y="239" width="148" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="766.0" y="253.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">C (Programming Language)</text>
+    <rect x="846" y="239" width="47" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="869.5" y="253.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Flask</text>
+    <rect x="899" y="239" width="107" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="952.5" y="253.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Pandas (Software)</text>
+    <rect x="1012" y="239" width="81" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="1052.5" y="253.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Scikit-Learn</text>
+    <rect x="464" y="265" width="55" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="491.5" y="279.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Tkinter</text>
+    <rect x="525" y="265" width="42" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="546.0" y="279.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">PIP</text>
+    <rect x="573" y="265" width="107" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="626.5" y="279.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Computer Science</text>
+    <rect x="686" y="265" width="111" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="741.5" y="279.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Computer Hardware</text>
+  </g>
+  <g>
+    <rect x="448" y="310" width="712" height="124" rx="12" fill="#0F172A" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.8"/>
+    <line x1="462" y1="310.6" x2="618" y2="310.6" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="308" y="310" width="140" height="1.5" fill="#34D399" fill-opacity="0.7" clip-path="url(#cc3)">
+      <animate attributeName="x" values="308;1200" begin="1.8s" dur="5.6s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="468" cy="329" r="3.8" fill="#34D399"/>
+    <circle cx="468" cy="329" r="3.8" fill="none" stroke="#34D399" stroke-width="1.1" opacity="0">
+      <animate attributeName="r" values="3.8;9.5" begin="1.8s" dur="3.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0" begin="1.8s" dur="3.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="480" y="333" fill="#F8FAFC" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700">Robotics &amp; Embedded Systems</text>
+    <rect x="1086" y="319.5" width="60" height="18" rx="9" fill="#34D399" fill-opacity="0.13" stroke="#34D399" stroke-opacity="0.32" stroke-width="0.6"/>
+    <text x="1116.0" y="331.8" text-anchor="middle" fill="#34D399" font-family="Consolas,'Courier New',monospace" font-size="10" font-weight="600">15 skills</text>
+    <rect x="464" y="346" width="62" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="495.0" y="360.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Robotics</text>
+    <rect x="532" y="346" width="169" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="616.5" y="360.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Robot Operating System (ROS)</text>
+    <rect x="707" y="346" width="109" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="761.5" y="360.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Robot Programming</text>
+    <rect x="822" y="346" width="100" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="872.0" y="360.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Robot Framework</text>
+    <rect x="928" y="346" width="87" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="971.5" y="360.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Robot Control</text>
+    <rect x="1021" y="346" width="95" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="1068.5" y="360.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Robotic Design</text>
+    <rect x="464" y="372" width="136" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="532.0" y="386.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Human-robot Interaction</text>
+    <rect x="606" y="372" width="99" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="655.5" y="386.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Robotic Welding</text>
+    <rect x="711" y="372" width="98" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="760.0" y="386.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Robotic Surgery</text>
+    <rect x="815" y="372" width="47" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="838.5" y="386.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Robot</text>
+    <rect x="868" y="372" width="57" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="896.5" y="386.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Arduino</text>
+    <rect x="931" y="372" width="79" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="970.5" y="386.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Arduino IDE</text>
+    <rect x="464" y="398" width="135" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="531.5" y="412.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">ESP32 Microcontrollers</text>
+    <rect x="605" y="398" width="42" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="626.0" y="412.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">ESP</text>
+    <rect x="653" y="398" width="49" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="677.5" y="412.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Esprit</text>
+  </g>
+  <g>
+    <rect x="448" y="443" width="712" height="98" rx="12" fill="#0F172A" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.8"/>
+    <line x1="462" y1="443.6" x2="618" y2="443.6" stroke="#F472B6" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="308" y="443" width="140" height="1.5" fill="#F472B6" fill-opacity="0.7" clip-path="url(#cc4)">
+      <animate attributeName="x" values="308;1200" begin="2.7s" dur="5.6s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="468" cy="462" r="3.8" fill="#F472B6"/>
+    <circle cx="468" cy="462" r="3.8" fill="none" stroke="#F472B6" stroke-width="1.1" opacity="0">
+      <animate attributeName="r" values="3.8;9.5" begin="2.7s" dur="3.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0" begin="2.7s" dur="3.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="480" y="466" fill="#F8FAFC" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700">Game Dev &amp; Interactive Media</text>
+    <rect x="1086" y="452.5" width="60" height="18" rx="9" fill="#F472B6" fill-opacity="0.13" stroke="#F472B6" stroke-opacity="0.32" stroke-width="0.6"/>
+    <text x="1116.0" y="464.8" text-anchor="middle" fill="#F472B6" font-family="Consolas,'Courier New',monospace" font-size="10" font-weight="600">13 skills</text>
+    <rect x="464" y="479" width="48" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="488.0" y="493.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Godot</text>
+    <rect x="518" y="479" width="64" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="550.0" y="493.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">GDScript</text>
+    <rect x="588" y="479" width="110" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="643.0" y="493.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Game Development</text>
+    <rect x="704" y="479" width="83" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="745.5" y="493.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Game Design</text>
+    <rect x="793" y="479" width="107" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="846.5" y="493.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Game Programming</text>
+    <rect x="906" y="479" width="100" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="956.0" y="493.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Game Mechanics</text>
+    <rect x="1012" y="479" width="85" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="1054.5" y="493.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Game Testing</text>
+    <rect x="464" y="505" width="62" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="495.0" y="519.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Game Art</text>
+    <rect x="532" y="505" width="86" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="575.0" y="519.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Mobile Games</text>
+    <rect x="624" y="505" width="146" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="697.0" y="519.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Mobile Game Development</text>
+    <rect x="776" y="505" width="88" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="820.0" y="519.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Casual Games</text>
+    <rect x="870" y="505" width="82" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="911.0" y="519.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Video Games</text>
+    <rect x="958" y="505" width="133" height="21" rx="10.5" fill="#1E293B" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="0.65"/>
+    <text x="1024.5" y="519.0" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI',Arial,sans-serif" font-size="10.6" font-weight="500">Video Game Production</text>
+  </g>
 </g>
 
-<!-- Border shimmer, glass reflection & scanline -->
-<rect x="0" y="0" width="1200" height="440" rx="18" fill="none" stroke="url(#bs)" stroke-width="1.4"/>
+<!-- Floating Ambient Micro-Particles -->
+<g clip-path="url(#mc)">
+  <circle cx="110" cy="530" r="1.1" fill="#38BDF8" opacity="0"><animate attributeName="cy" values="530;400;530" dur="13s" repeatCount="indefinite"/><animate attributeName="cx" values="110;122;110" dur="13s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.32;0.32;0" keyTimes="0;0.15;0.82;1" dur="13s" repeatCount="indefinite"/></circle>
+  <circle cx="380" cy="510" r="0.9" fill="#818CF8" opacity="0"><animate attributeName="cy" values="510;350;510" dur="11s" repeatCount="indefinite"/><animate attributeName="cx" values="380;368;380" dur="11s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.28;0.28;0" keyTimes="0;0.15;0.8;1" dur="11s" repeatCount="indefinite"/></circle>
+  <circle cx="720" cy="535" r="1.2" fill="#34D399" opacity="0"><animate attributeName="cy" values="535;410;535" dur="15s" repeatCount="indefinite"/><animate attributeName="cx" values="720;736;720" dur="15s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.24;0.24;0" keyTimes="0;0.12;0.85;1" dur="15s" repeatCount="indefinite"/></circle>
+  <circle cx="1090" cy="210" r="1.0" fill="#F472B6" opacity="0"><animate attributeName="cy" values="210;115;210" dur="12s" repeatCount="indefinite"/><animate attributeName="cx" values="1090;1078;1090" dur="12s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.26;0.26;0" keyTimes="0;0.15;0.82;1" dur="12s" repeatCount="indefinite"/></circle>
+</g>
+
+<!-- Outer Shimmer Border, Glass Sheen & Scanline -->
+<rect x="0" y="0" width="1200" height="576" rx="18" fill="none" stroke="url(#bs)" stroke-width="1.4"/>
 <rect x="0" y="0" width="1200" height="190" rx="18" fill="url(#gl)" clip-path="url(#mc)"/>
-<rect x="0" y="0" width="1200" height="1" fill="#FFFFFF" fill-opacity="0.015" clip-path="url(#mc)">
-  <animate attributeName="y" from="0" to="440" dur="5.5s" repeatCount="indefinite"/>
+<rect x="0" y="0" width="1200" height="1" fill="#FFFFFF" fill-opacity="0.014" clip-path="url(#mc)">
+  <animate attributeName="y" from="0" to="576" dur="5.2s" repeatCount="indefinite"/>
 </rect>
 </svg>
