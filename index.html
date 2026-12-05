@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>Vikalp Sharma — Systems, AI &amp; Embedded Engineering</title>
+  <style>
+    :root {
+      --bg: #030712;
+      --win: rgba(11, 17, 32, 0.86);
+      --titlebar: rgba(15, 23, 42, 0.82);
+      --card: rgba(15, 23, 42, 0.78);
+      --tile: rgba(19, 29, 51, 0.84);
+      --inset: rgba(7, 13, 25, 0.92);
+      --pill: rgba(24, 34, 53, 0.90);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-hi: rgba(56, 189, 248, 0.45);
+      --specular: rgba(255, 255, 255, 0.14);
+      --text-hi: #F8FAFC;
+      --text-mid: #CBD5E1;
+      --text-lo: #94A3B8;
+      --accent: #38BDF8;
+      --violet: #A78BFA;
+      --emerald: #34D399;
+      --pink: #F472B6;
+      --grid-dot: rgba(148, 163, 184, 0.08);
+      --spotlight: rgba(56, 189, 248, 0.14);
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #F1F5F9;
+        --win: rgba(248, 250, 252, 0.96);
+        --titlebar: rgba(241, 245, 249, 0.96);
+        --card: rgba(255, 255, 255, 0.98);
+        --tile: rgba(248, 250, 252, 0.98);
+        --inset: rgba(241, 245, 249, 0.94);
+        --pill: #F1F5F9;
+        --border: rgba(15, 23, 42, 0.10);
+        --border-hi: rgba(2, 132, 199, 0.48);
+        --specular: rgba(255, 255, 255, 0.9);
+        --text-hi: #0F172A;
+        --text-mid: #334155;
+        --text-lo: #475569;
+        --accent: #0284C7;
+        --violet: #6D28D9;
+        --emerald: #059669;
+        --pink: #DB2777;
+        --grid-dot: rgba(51, 65, 85, 0.06);
+        --spotlight: rgba(2, 132, 199, 0.10);
+        --shadow: 0 18px 48px rgba(15, 23, 42, 0.08);
+      }
+    }
+
+    :root[data-theme="light"] {
+      --bg: #F1F5F9;
+      --win: rgba(248, 250, 252, 0.96);
+      --titlebar: rgba(241, 245, 249, 0.96);
+      --card: rgba(255, 255, 255, 0.98);
+      --tile: rgba(248, 250, 252, 0.98);
+      --inset: rgba(241, 245, 249, 0.94);
+      --pill: #F1F5F9;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-hi: rgba(2, 132, 199, 0.48);
+      --specular: rgba(255, 255, 255, 0.9);
+      --text-hi: #0F172A;
+      --text-mid: #334155;
+      --text-lo: #475569;
+      --accent: #0284C7;
+      --violet: #6D28D9;
+      --emerald: #059669;
+      --pink: #DB2777;
+      --grid-dot: rgba(51, 65, 85, 0.06);
+      --spotlight: rgba(2, 132, 199, 0.10);
+      --shadow: 0 18px 48px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text-hi);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Cursor-following ambient aurora */
+    .aurora-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .cursor-orb {
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--spotlight) 0%, transparent 66%);
+      transform: translate3d(calc(var(--cx, 50vw) - 340px), calc(var(--cy, 35vh) - 340px), 0);
+      will-change: transform;
+      transition: opacity 0.3s ease;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 1260px;
+      position: relative;
+      z-index: 1;
+      perspective: 1600px;
+    }
+
+    .terminal-shell {
+      position: relative;
+      background: var(--win);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.18s ease-out, border-color 0.25s ease;
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    .terminal-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(520px circle at var(--lx, 50%) var(--ly, 20%), var(--spotlight), transparent 65%);
+      opacity: 0.75;
+    }
+
+    .titlebar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background: var(--titlebar);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .titlebar::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 180px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--violet), transparent);
+      animation: beamSweep 5s linear infinite;
+    }
+
+    @keyframes beamSweep {
+      0% { transform: translateX(-200px); }
+      100% { transform: translateX(1320px); }
+    }
+
+    .dots { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.r { background: #FF5F57; }
+    .dot.y { background: #FEBC2E; }
+    .dot.g { background: #28C840; }
+
+    .shell-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-lo);
+    }
+
+    .telemetry-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tele-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .tele-pill:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(310px, 396px) 1fr;
+      gap: 20px;
+      padding: 22px;
+      position: relative;
+    }
+
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-right: 1px solid var(--border);
+      padding-right: 20px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 1.05px;
+      color: var(--text-lo);
+    }
+
+    .eyebrow-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: var(--accent);
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(24px, 3vw, 31px);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .name-underline {
+      height: 3px;
+      width: min(260px, 85%);
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--violet), var(--emerald), var(--pink), var(--accent));
+      background-size: 250% 100%;
+      animation: flowGrad 7s linear infinite;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+
+    @keyframes flowGrad {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 250% 50%; }
+    }
+
+    .role-badge {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .role-badge::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 64px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: translateX(-80px);
+      animation: glint 4.8s ease-in-out infinite;
+    }
+
+    @keyframes glint {
+      0% { transform: translateX(-80px); }
+      45%, 100% { transform: translateX(300px); }
+    }
+
+    .ticker-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: var(--inset);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .ticker-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .prompt-glyph {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--text-lo);
+    }
+
+    .cursor-bar {
+      width: 2.5px;
+      height: 13px;
+      border-radius: 1px;
+      background: var(--accent);
+      animation: blink 1.1s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.15; }
+    }
+
+    .ticker-text {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      background: linear-gradient(90deg, var(--accent), var(--violet), var(--emerald));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .ticker-text.swap { opacity: 0; transform: translateY(-6px); }
+
+    .ticker-idx {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-lo);
+      flex-shrink: 0;
+    }
+
+    .ticker-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--violet), var(--emerald));
+      width: 0%;
+      animation: tickerProg 4s linear infinite;
+    }
+
+    @keyframes tickerProg {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    .glass-card {
+      position: relative;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--specular);
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.22s ease, opacity 0.25s ease;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(300px circle at var(--mx, -200px) var(--my, -200px), var(--spotlight), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .glass-card:hover::before { opacity: 1; }
+    .glass-card:hover { border-color: var(--border-hi); }
+
+    .whoami-card { background: var(--inset); }
+    .whoami-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 13px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .whoami-body { padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+
+    .whoami-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .whoami-row.active, .whoami-row:hover {
+      background: rgba(56, 189, 248, 0.08);
+      border-color: rgba(56, 189, 248, 0.26);
+      transform: translateX(2px);
+    }
+
+    .whoami-chev { font-family: var(--font-mono); font-weight: 700; font-size: 12px; margin-top: 1px; }
+    .whoami-title { font-size: 12px; font-weight: 600; color: var(--text-hi); }
+    .whoami-sub { font-size: 10.5px; color: var(--text-lo); margin-top: 2px; }
+
+    .footprint-card { padding: 13px 15px; display: flex; flex-direction: column; gap: 10px; }
+    .fp-head { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; color: var(--text-lo); font-weight: 700; }
+    .fp-bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; gap: 1px; background: var(--inset); }
+    .fp-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 8px; }
+    .fp-item { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10px; color: var(--text-mid); }
+    .fp-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .kv-list { border-top: 1px solid var(--border); padding-top: 9px; display: flex; flex-direction: column; gap: 7px; }
+    .kv-row { display: grid; grid-template-columns: 64px 1fr; font-size: 11.5px; align-items: center; }
+    .kv-k { font-family: var(--font-mono); color: var(--text-lo); font-size: 11px; }
+    .kv-v { color: var(--text-mid); font-weight: 500; overflow-wrap: anywhere; }
+    .kv-v a { color: var(--accent); text-decoration: none; font-family: var(--font-mono); font-weight: 600; }
+
+    .right-col { display: flex; flex-direction: column; gap: 12px; }
+
+    .domain-card { padding: 13px 15px; }
+    .domain-card.dimmed { opacity: 0.45; }
+    .domain-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .domain-title-wrap { display: flex; align-items: center; gap: 9px; }
+    .domain-badge { font-family: var(--font-mono); font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid; white-space: nowrap; flex-shrink: 0; }
+    .domain-title { font-size: 13px; font-weight: 700; }
+
+    .tile-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .tile-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+
+    .proj-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--tile);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .proj-tile:hover { transform: translateY(-2px); border-color: var(--border-hi); }
+    .proj-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .proj-name { font-size: 12px; font-weight: 700; color: var(--text-hi); }
+    .proj-lang { font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px; }
+    .proj-desc { font-size: 10.5px; color: var(--text-lo); line-height: 1.35; }
+
+    .mcu-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--tile);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .mcu-tile:hover { transform: translateY(-1.5px); border-color: rgba(52, 211, 153, 0.45); }
+    .mcu-name { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--text-hi); display: inline-flex; align-items: center; gap: 6px; }
+    .mcu-role { font-size: 10.5px; color: var(--text-lo); }
+
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--pill);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-mid);
+      transition: transform 0.18s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .skill-pill:hover { transform: translateY(-2px); border-color: var(--border-hi); color: var(--text-hi); }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--specular);
+      color: var(--text-hi);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      will-change: transform;
+      transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+
+    .action-btn:hover { border-color: var(--border-hi); color: var(--accent); }
+
+    /* Responsive Breakpoints: Tablet, Phone, 4K */
+    @media (max-width: 980px) {
+      .main-grid { grid-template-columns: 1fr; gap: 16px; padding: 18px; }
+      .left-col { border-right: none; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 18px; }
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 10px 10px 22px; }
+      .main-grid { padding: 14px; }
+      .tile-grid-2, .tile-grid-3 { grid-template-columns: 1fr; }
+      .fp-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .titlebar { padding: 10px 12px; }
+    }
+
+    @media (min-width: 1600px) {
+      .stage { max-width: 1380px; }
+      .main-grid { grid-template-columns: 420px 1fr; gap: 24px; padding: 26px; }
+    }
+
+    @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+      .terminal-shell { transform: none !important; }
+      .cursor-orb { display: none; }
+      * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-layer"><div class="cursor-orb" id="cursorOrb"></div></div>
+
+  <main class="stage">
+    <section class="terminal-shell" id="terminalShell">
+      <header class="titlebar">
+        <div class="dots" aria-hidden="true">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        </div>
+        <div class="shell-title" id="shellTitle">vikalp@smxf: ~</div>
+        <div class="telemetry-pills">
+          <button class="tele-pill" id="themeToggle" type="button" title="Auto-follows OS theme; click to toggle">
+            <span class="pulse-dot"></span>
+            <span id="repoStatsPill">20 REPOS · 2.70 MB</span>
+          </button>
+          <span class="tele-pill" id="langStatsPill">50 SKILLS · 12 LANGS</span>
+        </div>
+      </header>
+
+      <div class="main-grid">
+        <div class="left-col">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-box">&gt;_</span><span id="eyebrowText">SYSTEMS · CRYPTO · DSP · AI · MCU</span></div>
+            <h1 style="margin-top:10px;">I'm <span id="heroName">Vikalp Sharma</span></h1>
+            <div class="name-underline" style="margin-top:8px;"></div>
+            <div class="role-badge" style="margin-top:14px;">
+              <span class="pulse-dot" style="background:var(--accent);"></span>
+              <span id="roleText">Researcher at CloudTale</span>
+            </div>
+          </div>
+
+          <div class="ticker-bar">
+            <div class="ticker-left">
+              <span class="prompt-glyph">&gt;_</span>
+              <span class="cursor-bar"></span>
+              <span class="ticker-text" id="tickerText">ORTHO-EKR · forbid(unsafe_code) PQC</span>
+            </div>
+            <span class="ticker-idx" id="tickerIdx">01/05</span>
+            <div class="ticker-progress" id="tickerProg"></div>
+          </div>
+
+          <div class="glass-card whoami-card">
+            <div class="whoami-head">
+              <span style="color:var(--accent);font-weight:700;">$ whoami</span>
+              <span style="color:var(--text-lo);">click or hover to filter</span>
+            </div>
+            <div class="whoami-body" id="whoamiBody"></div>
+          </div>
+
+          <div class="glass-card footprint-card">
+            <div class="fp-head">
+              <span>CODEBASE FOOTPRINT</span>
+              <span id="fpMeta">2.70 MB · 12 LANGS</span>
+            </div>
+            <div class="fp-bar" id="fpBar"></div>
+            <div class="fp-legend" id="fpLegend"></div>
+            <div class="kv-list">
+              <div class="kv-row"><span class="kv-k">-&gt; org</span><span class="kv-v" id="metaOrg">Vikalp-SMXF (SMXF)</span></div>
+              <div class="kv-row"><span class="kv-k">-&gt; focus</span><span class="kv-v" id="metaFocus">Systems · PQC · Audio DSP · AI · MCU</span></div>
+              <div class="kv-row"><span class="kv-k">-&gt; mail</span><span class="kv-v"><a id="metaMail" href="mailto:m4xcyan@gmail.com">m4xcyan@gmail.com</a></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-col">
+          <div class="glass-card domain-card" data-cat="systems">
+            <div class="domain-head">
+              <div class="domain-title-wrap">
+                <span class="domain-title">Flagship Systems &amp; Audio DSP</span>
+              </div>
+              <span class="domain-badge" style="color:var(--accent);border-color:rgba(56,189,248,0.35);background:rgba(56,189,248,0.12);">Rust · C · Wayland</span>
+            </div>
+            <div class="tile-grid-2" id="systemsGrid"></div>
+          </div>
+
+          <div class="glass-card domain-card" data-cat="ai">
+            <div class="domain-head">
+              <div class="domain-title-wrap">
+                <span class="domain-title">AI Tooling, MCP &amp; 3D RL</span>
+              </div>
+              <span class="domain-badge" style="color:var(--violet);border-color:rgba(167,139,250,0.35);background:rgba(167,139,250,0.12);">Python · GDScript · HTML</span>
+            </div>
+            <div class="tile-grid-2" id="aiGrid"></div>
+          </div>
+
+          <div class="glass-card domain-card" data-cat="embedded">
+            <div class="domain-head">
+              <div class="domain-title-wrap">
+                <span class="domain-title">Embedded Hardware &amp; Firmware</span>
+              </div>
+              <span class="domain-badge" style="color:var(--emerald);border-color:rgba(52,211,153,0.35);background:rgba(52,211,153,0.12);">RP2040 · ESP32 · AVR</span>
+            </div>
+            <div class="tile-grid-3" id="embeddedGrid"></div>
+          </div>
+
+          <div class="glass-card domain-card" data-cat="all">
+            <div class="domain-head">
+              <div class="domain-title-wrap">
+                <span class="domain-title">Core Engineering Stack &amp; Skills</span>
+              </div>
+              <span class="domain-badge" style="color:var(--pink);border-color:rgba(244,114,182,0.35);background:rgba(244,114,182,0.12);">50 Verified Skills</span>
+            </div>
+            <div class="skills-wrap" id="skillsWrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="actions-bar" id="actionsBar" aria-label="Profile Links"></nav>
+  </main>
+
+  <script>
+    const FALLBACK_DATA = {
+      identity: {
+        name: "Vikalp Sharma",
+        handle: "vikalp@smxf: ~",
+        org: "Vikalp-SMXF (SMXF)",
+        role: "Researcher at CloudTale",
+        mail: "m4xcyan@gmail.com",
+        eyebrow: "SYSTEMS · CRYPTO · DSP · AI · MCU",
+        focus: "Systems · PQC · Audio DSP · AI · MCU"
+      },
+      stats: {
+        repo_count: 20,
+        total_bytes: 2699357,
+        language_count: 12,
+        languages: [
+          { name: "Python", short: "Py", pct: 42.0, dark: "#38BDF8", light: "#0284C7" },
+          { name: "HTML/UI", short: "HTML", pct: 23.2, dark: "#F472B6", light: "#DB2777" },
+          { name: "Rust", short: "Rust", pct: 18.2, dark: "#FB923C", light: "#EA580C" },
+          { name: "GDScript", short: "GD", pct: 5.4, dark: "#A78BFA", light: "#6D28D9" },
+          { name: "C/C++/GLSL", short: "C/C++", pct: 4.8, dark: "#34D399", light: "#059669" },
+          { name: "Shell/Java/Bat", short: "Other", pct: 6.5, dark: "#94A3B8", light: "#64748B" }
+        ]
+      },
+      ticker: [
+        "ORTHO-EKR · forbid(unsafe_code) PQC",
+        "Mx5ic v2 · 6-Band Wiener ANC + DSP",
+        "DarkMaxxer · Local Rust 70B+ IDE",
+        "MXCP · 441-Tool Semantic CDP MCP",
+        "HdnS & MAIX · 3D RL + 57-Ch Lab"
+      ],
+      whoami: [
+        { title: "Systems, PQC & Audio DSP", sub: "Rust, Pure-C Wayland, OpenGL 3.3 & Wiener ANC", dark: "#38BDF8", light: "#0284C7", category: "systems" },
+        { title: "Local AI, MCP & RL Agents", sub: "441-tool CDP server, GGUF IDE & GDScript DQNs", dark: "#818CF8", light: "#4F46E5", category: "ai" },
+        { title: "Embedded & Edge Hardware", sub: "RP2040 PIO, ESP32, SSD1306 & Serial Buses", dark: "#34D399", light: "#059669", category: "embedded" }
+      ],
+      projects: [
+        { name: "ORTHO-EKR", lang: "Rust", desc: "5-layer PQC ratchet · forbid(unsafe_code)", url: "https://github.com/Vikalp-Sharma/ORTHO-EKR", category: "systems" },
+        { name: "Mx5ic v2", lang: "Rust", desc: "Zero-alloc RT DSP · 0.58B Conformer", url: "https://github.com/Vikalp-Sharma/Mx5ic", category: "systems" },
+        { name: "DarkMaxxer 2.0", lang: "Rust + Py", desc: "Local AI IDE · 70B+ GGUF / AirLLM", url: "https://github.com/Vikalp-Sharma/DarkMaxxer", category: "systems" },
+        { name: "MaxPaper", lang: "Pure C", desc: "Wayland wlr-layer-shell video daemon", url: "https://github.com/Vikalp-Sharma/MaxPaper", category: "systems" },
+        { name: "MXCP", lang: "Python", desc: "FastMCP 2.0 · 441 semantic CDP tools", url: "https://github.com/Vikalp-Sharma/MXCP", category: "ai" },
+        { name: "MAIX", lang: "HTML / JS", desc: "57-chapter AI, RL & Voice lab academy", url: "https://github.com/Vikalp-Sharma/MAIX", category: "ai" },
+        { name: "HdnS", lang: "GDScript", desc: "Godot 4 tri-window 3D multi-agent DQN", url: "https://github.com/Vikalp-Sharma/HdnS", category: "ai" },
+        { name: "AIT", lang: "Python", desc: "Offline MFCC audio, gesture & text ML", url: "https://github.com/Vikalp-Sharma/AIT", category: "ai" },
+        { name: "EX20", lang: "C++ / MCU", desc: "UART Bridge", url: "https://github.com/Vikalp-Sharma/EX20", category: "embedded" },
+        { name: "Olesm", lang: "C++ / MCU", desc: "SSD1306 OLED", url: "https://github.com/Vikalp-Sharma/Olesm", category: "embedded" },
+        { name: "NPXLM", lang: "C++ / MCU", desc: "RP2040 PIO RGB", url: "https://github.com/Vikalp-Sharma/NPXLM", category: "embedded" },
+        { name: "Maxstick", lang: "C++ / MCU", desc: "Analog Stick", url: "https://github.com/Vikalp-Sharma/Maxstick", category: "embedded" },
+        { name: "MexDex", lang: "C++ / MCU", desc: "Macropad HID", url: "https://github.com/Vikalp-Sharma/MexDex", category: "embedded" },
+        { name: "PyAlert", lang: "C++ / MCU", desc: "Serial Alerts", url: "https://github.com/Vikalp-Sharma/PyAlert", category: "embedded" }
+      ],
+      skills: ["Rust","Python","C / C++","GDScript","GLSL / OpenGL","Wayland","FastMCP / CDP","Post-Quantum Crypto","Real-Time DSP","ROS & Robotics","ESP32 / RP2040","Scikit-Learn","Flask","Godot 4","Prompt Engineering"],
+      links: [
+        { label: "GitHub", href: "https://github.com/Vikalp-Sharma/", title: "Vikalp-Sharma on GitHub" },
+        { label: "LinkedIn", href: "https://www.linkedin.com/in/vikalp-sharma-170ba5356/", title: "Vikalp Sharma on LinkedIn" },
+        { label: "Instagram", href: "https://instagram.com/m4xcyan/", title: "@m4xcyan on Instagram" },
+        { label: "Organisation", href: "https://github.com/Vikalp-SMXF/", title: "Vikalp-SMXF Organisation" },
+        { label: "Email", href: "mailto:m4xcyan@gmail.com", title: "Email m4xcyan@gmail.com" }
+      ]
+    };
+
+    const isLight = () => {
+      const forced = document.documentElement.getAttribute("data-theme");
+      if (forced) return forced === "light";
+      return window.matchMedia("(prefers-color-scheme: light)").matches;
+    };
+
+    let activeFilter = null;
+    function applyFilter(cat) {
+      activeFilter = activeFilter === cat ? null : cat;
+      document.querySelectorAll(".whoami-row").forEach((el) => {
+        el.classList.toggle("active", activeFilter === el.dataset.cat);
+      });
+      document.querySelectorAll(".domain-card").forEach((card) => {
+        const c = card.dataset.cat;
+        card.classList.toggle("dimmed", Boolean(activeFilter && c !== activeFilter));
+      });
+    }
+
+    function renderProfile(data) {
+      const mb = (data.stats.total_bytes / 1e6).toFixed(2) + " MB";
+      document.getElementById("shellTitle").textContent = data.identity.handle;
+      document.getElementById("eyebrowText").textContent = data.identity.eyebrow;
+      document.getElementById("heroName").textContent = data.identity.name;
+      document.getElementById("roleText").textContent = data.identity.role;
+      document.getElementById("repoStatsPill").textContent = `${data.stats.repo_count} REPOS · ${mb}`;
+      document.getElementById("langStatsPill").textContent = `50 SKILLS · ${data.stats.language_count} LANGS`;
+      document.getElementById("fpMeta").textContent = `${mb} · ${data.stats.language_count} LANGS`;
+      document.getElementById("metaOrg").textContent = data.identity.org;
+      document.getElementById("metaFocus").textContent = data.identity.focus;
+      const mailEl = document.getElementById("metaMail");
+      mailEl.textContent = data.identity.mail;
+      mailEl.href = `mailto:${data.identity.mail}`;
+
+      // Language bar & legend
+      const fpBar = document.getElementById("fpBar");
+      const fpLegend = document.getElementById("fpLegend");
+      fpBar.innerHTML = "";
+      fpLegend.innerHTML = "";
+      data.stats.languages.forEach((l) => {
+        const col = isLight() ? l.light : l.dark;
+        const seg = document.createElement("div");
+        seg.style.width = `${l.pct}%`;
+        seg.style.background = col;
+        seg.title = `${l.name}: ${l.pct}%`;
+        fpBar.appendChild(seg);
+
+        const item = document.createElement("div");
+        item.className = "fp-item";
+        item.innerHTML = `<span class="fp-dot" style="background:${col}"></span><span>${l.short} ${l.pct.toFixed(1)}%</span>`;
+        fpLegend.appendChild(item);
+      });
+
+      // $ whoami interactive rows
+      const whoBody = document.getElementById("whoamiBody");
+      whoBody.innerHTML = "";
+      data.whoami.forEach((w, idx) => {
+        const row = document.createElement("div");
+        row.className = "whoami-row";
+        row.dataset.cat = w.category;
+        const col = isLight() ? w.light : w.dark;
+        row.innerHTML = `<span class="whoami-chev" style="color:${col}">&gt;</span><div><div class="whoami-title">${w.title}</div><div class="whoami-sub">${w.sub}</div></div>`;
+        row.addEventListener("click", () => applyFilter(w.category));
+        whoBody.appendChild(row);
+      });
+
+      // Project grids
+      const sysGrid = document.getElementById("systemsGrid");
+      const aiGrid = document.getElementById("aiGrid");
+      const mcuGrid = document.getElementById("embeddedGrid");
+      sysGrid.innerHTML = "";
+      aiGrid.innerHTML = "";
+      mcuGrid.innerHTML = "";
+
+      data.projects.forEach((p) => {
+        if (p.category === "embedded") {
+          const a = document.createElement("a");
+          a.className = "mcu-tile";
+          a.href = p.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.innerHTML = `<span class="mcu-name"><span class="fp-dot" style="background:var(--emerald)"></span>${p.name}</span><span class="mcu-role">${p.desc}</span>`;
+          mcuGrid.appendChild(a);
+        } else {
+          const isSys = p.category === "systems";
+          const col = isSys ? "var(--accent)" : "var(--violet)";
+          const bg = isSys ? "rgba(56,189,248,0.12)" : "rgba(167,139,250,0.12)";
+          const a = document.createElement("a");
+          a.className = "proj-tile";
+          a.href = p.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.innerHTML = `<div class="proj-top"><span class="proj-name">${p.name}</span><span class="proj-lang" style="color:${col};background:${bg};">${p.lang}</span></div><div class="proj-desc">${p.desc}</div>`;
+          (isSys ? sysGrid : aiGrid).appendChild(a);
+        }
+      });
+
+      // Core skills
+      const skillsWrap = document.getElementById("skillsWrap");
+      skillsWrap.innerHTML = "";
+      data.skills.forEach((s) => {
+        const pill = document.createElement("span");
+        pill.className = "skill-pill";
+        pill.textContent = s;
+        skillsWrap.appendChild(pill);
+      });
+
+      // Action links with crisp inline SVG icons
+      const ACTION_ICONS = {
+        GitHub: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>',
+        LinkedIn: '<svg width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="8" y="11.8" text-anchor="middle" fill="currentColor" font-family="Arial,sans-serif" font-size="10" font-weight="bold">in</text></svg>',
+        Instagram: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="14" height="14" rx="4"/><circle cx="8" cy="8" r="3.2"/><circle cx="12" cy="4" r="0.9" fill="currentColor" stroke="none"/></svg>',
+        Organisation: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1v14h4v-3h2v3h4V1H3zm2 11H4v-1h1v1zm0-3H4V8h1v1zm0-3H4V5h1v1zm3 3H7V8h1v1zm0-3H7V5h1v1zm3 6h-1v-1h1v1zm0-3h-1V8h1v1zm0-3h-1V5h1v1z"/></svg>',
+        Email: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="2.5" width="14" height="11" rx="2"/><path d="M2 4 L8 8.8 L14 4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      };
+      const actionsBar = document.getElementById("actionsBar");
+      actionsBar.innerHTML = "";
+      data.links.forEach((lnk) => {
+        const a = document.createElement("a");
+        a.className = "action-btn";
+        a.href = lnk.href;
+        if (!lnk.href.startsWith("mailto:")) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        a.title = lnk.title;
+        a.innerHTML = `${ACTION_ICONS[lnk.label] || ""}<span>${lnk.label}</span>`;
+        actionsBar.appendChild(a);
+      });
+
+      // Ticker rotation
+      let ti = 0;
+      const tickerText = document.getElementById("tickerText");
+      const tickerIdx = document.getElementById("tickerIdx");
+      setInterval(() => {
+        ti = (ti + 1) % data.ticker.length;
+        tickerText.classList.add("swap");
+        setTimeout(() => {
+          tickerText.textContent = data.ticker[ti];
+          tickerIdx.textContent = `0${ti + 1}/0${data.ticker.length}`;
+          tickerText.classList.remove("swap");
+        }, 240);
+      }, 4000);
+    }
+
+    // Cursor physics: smooth 3D glass tilt, card spotlights, magnetic buttons
+    (function initCursorPhysics() {
+      if (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const shell = document.getElementById("terminalShell");
+      let tx = window.innerWidth / 2, ty = window.innerHeight / 2;
+      let cx = tx, cy = ty;
+
+      window.addEventListener("pointermove", (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        document.querySelectorAll(".glass-card").forEach((card) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          card.style.setProperty("--my", `${e.clientY - r.top}px`);
+        });
+      });
+
+      function tick() {
+        cx += (tx - cx) * 0.12;
+        cy += (ty - cy) * 0.12;
+        document.documentElement.style.setProperty("--cx", `${cx}px`);
+        document.documentElement.style.setProperty("--cy", `${cy}px`);
+
+        const r = shell.getBoundingClientRect();
+        if (r.width > 0) {
+          const nx = (cx - (r.left + r.width / 2)) / (r.width / 2);
+          const ny = (cy - (r.top + r.height / 2)) / (r.height / 2);
+          const clamp = (v) => Math.max(-1, Math.min(1, v));
+          shell.style.setProperty("--rx", `${(-clamp(ny) * 1.8).toFixed(2)}deg`);
+          shell.style.setProperty("--ry", `${(clamp(nx) * 2.1).toFixed(2)}deg`);
+          shell.style.setProperty("--lx", `${cx - r.left}px`);
+          shell.style.setProperty("--ly", `${cy - r.top}px`);
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      document.addEventListener("pointermove", (e) => {
+        document.querySelectorAll(".action-btn").forEach((btn) => {
+          const r = btn.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width / 2);
+          const dy = e.clientY - (r.top + r.height / 2);
+          const dist = Math.hypot(dx, dy);
+          if (dist < 110) {
+            btn.style.transform = `translate(${(dx * 0.14).toFixed(1)}px, ${(dy * 0.18).toFixed(1)}px)`;
+          } else {
+            btn.style.transform = "";
+          }
+        });
+      });
+    })();
+
+    // Auto theme + manual toggle
+    let currentData = FALLBACK_DATA;
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = isLight() ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      renderProfile(currentData);
+    });
+    window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+      if (!document.documentElement.getAttribute("data-theme")) renderProfile(currentData);
+    });
+
+    // Load live data/profile.json if available, else render fallback immediately
+    renderProfile(FALLBACK_DATA);
+    fetch("./data/profile.json", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (json && json.stats) {
+          currentData = json;
+          renderProfile(json);
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
