@@ -490,37 +490,32 @@ def pack_pills(items: list[str], widths: dict[str, float], key_prefix: str, max_
 
 
 def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[str, Any]) -> str:
-    """Render the unified 1200x624 profile terminal SVG with real GitHub data and optical SMIL animations."""
+    """Render a minimal, spacious 1200x540 profile terminal SVG with real GitHub telemetry."""
     t = theme
-    W, H = 1200, 624
-    win_h = H - 36  # 588 -> y=18..606
-    content_bottom = 588
-    left_x, left_w = 42, 380
-    cx, cw = 446, 716
-    inner_pad = 15
+    W, H = 1200, 540
+    win_h = H - 40  # 500 -> y=20..520
+    content_bottom = 496
+    left_x, left_w = 52, 396
+    cx, cw = 492, 656
+    inner_pad = 20
 
     ds_attr = ' filter="url(#ds)"' if t.use_shadow else ""
     mb_str = f"{stats['total_bytes'] / 1_000_000:.2f} MB"
     badge_repos_text = f"{stats['repo_count']} REPOS · {mb_str}"
-    badge_skills_text = f"50 SKILLS · {stats['language_count']} LANGS"
 
     role_text = "Researcher at CloudTale"
-    role_w = max(218.0, round(widths["role"] + 46.0, 1))
+    role_w = max(224.0, round(widths["role"] + 48.0, 1))
     role_x = float(left_x)
     role_text_x = role_x + 24.0 + (role_w - 24.0) / 2.0
 
-    skills_badge_w = round(widths["badge_skills"] + 34.0, 1)
     repos_badge_w = round(widths["badge_repos"] + 34.0, 1)
-    skills_badge_x = 1162.0 - skills_badge_w
-    repos_badge_x = skills_badge_x - 8.0 - repos_badge_w
+    repos_badge_x = 1152.0 - repos_badge_w
 
-    # Right Pane Cards (exact sum = 588 - 72 = 516px)
-    # Card 1: 132px (y=72..204), Card 2: 132px (y=215..347), Card 3: 106px (y=358..464), Card 4: 113px (y=475..588)
+    # Minimal 3-card right stack: 164 + 14 + 114 + 14 + 110 = 416px (y=80..496)
     card_specs = [
-        {"y": 72, "h": 132, "title": "Flagship Systems & Audio DSP", "tag": "Rust · C · Wayland", "icon": "shield", "dark": "#38BDF8", "light": "#0284C7", "begin": "0.0s", "slot": 0},
-        {"y": 215, "h": 132, "title": "AI Tooling, MCP & 3D RL", "tag": "Python · GDScript · HTML", "icon": "spark", "dark": "#A78BFA", "light": "#6D28D9", "begin": "1.1s", "slot": 1},
-        {"y": 358, "h": 106, "title": "Embedded Hardware & Firmware", "tag": "RP2040 · ESP32 · AVR", "icon": "cpu", "dark": "#34D399", "light": "#059669", "begin": "2.2s", "slot": 2},
-        {"y": 475, "h": 113, "title": "Core Engineering Stack & Skills", "tag": "50 Verified Skills", "icon": "layers", "dark": "#F472B6", "light": "#DB2777", "begin": "3.3s", "slot": 3},
+        {"y": 80,  "h": 164, "title": "Selected Systems",       "tag": "4 Flagship",              "icon": "shield", "dark": "#38BDF8", "light": "#0284C7", "begin": "0.0s", "slot": 0},
+        {"y": 258, "h": 114, "title": "Codebase & Languages",   "tag": badge_repos_text,        "icon": "spark",  "dark": "#A78BFA", "light": "#6D28D9", "begin": "1.2s", "slot": 1},
+        {"y": 386, "h": 110, "title": "Core Engineering Stack", "tag": f"{stats['language_count']} Languages", "icon": "layers", "dark": "#34D399", "light": "#059669", "begin": "2.4s", "slot": 2},
     ]
 
     card_clips = []
@@ -531,7 +526,7 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
         cy, ch = spec["y"], spec["h"]
         accent = spec["dark"] if t.name == "dark" else spec["light"]
         card_clips.append(
-            f'<clipPath id="cc{idx}"><rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="12"/></clipPath>'
+            f'<clipPath id="cc{idx}"><rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="13"/></clipPath>'
         )
         card_defs.append(
             f'<linearGradient id="cbeam{idx}" x1="0%" y1="0%" x2="100%" y2="0%">'
@@ -540,158 +535,178 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
             f'<stop offset="100%" stop-color="{accent}" stop-opacity="0"/>'
             f'</linearGradient>'
             f'<radialGradient id="cglow{idx}" cx="8%" cy="0%" r="55%">'
-            f'<stop offset="0%" stop-color="{accent}" stop-opacity="{"0.12" if t.name == "dark" else "0.07"}"/>'
+            f'<stop offset="0%" stop-color="{accent}" stop-opacity="{"0.11" if t.name == "dark" else "0.065"}"/>'
             f'<stop offset="100%" stop-color="{accent}" stop-opacity="0"/>'
             f'</radialGradient>'
         )
         tag_text = spec["tag"]
-        tag_w = round(widths[f"ctag:{tag_text}"] + 20.0, 1)
+        tag_w = round(widths[f"ctag:{tag_text}"] + 22.0, 1)
         tag_x = cx + cw - inner_pad - tag_w
-        act_kt, act_vals = slot_keytimes(spec["slot"], 4)
+        act_kt, act_vals = slot_keytimes(spec["slot"], 3)
         glow_vals = act_vals.replace("0.22", "0")
-        icon_svg = render_domain_icon(spec["icon"], cx + inner_pad + 4, cy + 13.5, accent)
+        icon_svg = render_domain_icon(spec["icon"], cx + inner_pad + 4, cy + 16.5, accent)
 
         return f'''  <g class="hover-card">
-    <rect class="card-bg" x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="12" fill="{t.card_bg}" fill-opacity="{t.card_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.85"{ds_attr}/>
-    <rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="12" fill="url(#cglow{idx})" opacity="0" clip-path="url(#cc{idx})">
-      <animate attributeName="opacity" values="{glow_vals}" keyTimes="{act_kt}" dur="16s" repeatCount="indefinite"/>
+    <rect class="card-bg" x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="13" fill="{t.card_bg}" fill-opacity="{t.card_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.9"{ds_attr}/>
+    <rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="13" fill="url(#cglow{idx})" opacity="0" clip-path="url(#cc{idx})">
+      <animate attributeName="opacity" values="{glow_vals}" keyTimes="{act_kt}" dur="12s" repeatCount="indefinite"/>
     </rect>
-    <rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="12" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="1" opacity="0.22">
-      <animate attributeName="opacity" values="{act_vals}" keyTimes="{act_kt}" dur="16s" repeatCount="indefinite"/>
+    <rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="13" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="1" opacity="0.22">
+      <animate attributeName="opacity" values="{act_vals}" keyTimes="{act_kt}" dur="12s" repeatCount="indefinite"/>
     </rect>
-    <line x1="{cx + 14}" y1="{cy + 0.8}" x2="{cx + cw - 14}" y2="{cy + 0.8}" stroke="{t.border}" stroke-opacity="{"0.08" if t.name == "dark" else "0.75"}" stroke-width="0.7" stroke-linecap="round"/>
-    <line x1="{cx + 14}" y1="{cy + 0.8}" x2="{cx + 190}" y2="{cy + 0.8}" stroke="{accent}" stroke-opacity="0.82" stroke-width="1.7" stroke-linecap="round"/>
-    <rect x="250" y="{cy}" width="200" height="1.8" fill="url(#cbeam{idx})" clip-path="url(#cc{idx})">
-      <animate attributeName="x" values="250;1220" begin="{spec["begin"]}" dur="5.2s" repeatCount="indefinite"/>
+    <line x1="{cx + 16}" y1="{cy + 0.8}" x2="{cx + cw - 16}" y2="{cy + 0.8}" stroke="{t.border}" stroke-opacity="{"0.08" if t.name == "dark" else "0.75"}" stroke-width="0.7" stroke-linecap="round"/>
+    <line x1="{cx + 16}" y1="{cy + 0.8}" x2="{cx + 188}" y2="{cy + 0.8}" stroke="{accent}" stroke-opacity="0.82" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="260" y="{cy}" width="210" height="1.8" fill="url(#cbeam{idx})" clip-path="url(#cc{idx})">
+      <animate attributeName="x" values="260;1220" begin="{spec["begin"]}" dur="5.0s" repeatCount="indefinite"/>
     </rect>
-    <rect x="{cx + inner_pad}" y="{cy + 9.5}" width="20" height="20" rx="6" fill="{accent}" fill-opacity="0.14" stroke="{accent}" stroke-opacity="0.34" stroke-width="0.65"/>
+    <rect x="{cx + inner_pad}" y="{cy + 12.5}" width="20" height="20" rx="6" fill="{accent}" fill-opacity="0.14" stroke="{accent}" stroke-opacity="0.34" stroke-width="0.65"/>
     {icon_svg}
-    <text x="{cx + inner_pad + 27}" y="{cy + 23.5}" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="12.6" font-weight="700">{html.escape(spec["title"])}</text>
-    <circle cx="{tag_x - 11:.1f}" cy="{cy + 19.5}" r="3" fill="{accent}">
-      <animate attributeName="opacity" values="{act_vals}" keyTimes="{act_kt}" dur="16s" repeatCount="indefinite"/>
+    <text x="{cx + inner_pad + 28}" y="{cy + 26.5}" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="13.2" font-weight="700">{html.escape(spec["title"])}</text>
+    <circle cx="{tag_x - 11:.1f}" cy="{cy + 22.5}" r="3" fill="{accent}">
+      <animate attributeName="opacity" values="{act_vals}" keyTimes="{act_kt}" dur="12s" repeatCount="indefinite"/>
     </circle>
-    <rect x="{tag_x:.1f}" y="{cy + 10.5}" width="{tag_w:.1f}" height="18" rx="9" fill="{accent}" fill-opacity="0.13" stroke="{accent}" stroke-opacity="0.34" stroke-width="0.65"/>
-    <text x="{tag_x + tag_w / 2:.1f}" y="{cy + 22.8}" text-anchor="middle" fill="{accent}" font-family="{FONT_MONO}" font-size="9.8" font-weight="600">{html.escape(tag_text)}</text>
+    <rect x="{tag_x:.1f}" y="{cy + 13.5}" width="{tag_w:.1f}" height="18" rx="9" fill="{accent}" fill-opacity="0.13" stroke="{accent}" stroke-opacity="0.34" stroke-width="0.65"/>
+    <text x="{tag_x + tag_w / 2:.1f}" y="{cy + 25.8}" text-anchor="middle" fill="{accent}" font-family="{FONT_MONO}" font-size="9.8" font-weight="600">{html.escape(tag_text)}</text>
     {body_svg}
   </g>'''
 
-    def build_project_grid(projects: list[tuple[str, str, str, str]], base_y: int, accent_dark: str, accent_light: str) -> str:
-        tile_w = (cw - 2 * inner_pad - 8) / 2  # 339px each
-        tile_h = 39
-        accent = accent_dark if t.name == "dark" else accent_light
-        out = []
-        for idx, (name, lang, desc, _) in enumerate(projects):
-            col = idx % 2
-            row = idx // 2
-            tx = cx + inner_pad + col * (tile_w + 8)
-            ty = base_y + row * (tile_h + 6)
-            lw = round(widths[f"plang:{lang}"] + 14.0, 1)
-            lx = tx + tile_w - 8 - lw
-            out.append(
-                f'<g class="hover-tile">'
-                f'<rect x="{tx + 1:.1f}" y="{ty + 2.5:.1f}" width="{tile_w:.1f}" height="{tile_h}" rx="8.5" fill="#000000" fill-opacity="{"0.28" if t.name == "dark" else "0.05"}"/>'
-                f'<rect class="tile-bg" x="{tx:.1f}" y="{ty:.1f}" width="{tile_w:.1f}" height="{tile_h}" rx="8.5" '
-                f'fill="{t.tile_bg}" fill-opacity="{t.tile_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.65"/>'
-                f'<line x1="{tx + 10:.1f}" y1="{ty + 0.7:.1f}" x2="{tx + tile_w - 10:.1f}" y2="{ty + 0.7:.1f}" stroke="#FFFFFF" stroke-opacity="{t.specular_op}" stroke-width="0.6" stroke-linecap="round"/>'
-                f'<text x="{tx + 10:.1f}" y="{ty + 15.5:.1f}" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="11.6" font-weight="700">{html.escape(name)}</text>'
-                f'<rect x="{lx:.1f}" y="{ty + 5.5:.1f}" width="{lw:.1f}" height="14.5" rx="7.25" fill="{accent}" fill-opacity="0.13" stroke="{accent}" stroke-opacity="0.30" stroke-width="0.55"/>'
-                f'<text x="{lx + lw / 2:.1f}" y="{ty + 15.5:.1f}" text-anchor="middle" fill="{accent}" font-family="{FONT_MONO}" font-size="8.8" font-weight="600">{html.escape(lang)}</text>'
-                f'<text x="{tx + 10:.1f}" y="{ty + 30.5:.1f}" fill="{t.text_lo}" font-family="{FONT_SANS}" font-size="10.2" font-weight="500">{html.escape(desc)}</text>'
-                f'</g>'
-            )
-        return "".join(out)
-
-    # Card 1 & Card 2 bodies
-    cards_svg.append(card_shell(1, card_specs[0], build_project_grid(SYSTEM_PROJECTS, 110, "#38BDF8", "#0284C7")))
-    cards_svg.append(card_shell(2, card_specs[1], build_project_grid(AI_PROJECTS, 253, "#A78BFA", "#6D28D9")))
-
-    # Card 3: 6 Embedded hardware modules in a clean 3x2 grid
-    mcu_out = []
-    mcu_w = (cw - 2 * inner_pad - 16) / 3  # ~223px each
-    mcu_h = 25
-    mcu_accent = "#34D399" if t.name == "dark" else "#059669"
-    for idx, (m_name, m_role, _) in enumerate(EMBEDDED_MODULES):
-        col = idx % 3
-        row = idx // 3
-        mx = cx + inner_pad + col * (mcu_w + 8)
-        my = 396 + row * (mcu_h + 6)
-        mcu_out.append(
+    # Card 1: 4 spacious flagship tiles in a 2x2 grid
+    minimal_projects = [
+        ("ORTHO-EKR", "Rust", "5-Layer Post-Quantum Keychain"),
+        ("Mx5ic v2", "Rust", "Real-Time Wiener ANC & DSP"),
+        ("MXCP", "Python", "441-Tool Semantic Browser MCP"),
+        ("DarkMaxxer", "Rust", "Local 70B+ Agentic AI IDE"),
+    ]
+    tile_gap = 12.0
+    tile_w = (cw - 2 * inner_pad - tile_gap) / 2.0  # 302px
+    tile_h = 47.0
+    sys_accent = "#38BDF8" if t.name == "dark" else "#0284C7"
+    proj_tiles_svg = []
+    for idx, (name, lang, desc) in enumerate(minimal_projects):
+        col, row = idx % 2, idx // 2
+        tx = cx + inner_pad + col * (tile_w + tile_gap)
+        ty = 124.0 + row * (tile_h + 10.0)
+        lw = round(widths[f"plang:{lang}"] + 16.0, 1)
+        lx = tx + tile_w - 11.0 - lw
+        proj_tiles_svg.append(
             f'<g class="hover-tile">'
-            f'<rect class="tile-bg" x="{mx:.1f}" y="{my:.1f}" width="{mcu_w:.1f}" height="{mcu_h}" rx="7.5" '
-            f'fill="{t.tile_bg}" fill-opacity="{t.tile_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.65"/>'
-            f'<circle cx="{mx + 11:.1f}" cy="{my + 12.5:.1f}" r="2.5" fill="{mcu_accent}"/>'
-            f'<text x="{mx + 19:.1f}" y="{my + 16.2:.1f}" fill="{t.text_hi}" font-family="{FONT_MONO}" font-size="10.6" font-weight="700">{html.escape(m_name)}</text>'
-            f'<text x="{mx + mcu_w - 9:.1f}" y="{my + 16.0:.1f}" text-anchor="end" fill="{t.text_lo}" font-family="{FONT_SANS}" font-size="10.0" font-weight="500">{html.escape(m_role)}</text>'
+            f'<rect x="{tx + 1:.1f}" y="{ty + 2.5:.1f}" width="{tile_w:.1f}" height="{tile_h:.1f}" rx="9.5" fill="#000000" fill-opacity="{"0.26" if t.name == "dark" else "0.05"}"/>'
+            f'<rect class="tile-bg" x="{tx:.1f}" y="{ty:.1f}" width="{tile_w:.1f}" height="{tile_h:.1f}" rx="9.5" fill="{t.tile_bg}" fill-opacity="{t.tile_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.7"/>'
+            f'<line x1="{tx + 12:.1f}" y1="{ty + 0.7:.1f}" x2="{tx + tile_w - 12:.1f}" y2="{ty + 0.7:.1f}" stroke="#FFFFFF" stroke-opacity="{t.specular_op}" stroke-width="0.6" stroke-linecap="round"/>'
+            f'<text x="{tx + 13:.1f}" y="{ty + 19.5:.1f}" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="12.4" font-weight="700">{html.escape(name)}</text>'
+            f'<rect x="{lx:.1f}" y="{ty + 7.5:.1f}" width="{lw:.1f}" height="16" rx="8" fill="{sys_accent}" fill-opacity="0.13" stroke="{sys_accent}" stroke-opacity="0.32" stroke-width="0.6"/>'
+            f'<text x="{lx + lw / 2:.1f}" y="{ty + 18.4:.1f}" text-anchor="middle" fill="{sys_accent}" font-family="{FONT_MONO}" font-size="9.2" font-weight="600">{html.escape(lang)}</text>'
+            f'<text x="{tx + 13:.1f}" y="{ty + 36.5:.1f}" fill="{t.text_lo}" font-family="{FONT_SANS}" font-size="10.8" font-weight="500">{html.escape(desc)}</text>'
             f'</g>'
         )
-    cards_svg.append(card_shell(3, card_specs[2], "".join(mcu_out)))
+    cards_svg.append(card_shell(1, card_specs[0], "".join(proj_tiles_svg)))
 
-    # Card 4: High-signal core stack & skills (2 clean balanced rows)
-    skill_rows = pack_pills(CORE_SKILLS, widths, "cskill", cw - 2 * inner_pad, pad_x=18.0, gap=6.0)
-    assert len(skill_rows) <= 2, f"Core skills wrapped to {len(skill_rows)} rows"
+    # Card 2: Spacious single-row Language Footprint Bar + top 5 chips
+    bar_x, bar_y, bar_w, bar_h = float(cx + inner_pad), 308.0, float(cw - 2 * inner_pad), 10.0
+    segs_svg = []
+    sx = bar_x
+    for idx, lang in enumerate(stats["languages"]):
+        sw = round(bar_w * lang["pct"] / 100.0, 1)
+        if idx == len(stats["languages"]) - 1:
+            sw = round(bar_x + bar_w - sx, 1)
+        col = lang["dark"] if t.name == "dark" else lang["light"]
+        segs_svg.append(f'<rect x="{sx:.1f}" y="{bar_y:.1f}" width="{max(3.0, sw):.1f}" height="{bar_h:.1f}" fill="{col}"/>')
+        sx += sw
+
+    top_langs = stats["languages"][:5]
+    legend_svg = []
+    col_step = bar_w / 5.0
+    for idx, lang in enumerate(top_langs):
+        lx = bar_x + idx * col_step
+        ly = 345.0
+        col = lang["dark"] if t.name == "dark" else lang["light"]
+        legend_svg.append(
+            f'<circle cx="{lx + 4:.1f}" cy="{ly - 3.8:.1f}" r="3.5" fill="{col}"/>'
+            f'<text x="{lx + 13:.1f}" y="{ly:.1f}" fill="{t.text_mid}" font-family="{FONT_MONO}" font-size="10.8" font-weight="600">{lang["short"]} {lang["pct"]:.1f}%</text>'
+        )
+    card2_body = (
+        f'<g clip-path="url(#bar_clip)">{"".join(segs_svg)}'
+        f'<rect x="{cx - 120}" y="{bar_y:.1f}" width="120" height="{bar_h:.1f}" fill="url(#badge_glint)">'
+        f'<animate attributeName="x" values="{cx - 120};{bar_x + bar_w + 40:.1f}" dur="3.8s" repeatCount="indefinite"/></rect></g>'
+        + "".join(legend_svg)
+    )
+    cards_svg.append(card_shell(2, card_specs[1], card2_body))
+
+    # Card 3: 9 crisp, generously padded stack pills across 2 rows
+    minimal_skills = ["Rust", "Python", "C / C++", "GDScript", "Wayland", "OpenGL", "FastMCP", "ESP32 / RP2040", "Godot 4"]
+    skill_rows = pack_pills(minimal_skills, widths, "mskill", cw - 2 * inner_pad, pad_x=22.0, gap=8.0)
+    assert len(skill_rows) <= 2, f"Minimal skills wrapped to {len(skill_rows)} rows"
     skill_out = []
     for r_idx, row in enumerate(skill_rows):
         px = float(cx + inner_pad)
-        py = float(516 + r_idx * 29)
+        py = float(430 + r_idx * 32)
         for s_name, pw in row:
             skill_out.append(
                 f'<g class="hover-pill">'
-                f'<rect class="pill-bg" x="{px:.1f}" y="{py:.1f}" width="{pw:.1f}" height="23" rx="11.5" '
-                f'fill="{t.pill_bg}" fill-opacity="{t.pill_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.7"/>'
-                f'<text x="{px + pw / 2:.1f}" y="{py + 15.2:.1f}" text-anchor="middle" fill="{t.text_pill}" font-family="{FONT_SANS}" font-size="10.8" font-weight="500">{html.escape(s_name)}</text>'
+                f'<rect class="pill-bg" x="{px:.1f}" y="{py:.1f}" width="{pw:.1f}" height="24" rx="12" '
+                f'fill="{t.pill_bg}" fill-opacity="{t.pill_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.75"/>'
+                f'<text x="{px + pw / 2:.1f}" y="{py + 15.8:.1f}" text-anchor="middle" fill="{t.text_pill}" font-family="{FONT_SANS}" font-size="11.2" font-weight="500">{html.escape(s_name)}</text>'
                 f'</g>'
             )
-            px += pw + 6.0
-    cards_svg.append(card_shell(4, card_specs[3], "".join(skill_out)))
+            px += pw + 8.0
+    cards_svg.append(card_shell(3, card_specs[2], "".join(skill_out)))
 
-    # Vertical slot ticker (20s loop, 5 items -> 4s per item)
+    # Minimal 4-item vertical slot ticker (16s loop -> 4s per item)
+    minimal_ticker = [
+        "ORTHO-EKR · Post-Quantum Rust",
+        "Mx5ic v2 · Real-Time Audio DSP",
+        "MXCP · 441-Tool Browser MCP",
+        "DarkMaxxer · Local 70B+ IDE",
+    ]
     ticker_items = []
     counter_items = []
-    n_items = len(FOCUS_TICKER)
-    slot_h = 26
-    for i, item in enumerate(FOCUS_TICKER):
+    n_items = len(minimal_ticker)
+    slot_h = 28
+    for i, item in enumerate(minimal_ticker):
         s = i / n_items
-        enter = s + 0.025
-        hold_end = s + 0.175
-        exit_end = s + 0.200
+        enter = s + 0.03
+        hold_end = s + 0.22
+        exit_end = s + 0.25
         if i == 0:
-            t_kt = f"0;{hold_end:.4f};{exit_end:.4f};0.9750;1"
+            t_kt = f"0;{hold_end:.4f};{exit_end:.4f};0.9700;1"
             t_vals = f"0 0;0 0;0 -{slot_h};0 {slot_h};0 0"
             t_splines = "0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1"
-            o_kt = f"0;{hold_end:.4f};{exit_end:.4f};0.9750;1"
+            o_kt = t_kt
             o_vals = "1;1;0;0;1"
-            o_splines = "0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1"
-            c_kt = f"0;{exit_end:.4f};1"
-            c_vals = "1;0;0"
+            o_splines = t_splines
+            c_kt, c_vals = f"0;{exit_end:.4f};1", "1;0;0"
             init_y, init_op = 0, 1
         else:
             t_kt = f"0;{s:.4f};{enter:.4f};{hold_end:.4f};{exit_end:.4f};1"
             t_vals = f"0 {slot_h};0 {slot_h};0 0;0 0;0 -{slot_h};0 {slot_h}"
             t_splines = "0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1"
-            o_kt = f"0;{s:.4f};{enter:.4f};{hold_end:.4f};{exit_end:.4f};1"
-            o_vals = "0;0;1;1;0;0"
-            o_splines = "0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1"
+            o_kt, o_vals, o_splines = t_kt, "0;0;1;1;0;0", t_splines
             c_kt = f"0;{s:.4f};{exit_end:.4f};1" if i < n_items - 1 else f"0;{s:.4f};1"
             c_vals = "0;1;0;0" if i < n_items - 1 else "0;1;1"
             init_y, init_op = slot_h, 0
 
         ticker_items.append(
             f'''    <g opacity="{init_op}" transform="translate(0,{init_y})">
-      <animateTransform attributeName="transform" type="translate" values="{t_vals}" keyTimes="{t_kt}" calcMode="spline" keySplines="{t_splines}" dur="20s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="{o_vals}" keyTimes="{o_kt}" calcMode="spline" keySplines="{o_splines}" dur="20s" repeatCount="indefinite"/>
-      <text x="84" y="205.5" fill="url(#ag)" font-family="{FONT_MONO}" font-size="11.6" font-weight="600">{html.escape(item)}</text>
+      <animateTransform attributeName="transform" type="translate" values="{t_vals}" keyTimes="{t_kt}" calcMode="spline" keySplines="{t_splines}" dur="16s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="{o_vals}" keyTimes="{o_kt}" calcMode="spline" keySplines="{o_splines}" dur="16s" repeatCount="indefinite"/>
+      <text x="{left_x + 44}" y="227" fill="url(#ag)" font-family="{FONT_MONO}" font-size="12.0" font-weight="600">{html.escape(item)}</text>
     </g>'''
         )
         counter_items.append(
-            f'<text x="{left_x + left_w - 12}" y="205" text-anchor="end" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="9.5" opacity="{1 if i == 0 else 0}">0{i + 1}/0{n_items}'
-            f'<animate attributeName="opacity" values="{c_vals}" keyTimes="{c_kt}" calcMode="discrete" dur="20s" repeatCount="indefinite"/>'
+            f'<text x="{left_x + left_w - 14}" y="226.5" text-anchor="end" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="9.8" opacity="{1 if i == 0 else 0}">0{i + 1}/0{n_items}'
+            f'<animate attributeName="opacity" values="{c_vals}" keyTimes="{c_kt}" calcMode="discrete" dur="16s" repeatCount="indefinite"/>'
             f'</text>'
         )
 
-    # $ whoami rows
+    # Spacious $ whoami rows (44px pitch)
+    minimal_whoami = [
+        ("Systems, PQC & Audio DSP", "Rust, Pure-C Wayland & Wiener ANC", "#38BDF8", "#0284C7"),
+        ("AI Tooling, MCP & 3D RL", "441-tool CDP, GGUF IDE & Godot 4", "#818CF8", "#4F46E5"),
+        ("Embedded & Firmware", "RP2040 PIO, ESP32 & SSD1306", "#34D399", "#059669"),
+    ]
     whoami_svg = []
-    for i, (title, sub, c_dark, c_light, _) in enumerate(WHOAMI_ROWS):
-        ry = 281 + i * 38
+    for i, (title, sub, c_dark, c_light) in enumerate(minimal_whoami):
+        ry = 315 + i * 44
         col = c_dark if t.name == "dark" else c_light
         if i == 0:
             w_kt, w_vals = "0;0.28;0.35;0.95;1", "1;1;0.28;0.28;1"
@@ -701,66 +716,19 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
             w_kt, w_vals = "0;0.64;0.70;0.96;1", "0.28;0.28;1;1;0.28"
         whoami_svg.append(
             f'  <g>\n'
-            f'    <text x="64" y="{ry}" fill="{col}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">&gt;'
+            f'    <text x="{left_x + 22}" y="{ry}" fill="{col}" font-family="{FONT_MONO}" font-size="12" font-weight="700">&gt;'
             f'<animate attributeName="opacity" values="{w_vals}" keyTimes="{w_kt}" dur="9s" repeatCount="indefinite"/></text>\n'
-            f'    <text x="78" y="{ry}" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="11.5" font-weight="600">{html.escape(title)}</text>\n'
-            f'    <text x="78" y="{ry + 14}" fill="{t.text_lo}" font-family="{FONT_SANS}" font-size="10.2">{html.escape(sub)}</text>\n'
+            f'    <text x="{left_x + 38}" y="{ry}" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="12.2" font-weight="600">{html.escape(title)}</text>\n'
+            f'    <text x="{left_x + 38}" y="{ry + 16}" fill="{t.text_lo}" font-family="{FONT_SANS}" font-size="10.8">{html.escape(sub)}</text>\n'
             f'  </g>'
-        )
-
-    # Language Footprint Bar + Telemetry Card (bottom-left y=402..588, h=186)
-    tel_y = 402
-    tel_h = content_bottom - tel_y
-    bar_x, bar_y, bar_w, bar_h = 58.0, 434.0, float(left_w - 32), 8.0
-    segs_svg = []
-    sx = bar_x
-    for idx, lang in enumerate(stats["languages"]):
-        sw = round(bar_w * lang["pct"] / 100.0, 1)
-        if idx == len(stats["languages"]) - 1:
-            sw = round(bar_x + bar_w - sx, 1)
-        col = lang["dark"] if t.name == "dark" else lang["light"]
-        segs_svg.append(
-            f'<rect x="{sx:.1f}" y="{bar_y:.1f}" width="{max(2.0, sw):.1f}" height="{bar_h:.1f}" fill="{col}"/>'
-        )
-        sx += sw
-
-    legend_svg = []
-    for idx, lang in enumerate(stats["languages"]):
-        row = idx // 3
-        col_i = idx % 3
-        lx = 58.0 + col_i * 116.0
-        ly = 459.0 + row * 17.0
-        col = lang["dark"] if t.name == "dark" else lang["light"]
-        legend_svg.append(
-            f'<circle cx="{lx + 3:.1f}" cy="{ly - 3.5:.1f}" r="3" fill="{col}"/>'
-            f'<text x="{lx + 10:.1f}" y="{ly:.1f}" fill="{t.text_mid}" font-family="{FONT_MONO}" font-size="9.8" font-weight="500">{lang["short"]} {lang["pct"]:.1f}%</text>'
-        )
-
-    tel_rows = [
-        ("org", "Vikalp-SMXF (SMXF)", t.text_hi, "600", FONT_SANS),
-        ("focus", "Systems · PQC · Audio DSP · AI · MCU", t.text_mid, "500", FONT_SANS),
-        ("mail", "m4xcyan@gmail.com", t.badge_fg, "600", FONT_MONO),
-    ]
-    tel_rows_svg = []
-    for i, (k, v, vc, fw, ff) in enumerate(tel_rows):
-        ry = 514 + i * 25
-        div = (
-            f'<line x1="58" y1="{ry + 8.5}" x2="{left_x + left_w - 16}" y2="{ry + 8.5}" stroke="{t.border}" stroke-opacity="0.06" stroke-width="0.6"/>'
-            if i < len(tel_rows) - 1
-            else ""
-        )
-        tel_rows_svg.append(
-            f'<text x="58" y="{ry}" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="11.0">-&gt; {k}</text>'
-            f'<text x="126" y="{ry}" fill="{vc}" font-family="{ff}" font-size="11.4" font-weight="{fw}">{html.escape(v)}</text>'
-            f'{div}'
         )
 
     ag0, ag1, ag2, ag3 = t.ag_stops
     b0, b1 = t.beam
     ao0, ao1, ao2 = t.aurora_op
-    w_color0 = WHOAMI_ROWS[0][2] if t.name == "dark" else WHOAMI_ROWS[0][3]
-    w_color1 = WHOAMI_ROWS[1][2] if t.name == "dark" else WHOAMI_ROWS[1][3]
-    w_color2 = WHOAMI_ROWS[2][2] if t.name == "dark" else WHOAMI_ROWS[2][3]
+    w_c0 = minimal_whoami[0][2] if t.name == "dark" else minimal_whoami[0][3]
+    w_c1 = minimal_whoami[1][2] if t.name == "dark" else minimal_whoami[1][3]
+    w_c2 = minimal_whoami[2][2] if t.name == "dark" else minimal_whoami[2][3]
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
 <title>Vikalp Sharma — Systems, AI &amp; Embedded Engineering Profile</title>
@@ -768,57 +736,34 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
   <style>
     .hover-card, .hover-tile, .hover-pill {{ cursor: pointer; }}
     .hover-card .card-bg, .hover-tile .tile-bg, .hover-pill .pill-bg {{
-      transition: fill-opacity 0.22s ease, stroke-opacity 0.22s ease, stroke 0.22s ease, transform 0.22s ease;
+      transition: fill-opacity 0.22s ease, stroke-opacity 0.22s ease, stroke 0.22s ease;
     }}
-    .hover-card:hover .card-bg {{
-      fill-opacity: 0.96;
-      stroke: {t.badge_fg};
-      stroke-opacity: 0.45;
-    }}
-    .hover-tile:hover .tile-bg {{
-      fill-opacity: 1;
-      stroke: {t.badge_fg};
-      stroke-opacity: 0.68;
-    }}
-    .hover-pill:hover .pill-bg {{
-      fill-opacity: 1;
-      stroke: {t.badge_fg};
-      stroke-opacity: 0.62;
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      * {{ animation: none !important; transition: none !important; }}
-    }}
+    .hover-card:hover .card-bg {{ fill-opacity: 0.96; stroke: {t.badge_fg}; stroke-opacity: 0.45; }}
+    .hover-tile:hover .tile-bg {{ fill-opacity: 1; stroke: {t.badge_fg}; stroke-opacity: 0.72; }}
+    .hover-pill:hover .pill-bg {{ fill-opacity: 1; stroke: {t.badge_fg}; stroke-opacity: 0.65; }}
+    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; transition: none !important; }} }}
   </style>
-  <!-- Flowing Multi-Stop Accent Gradient -->
   <linearGradient id="ag" x1="0%" y1="0%" x2="100%" y2="0%">
     <stop offset="0%" stop-color="{ag0}"><animate attributeName="stop-color" values="{ag0};{ag1};{ag2};{ag3};{ag0}" dur="7s" repeatCount="indefinite"/></stop>
     <stop offset="50%" stop-color="{ag1}"><animate attributeName="stop-color" values="{ag1};{ag2};{ag3};{ag0};{ag1}" dur="7s" repeatCount="indefinite"/></stop>
     <stop offset="100%" stop-color="{ag2}"><animate attributeName="stop-color" values="{ag2};{ag3};{ag0};{ag1};{ag2}" dur="7s" repeatCount="indefinite"/></stop>
   </linearGradient>
-
-  <!-- Traveling Header Energy Beam -->
   <linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="0%">
     <stop offset="0%" stop-color="{b0}" stop-opacity="0"/>
     <stop offset="50%" stop-color="{b0}" stop-opacity="0.95"/>
     <stop offset="100%" stop-color="{b1}" stop-opacity="0"/>
   </linearGradient>
-
-  <!-- Soft Aurora Mesh Gradients -->
   <radialGradient id="gb" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0EA5E9" stop-opacity="{ao0}"/><stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/></radialGradient>
   <radialGradient id="gp" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7C3AED" stop-opacity="{ao1}"/><stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/></radialGradient>
   <radialGradient id="ge" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#10B981" stop-opacity="{ao2}"/><stop offset="100%" stop-color="#10B981" stop-opacity="0"/></radialGradient>
-
-  <!-- Precision Engineering Dot Grid -->
-  <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse">
+  <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
     <circle cx="1.2" cy="1.2" r="0.8" fill="{t.grid_color}" fill-opacity="{t.grid_op}"/>
   </pattern>
   <radialGradient id="gridfade" cx="50%" cy="50%" r="60%">
     <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
     <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
   </radialGradient>
-  <mask id="gridmask"><rect x="20" y="56" width="1160" height="{win_h - 38}" fill="url(#gridfade)"/></mask>
-
-  <!-- Outer Border Prismatic Shimmer -->
+  <mask id="gridmask"><rect x="24" y="60" width="1152" height="{win_h - 40}" fill="url(#gridfade)"/></mask>
   <linearGradient id="bs" x1="-0.5" y1="0" x2="0.5" y2="0" gradientUnits="objectBoundingBox">
     <stop offset="0%" stop-color="{t.shimmer}" stop-opacity="0"/>
     <stop offset="40%" stop-color="{t.shimmer}" stop-opacity="0"/>
@@ -828,29 +773,25 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
     <animate attributeName="x1" values="-0.5;1.5" dur="4.2s" repeatCount="indefinite"/>
     <animate attributeName="x2" values="0.5;2.5" dur="4.2s" repeatCount="indefinite"/>
   </linearGradient>
-
-  <!-- Role Badge Glint -->
   <linearGradient id="badge_glint" x1="0%" y1="0%" x2="100%" y2="0%">
     <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
     <stop offset="50%" stop-color="#FFFFFF" stop-opacity="{"0.28" if t.name == "dark" else "0.55"}"/>
     <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
   </linearGradient>
-
   <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="{t.sheen_op}"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
   <filter id="nf" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="n"/><feColorMatrix type="saturate" values="0" in="n"/></filter>
   <filter id="glow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="3.5"/></filter>
   {"<filter id=\"ds\" x=\"-3%\" y=\"-3%\" width=\"106%\" height=\"108%\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"4\" flood-color=\"#0F172A\" flood-opacity=\"0.055\"/></filter>" if t.use_shadow else ""}
-  <clipPath id="mc"><rect width="{W}" height="{H}" rx="18"/></clipPath>
-  <clipPath id="badge_clip"><rect x="{role_x:.1f}" y="147" width="{role_w:.1f}" height="27" rx="13.5"/></clipPath>
-  <clipPath id="ticker_clip"><rect x="82" y="189" width="290" height="{slot_h}"/></clipPath>
-  <clipPath id="prompt_clip"><rect x="{left_x}" y="186" width="{left_w}" height="32" rx="8.5"/></clipPath>
-  <clipPath id="bar_clip"><rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="4"/></clipPath>
+  <clipPath id="mc"><rect width="{W}" height="{H}" rx="20"/></clipPath>
+  <clipPath id="badge_clip"><rect x="{role_x:.1f}" y="160" width="{role_w:.1f}" height="28" rx="14"/></clipPath>
+  <clipPath id="ticker_clip"><rect x="{left_x + 42}" y="209" width="290" height="{slot_h}"/></clipPath>
+  <clipPath id="prompt_clip"><rect x="{left_x}" y="206" width="{left_w}" height="34" rx="9"/></clipPath>
+  <clipPath id="bar_clip"><rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="5"/></clipPath>
   {"".join(card_clips)}
   {"".join(card_defs)}
 </defs>
 
-<!-- Background Canvas & Drifting Aurora -->
-<rect width="{W}" height="{H}" rx="18" fill="{t.canvas}"/>
+<rect width="{W}" height="{H}" rx="20" fill="{t.canvas}"/>
 <g clip-path="url(#mc)">
   <ellipse cx="220" cy="140" rx="340" ry="220" fill="url(#gb)">
     <animate attributeName="cx" values="200;310;240;200" dur="18s" repeatCount="indefinite"/>
@@ -860,146 +801,126 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
     <animate attributeName="cx" values="980;860;950;980" dur="21s" repeatCount="indefinite"/>
     <animate attributeName="cy" values="180;255;160;180" dur="17s" repeatCount="indefinite"/>
   </ellipse>
-  <ellipse cx="660" cy="520" rx="300" ry="180" fill="url(#ge)">
+  <ellipse cx="660" cy="450" rx="300" ry="180" fill="url(#ge)">
     <animate attributeName="cx" values="620;740;660;620" dur="16s" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="530;450;540;530" dur="19s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="460;390;470;460" dur="19s" repeatCount="indefinite"/>
   </ellipse>
 </g>
-<rect width="{W}" height="{H}" rx="18" filter="url(#nf)" opacity="{t.noise_op}" clip-path="url(#mc)"/>
+<rect width="{W}" height="{H}" rx="20" filter="url(#nf)" opacity="{t.noise_op}" clip-path="url(#mc)"/>
 
 <g clip-path="url(#mc)">
-  <!-- Main Terminal Container -->
-  <rect x="20" y="18" width="1160" height="{win_h}" rx="14" fill="{t.win_bg}" fill-opacity="{t.win_op}"{ds_attr}/>
-  <rect x="20" y="56" width="1160" height="{win_h - 38}" fill="url(#dotgrid)" mask="url(#gridmask)"/>
-  <rect x="20" y="18" width="1160" height="{win_h}" rx="14" fill="none" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.85"/>
-  <line x1="36" y1="18.8" x2="1164" y2="18.8" stroke="#FFFFFF" stroke-opacity="{t.specular_op}" stroke-width="0.8" stroke-linecap="round"/>
+  <rect x="24" y="20" width="1152" height="{win_h}" rx="16" fill="{t.win_bg}" fill-opacity="{t.win_op}"{ds_attr}/>
+  <rect x="24" y="60" width="1152" height="{win_h - 40}" fill="url(#dotgrid)" mask="url(#gridmask)"/>
+  <rect x="24" y="20" width="1152" height="{win_h}" rx="16" fill="none" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.9"/>
+  <line x1="42" y1="20.8" x2="1158" y2="20.8" stroke="#FFFFFF" stroke-opacity="{t.specular_op}" stroke-width="0.8" stroke-linecap="round"/>
 
   <!-- Window Titlebar -->
-  <rect x="20" y="18" width="1160" height="38" rx="14" fill="{t.title_bg}" fill-opacity="{t.title_op}"/>
-  <rect x="20" y="42" width="1160" height="14" fill="{t.title_bg}" fill-opacity="{t.title_op}"/>
-  <line x1="20" y1="56" x2="1180" y2="56" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.65"/>
+  <rect x="24" y="20" width="1152" height="40" rx="16" fill="{t.title_bg}" fill-opacity="{t.title_op}"/>
+  <rect x="24" y="44" width="1152" height="16" fill="{t.title_bg}" fill-opacity="{t.title_op}"/>
+  <line x1="24" y1="60" x2="1176" y2="60" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.65"/>
 
-  <rect x="-220" y="55.1" width="220" height="1.8" fill="url(#beam)" clip-path="url(#mc)">
+  <rect x="-220" y="59.1" width="220" height="1.8" fill="url(#beam)" clip-path="url(#mc)">
     <animate attributeName="x" values="-220;1220" dur="4.8s" repeatCount="indefinite"/>
   </rect>
 
-  <circle cx="44" cy="37" r="5" fill="#FF5F57" fill-opacity="0.92"/><circle cx="62" cy="37" r="5" fill="#FEBC2E" fill-opacity="0.92"/><circle cx="80" cy="37" r="5" fill="#28C840" fill-opacity="0.92"/>
-  <text x="600" y="41" text-anchor="middle" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="11.8" font-weight="600">vikalp@smxf: ~</text>
+  <circle cx="50" cy="40" r="5.2" fill="#FF5F57" fill-opacity="0.92"/><circle cx="69" cy="40" r="5.2" fill="#FEBC2E" fill-opacity="0.92"/><circle cx="88" cy="40" r="5.2" fill="#28C840" fill-opacity="0.92"/>
+  <text x="600" y="44" text-anchor="middle" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="12" font-weight="600">vikalp@smxf: ~</text>
 
-  <!-- Titlebar Right Telemetry (clean, zero CloudTale text) -->
-  <rect x="{repos_badge_x:.1f}" y="26" width="{repos_badge_w:.1f}" height="22" rx="11" fill="{t.card_bg}" fill-opacity="0.92" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.65"/>
-  <circle cx="{repos_badge_x + 14:.1f}" cy="37" r="3.2" fill="{t.dot_repo}"/>
-  <text x="{repos_badge_x + 24:.1f}" y="40.5" fill="{t.text_mid}" font-family="{FONT_MONO}" font-size="10" font-weight="600">{html.escape(badge_repos_text)}</text>
-
-  <rect x="{skills_badge_x:.1f}" y="26" width="{skills_badge_w:.1f}" height="22" rx="11" fill="{t.card_bg}" fill-opacity="0.92" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.65"/>
-  <circle cx="{skills_badge_x + 14:.1f}" cy="37" r="3.4" fill="{t.dot_live}">
+  <!-- Single Clean Titlebar Telemetry Pill (zero CloudTale text) -->
+  <rect x="{repos_badge_x:.1f}" y="29" width="{repos_badge_w:.1f}" height="22" rx="11" fill="{t.card_bg}" fill-opacity="0.92" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.65"/>
+  <circle cx="{repos_badge_x + 14:.1f}" cy="40" r="3.4" fill="{t.dot_live}">
     <animate attributeName="opacity" values="1;0.25;1" dur="2s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="{skills_badge_x + 14:.1f}" cy="37" r="3.4" fill="none" stroke="{t.dot_live}" stroke-width="0.9" opacity="0">
+  <circle cx="{repos_badge_x + 14:.1f}" cy="40" r="3.4" fill="none" stroke="{t.dot_live}" stroke-width="0.9" opacity="0">
     <animate attributeName="r" values="3.4;7.5" dur="2s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0.65;0" dur="2s" repeatCount="indefinite"/>
   </circle>
-  <text x="{skills_badge_x + 24:.1f}" y="40.5" fill="{t.text_mid}" font-family="{FONT_MONO}" font-size="10" font-weight="600">{html.escape(badge_skills_text)}</text>
+  <text x="{repos_badge_x + 24:.1f}" y="43.5" fill="{t.text_mid}" font-family="{FONT_MONO}" font-size="10" font-weight="600">{html.escape(badge_repos_text)}</text>
 
-  <!-- ═══ LEFT COLUMN ═══ -->
-  <g transform="translate({left_x}, 74)">
-    <rect x="0" y="0" width="16" height="16" rx="4.5" fill="{t.badge_bg}" fill-opacity="0.16" stroke="{t.badge_stroke}" stroke-opacity="0.42" stroke-width="0.8"/>
-    <path d="M4.5 5.2 L7.5 8 L4.5 10.8 M8.5 10.8 H11.5" fill="none" stroke="{t.badge_fg}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- ═══ LEFT COLUMN: SPACIOUS IDENTITY + $ whoami ═══ -->
+  <g transform="translate({left_x}, 82)">
+    <rect x="0" y="0" width="17" height="17" rx="4.8" fill="{t.badge_bg}" fill-opacity="0.16" stroke="{t.badge_stroke}" stroke-opacity="0.42" stroke-width="0.8"/>
+    <path d="M4.8 5.5 L7.8 8.5 L4.8 11.5 M8.8 11.5 H12.2" fill="none" stroke="{t.badge_fg}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="{left_x + 24}" y="86" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="10.0" font-weight="600" letter-spacing="1.05">SYSTEMS · CRYPTO · DSP · AI · MCU</text>
-  <text x="{left_x}" y="123" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="29.5" font-weight="700" letter-spacing="-0.4">I'm Vikalp Sharma</text>
-  <rect x="{left_x}" y="132" width="260" height="3.2" rx="1.6" fill="url(#ag)" opacity="{"0.55" if t.name == "dark" else "0.22"}" filter="url(#glow)"/>
-  <rect x="{left_x}" y="132" width="260" height="2.6" rx="1.3" fill="url(#ag)" opacity="0.96"/>
+  <text x="{left_x + 25}" y="94.5" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.2">SYSTEMS · AI · EMBEDDED</text>
+  <text x="{left_x}" y="133" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="31" font-weight="700" letter-spacing="-0.4">I'm Vikalp Sharma</text>
+  <rect x="{left_x}" y="143" width="268" height="3.2" rx="1.6" fill="url(#ag)" opacity="{"0.55" if t.name == "dark" else "0.22"}" filter="url(#glow)"/>
+  <rect x="{left_x}" y="143" width="268" height="2.6" rx="1.3" fill="url(#ag)" opacity="0.96"/>
 
   <!-- Blue Role Pill (ONLY place mentioning Researcher at CloudTale) -->
-  <rect x="{role_x:.1f}" y="147" width="{role_w:.1f}" height="27" rx="13.5" fill="{t.badge_bg}" fill-opacity="0.14" stroke="{t.badge_stroke}" stroke-opacity="0.50" stroke-width="0.95"/>
-  <circle cx="{role_x + 17:.1f}" cy="160.5" r="3.2" fill="{t.badge_fg}"/>
-  <circle cx="{role_x + 17:.1f}" cy="160.5" r="3.2" fill="none" stroke="{t.badge_fg}" stroke-width="1" opacity="0">
+  <rect x="{role_x:.1f}" y="160" width="{role_w:.1f}" height="28" rx="14" fill="{t.badge_bg}" fill-opacity="0.14" stroke="{t.badge_stroke}" stroke-opacity="0.50" stroke-width="0.95"/>
+  <circle cx="{role_x + 17:.1f}" cy="174" r="3.2" fill="{t.badge_fg}"/>
+  <circle cx="{role_x + 17:.1f}" cy="174" r="3.2" fill="none" stroke="{t.badge_fg}" stroke-width="1" opacity="0">
     <animate attributeName="r" values="3.2;9" dur="2.6s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0.72;0" dur="2.6s" repeatCount="indefinite"/>
   </circle>
-  <text x="{role_text_x:.1f}" y="164.5" text-anchor="middle" fill="{t.badge_fg}" font-family="{FONT_SANS}" font-size="11.8" font-weight="600">{role_text}</text>
-  <rect x="-80" y="147" width="64" height="27" fill="url(#badge_glint)" clip-path="url(#badge_clip)">
+  <text x="{role_text_x:.1f}" y="178" text-anchor="middle" fill="{t.badge_fg}" font-family="{FONT_SANS}" font-size="12.0" font-weight="600">{role_text}</text>
+  <rect x="-80" y="160" width="64" height="28" fill="url(#badge_glint)" clip-path="url(#badge_clip)">
     <animate attributeName="x" values="-80;320;320" keyTimes="0;0.42;1" dur="4.8s" repeatCount="indefinite"/>
   </rect>
 
-  <!-- Rotating Flagship Focus Ticker -->
-  <rect x="{left_x}" y="186" width="{left_w}" height="32" rx="8.5" fill="{t.inset_bg}" fill-opacity="{t.inset_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.75"/>
-  <text x="{left_x + 12}" y="205.5" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="12" font-weight="700">&gt;_</text>
-  <rect x="{left_x + 32}" y="196" width="2.5" height="12.5" rx="1" fill="{t.cursor}">
+  <!-- Minimal Rotating Focus Prompt -->
+  <rect x="{left_x}" y="206" width="{left_w}" height="34" rx="9" fill="{t.inset_bg}" fill-opacity="{t.inset_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.8"/>
+  <text x="{left_x + 13}" y="227" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="12.2" font-weight="700">&gt;_</text>
+  <rect x="{left_x + 34}" y="216.5" width="2.5" height="13" rx="1" fill="{t.cursor}">
     <animate attributeName="opacity" values="1;0.15;1" dur="1.1s" repeatCount="indefinite"/>
   </rect>
   <g clip-path="url(#ticker_clip)">
 {chr(10).join(ticker_items)}
   </g>
   {"".join(counter_items)}
-  <rect x="{left_x}" y="216.3" width="0" height="1.7" fill="url(#ag)" opacity="0.82" clip-path="url(#prompt_clip)">
+  <rect x="{left_x}" y="238.2" width="0" height="1.8" fill="url(#ag)" opacity="0.85" clip-path="url(#prompt_clip)">
     <animate attributeName="width" values="0;{left_w}" dur="4s" repeatCount="indefinite"/>
   </rect>
 
-  <!-- Integrated $ whoami Card -->
-  <rect x="{left_x}" y="230" width="{left_w}" height="160" rx="11" fill="{t.inset_bg}" fill-opacity="{t.inset_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.85"{ds_attr}/>
-  <line x1="{left_x + 14}" y1="230.8" x2="{left_x + left_w - 14}" y2="230.8" stroke="#FFFFFF" stroke-opacity="{t.specular_op}" stroke-width="0.75" stroke-linecap="round"/>
-  <line x1="{left_x}" y1="258" x2="{left_x + left_w}" y2="258" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.65"/>
-  <text x="{left_x + 14}" y="248" fill="{t.badge_fg}" font-family="{FONT_MONO}" font-size="11.2" font-weight="700">$ whoami</text>
-  <rect x="{left_x + 76}" y="238.5" width="6.5" height="11.5" rx="1" fill="{t.cursor}">
+  <!-- Spacious $ whoami + Contact Footer Card (y=256..496, h=240) -->
+  <rect x="{left_x}" y="256" width="{left_w}" height="240" rx="13" fill="{t.inset_bg}" fill-opacity="{t.inset_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.9"{ds_attr}/>
+  <line x1="{left_x + 16}" y1="256.8" x2="{left_x + left_w - 16}" y2="256.8" stroke="#FFFFFF" stroke-opacity="{t.specular_op}" stroke-width="0.75" stroke-linecap="round"/>
+  <line x1="{left_x}" y1="288" x2="{left_x + left_w}" y2="288" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.65"/>
+  <text x="{left_x + 16}" y="276" fill="{t.badge_fg}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">$ whoami</text>
+  <rect x="{left_x + 80}" y="266.5" width="6.5" height="11.5" rx="1" fill="{t.cursor}">
     <animate attributeName="opacity" values="0.9;0.1;0.9" dur="1.05s" repeatCount="indefinite"/>
   </rect>
-
-  <g transform="translate({left_x + left_w - 110}, 239)">
-    <rect x="0" y="5" width="2" height="5" rx="1" fill="{w_color0}"><animate attributeName="height" values="3;9;4;8;3" dur="1.6s" repeatCount="indefinite"/><animate attributeName="y" values="7;1;6;2;7" dur="1.6s" repeatCount="indefinite"/></rect>
-    <rect x="4" y="2" width="2" height="8" rx="1" fill="{w_color1}"><animate attributeName="height" values="8;3;9;4;8" dur="1.6s" repeatCount="indefinite"/><animate attributeName="y" values="2;7;1;6;2" dur="1.6s" repeatCount="indefinite"/></rect>
-    <rect x="8" y="4" width="2" height="6" rx="1" fill="{w_color2}"><animate attributeName="height" values="5;9;3;7;5" dur="1.6s" repeatCount="indefinite"/><animate attributeName="y" values="5;1;7;3;5" dur="1.6s" repeatCount="indefinite"/></rect>
+  <g transform="translate({left_x + left_w - 112}, 267)">
+    <rect x="0" y="5" width="2" height="5" rx="1" fill="{w_c0}"><animate attributeName="height" values="3;9;4;8;3" dur="1.6s" repeatCount="indefinite"/><animate attributeName="y" values="7;1;6;2;7" dur="1.6s" repeatCount="indefinite"/></rect>
+    <rect x="4" y="2" width="2" height="8" rx="1" fill="{w_c1}"><animate attributeName="height" values="8;3;9;4;8" dur="1.6s" repeatCount="indefinite"/><animate attributeName="y" values="2;7;1;6;2" dur="1.6s" repeatCount="indefinite"/></rect>
+    <rect x="8" y="4" width="2" height="6" rx="1" fill="{w_c2}"><animate attributeName="height" values="5;9;3;7;5" dur="1.6s" repeatCount="indefinite"/><animate attributeName="y" values="5;1;7;3;5" dur="1.6s" repeatCount="indefinite"/></rect>
   </g>
-  <text x="{left_x + left_w - 14}" y="248" text-anchor="end" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="9.5">sys · profile</text>
+  <text x="{left_x + left_w - 16}" y="276" text-anchor="end" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="9.8">sys · profile</text>
 
-  <rect x="50" y="266" width="{left_w - 16}" height="33" rx="7" fill="{w_color0}" fill-opacity="0.08" stroke="{w_color0}" stroke-opacity="0.26" stroke-width="0.7">
-    <animate attributeName="y" values="266;304;342;266" keyTimes="0;0.3333;0.6667;1" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1" dur="9s" repeatCount="indefinite"/>
-    <animate attributeName="fill" values="{w_color0};{w_color1};{w_color2};{w_color0}" keyTimes="0;0.3333;0.6667;1" dur="9s" repeatCount="indefinite"/>
-    <animate attributeName="stroke" values="{w_color0};{w_color1};{w_color2};{w_color0}" keyTimes="0;0.3333;0.6667;1" dur="9s" repeatCount="indefinite"/>
+  <rect x="{left_x + 10}" y="299" width="{left_w - 20}" height="38" rx="8" fill="{w_c0}" fill-opacity="0.08" stroke="{w_c0}" stroke-opacity="0.28" stroke-width="0.75">
+    <animate attributeName="y" values="299;343;387;299" keyTimes="0;0.3333;0.6667;1" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="{w_c0};{w_c1};{w_c2};{w_c0}" keyTimes="0;0.3333;0.6667;1" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="stroke" values="{w_c0};{w_c1};{w_c2};{w_c0}" keyTimes="0;0.3333;0.6667;1" dur="9s" repeatCount="indefinite"/>
   </rect>
-  <rect x="52" y="270" width="2.6" height="25" rx="1.3" fill="{w_color0}" opacity="0.95">
-    <animate attributeName="y" values="270;308;346;270" keyTimes="0;0.3333;0.6667;1" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1" dur="9s" repeatCount="indefinite"/>
-    <animate attributeName="fill" values="{w_color0};{w_color1};{w_color2};{w_color0}" keyTimes="0;0.3333;0.6667;1" dur="9s" repeatCount="indefinite"/>
+  <rect x="{left_x + 12}" y="304" width="2.8" height="28" rx="1.4" fill="{w_c0}" opacity="0.95">
+    <animate attributeName="y" values="304;348;392;304" keyTimes="0;0.3333;0.6667;1" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="{w_c0};{w_c1};{w_c2};{w_c0}" keyTimes="0;0.3333;0.6667;1" dur="9s" repeatCount="indefinite"/>
   </rect>
 
 {chr(10).join(whoami_svg)}
 
-  <!-- Codebase Footprint & Telemetry Card -->
-  <rect x="{left_x}" y="{tel_y}" width="{left_w}" height="{tel_h}" rx="11" fill="{t.card_bg}" fill-opacity="{t.card_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.85"{ds_attr}/>
-  <line x1="{left_x + 14}" y1="{tel_y + 0.8}" x2="{left_x + left_w - 14}" y2="{tel_y + 0.8}" stroke="#FFFFFF" stroke-opacity="{t.specular_op}" stroke-width="0.75" stroke-linecap="round"/>
-
-  <text x="58" y="423" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="0.8">CODEBASE FOOTPRINT</text>
-  <text x="{left_x + left_w - 16}" y="423" text-anchor="end" fill="{t.text_mid}" font-family="{FONT_MONO}" font-size="9.5" font-weight="600">{mb_str} · {stats["language_count"]} LANGS</text>
-
-  <g clip-path="url(#bar_clip)">
-    {"".join(segs_svg)}
-    <rect x="-120" y="{bar_y:.1f}" width="110" height="{bar_h:.1f}" fill="url(#badge_glint)">
-      <animate attributeName="x" values="-120;{bar_x + bar_w + 40:.1f}" dur="3.8s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  {"".join(legend_svg)}
-  <line x1="58" y1="490" x2="{left_x + left_w - 16}" y2="490" stroke="{t.border}" stroke-opacity="0.08" stroke-width="0.7"/>
-  {"".join(tel_rows_svg)}
+  <line x1="{left_x + 16}" y1="444" x2="{left_x + left_w - 16}" y2="444" stroke="{t.border}" stroke-opacity="0.08" stroke-width="0.7"/>
+  <text x="{left_x + 16}" y="473" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="11">-&gt; org</text>
+  <text x="{left_x + 70}" y="473" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="11.5" font-weight="600">Vikalp-SMXF</text>
+  <text x="{left_x + left_w - 16}" y="473" text-anchor="end" fill="{t.badge_fg}" font-family="{FONT_MONO}" font-size="11.2" font-weight="600">m4xcyan@gmail.com</text>
 
   <!-- Vertical Separator -->
-  <line x1="433" y1="72" x2="433" y2="{content_bottom}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.75"/>
+  <line x1="470" y1="80" x2="470" y2="{content_bottom}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.75"/>
 
-  <!-- ═══ RIGHT PANE: HIGH-SIGNAL PROJECTS, FIRMWARE & CORE STACK ═══ -->
+  <!-- ═══ RIGHT PANE: MINIMAL 3-CARD STACK ═══ -->
 {chr(10).join(cards_svg)}
 </g>
 
 <!-- Floating Ambient Micro-Particles -->
 <g clip-path="url(#mc)">
-  <circle cx="110" cy="565" r="1.1" fill="{ag0}" opacity="0"><animate attributeName="cy" values="565;430;565" dur="13s" repeatCount="indefinite"/><animate attributeName="cx" values="110;122;110" dur="13s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.30;0.30;0" keyTimes="0;0.15;0.82;1" dur="13s" repeatCount="indefinite"/></circle>
-  <circle cx="380" cy="540" r="0.9" fill="{ag1}" opacity="0"><animate attributeName="cy" values="540;380;540" dur="11s" repeatCount="indefinite"/><animate attributeName="cx" values="380;368;380" dur="11s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.26;0.26;0" keyTimes="0;0.15;0.8;1" dur="11s" repeatCount="indefinite"/></circle>
-  <circle cx="720" cy="575" r="1.2" fill="{ag2}" opacity="0"><animate attributeName="cy" values="575;445;575" dur="15s" repeatCount="indefinite"/><animate attributeName="cx" values="720;736;720" dur="15s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.22;0.22;0" keyTimes="0;0.12;0.85;1" dur="15s" repeatCount="indefinite"/></circle>
-  <circle cx="1090" cy="220" r="1.0" fill="{ag3}" opacity="0"><animate attributeName="cy" values="220;125;220" dur="12s" repeatCount="indefinite"/><animate attributeName="cx" values="1090;1078;1090" dur="12s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.24;0.24;0" keyTimes="0;0.15;0.82;1" dur="12s" repeatCount="indefinite"/></circle>
+  <circle cx="110" cy="480" r="1.1" fill="{ag0}" opacity="0"><animate attributeName="cy" values="480;360;480" dur="13s" repeatCount="indefinite"/><animate attributeName="cx" values="110;122;110" dur="13s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.30;0.30;0" keyTimes="0;0.15;0.82;1" dur="13s" repeatCount="indefinite"/></circle>
+  <circle cx="465" cy="460" r="0.9" fill="{ag1}" opacity="0"><animate attributeName="cy" values="460;320;460" dur="11s" repeatCount="indefinite"/><animate attributeName="cx" values="465;455;465" dur="11s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.26;0.26;0" keyTimes="0;0.15;0.8;1" dur="11s" repeatCount="indefinite"/></circle>
+  <circle cx="1090" cy="210" r="1.0" fill="{ag3}" opacity="0"><animate attributeName="cy" values="210;115;210" dur="12s" repeatCount="indefinite"/><animate attributeName="cx" values="1090;1078;1090" dur="12s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.24;0.24;0" keyTimes="0;0.15;0.82;1" dur="12s" repeatCount="indefinite"/></circle>
 </g>
 
-<!-- Outer Shimmer Border, Glass Sheen & Scanline -->
-<rect x="0" y="0" width="{W}" height="{H}" rx="18" fill="none" stroke="url(#bs)" stroke-width="1.4"/>
-<rect x="0" y="0" width="{W}" height="180" rx="18" fill="url(#gl)" clip-path="url(#mc)"/>
+<rect x="0" y="0" width="{W}" height="{H}" rx="20" fill="none" stroke="url(#bs)" stroke-width="1.4"/>
+<rect x="0" y="0" width="{W}" height="170" rx="20" fill="url(#gl)" clip-path="url(#mc)"/>
 <rect x="0" y="0" width="{W}" height="1" fill="{t.scan_color}" fill-opacity="{t.scan_op}" clip-path="url(#mc)">
   <animate attributeName="y" from="0" to="{H}" dur="5.2s" repeatCount="indefinite"/>
 </rect>
@@ -1133,17 +1054,18 @@ def main() -> None:
             print(f"[warn] GitHub API fetch failed, using cached baseline ({exc})")
 
     mb_str = f"{stats['total_bytes'] / 1_000_000:.2f} MB"
+    badge_repos_text = f"{stats['repo_count']} REPOS · {mb_str}"
+    minimal_skills = ["Rust", "Python", "C / C++", "GDScript", "Wayland", "OpenGL", "FastMCP", "ESP32 / RP2040", "Godot 4"]
     measure_items: list[dict[str, Any]] = [
-        {"key": "role", "text": "Researcher at CloudTale", "font_family": FONT_SANS, "font_size": "11.8", "font_weight": "600"},
-        {"key": "badge_repos", "text": f"{stats['repo_count']} REPOS · {mb_str}", "font_family": FONT_MONO, "font_size": "10", "font_weight": "600"},
-        {"key": "badge_skills", "text": f"50 SKILLS · {stats['language_count']} LANGS", "font_family": FONT_MONO, "font_size": "10", "font_weight": "600"},
+        {"key": "role", "text": "Researcher at CloudTale", "font_family": FONT_SANS, "font_size": "12.0", "font_weight": "600"},
+        {"key": "badge_repos", "text": badge_repos_text, "font_family": FONT_MONO, "font_size": "10", "font_weight": "600"},
     ]
-    for tag in ["Rust · C · Wayland", "Python · GDScript · HTML", "RP2040 · ESP32 · AVR", "50 Verified Skills"]:
+    for tag in ["4 Flagship", badge_repos_text, f"{stats['language_count']} Languages"]:
         measure_items.append({"key": f"ctag:{tag}", "text": tag, "font_family": FONT_MONO, "font_size": "9.8", "font_weight": "600"})
-    for _, lang, _, _ in SYSTEM_PROJECTS + AI_PROJECTS:
-        measure_items.append({"key": f"plang:{lang}", "text": lang, "font_family": FONT_MONO, "font_size": "8.8", "font_weight": "600"})
-    for sk in CORE_SKILLS:
-        measure_items.append({"key": f"cskill:{sk}", "text": sk, "font_family": FONT_SANS, "font_size": "10.8", "font_weight": "500"})
+    for lang in ["Rust", "Python"]:
+        measure_items.append({"key": f"plang:{lang}", "text": lang, "font_family": FONT_MONO, "font_size": "9.2", "font_weight": "600"})
+    for sk in minimal_skills:
+        measure_items.append({"key": f"mskill:{sk}", "text": sk, "font_family": FONT_SANS, "font_size": "11.2", "font_weight": "500"})
     for b in BUTTONS:
         measure_items.append({"key": f"btn:{b['label']}", "text": b["label"], "font_family": FONT_SANS, "font_size": "13.5", "font_weight": "600"})
 
