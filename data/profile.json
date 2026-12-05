@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T18:23:18Z",
+  "updated_at": "2026-12-05T19:55:53Z",
   "identity": {
     "name": "Vikalp Sharma",
     "handle": "vikalp@smxf: ~",
@@ -11,48 +11,48 @@
   },
   "stats": {
     "repo_count": 21,
-    "total_bytes": 2756265,
+    "total_bytes": 2825233,
     "language_count": 12,
     "languages": [
       {
         "name": "Python",
         "short": "Py",
-        "pct": 41.5,
+        "pct": 40.4,
         "dark": "#38BDF8",
         "light": "#0284C7"
       },
       {
         "name": "HTML/UI",
         "short": "HTML",
-        "pct": 24.1,
+        "pct": 24.3,
         "dark": "#F472B6",
         "light": "#DB2777"
       },
       {
         "name": "Rust",
         "short": "Rust",
-        "pct": 17.8,
+        "pct": 17.4,
         "dark": "#FB923C",
         "light": "#EA580C"
       },
       {
         "name": "GDScript",
         "short": "GD",
-        "pct": 5.3,
+        "pct": 5.2,
         "dark": "#A78BFA",
         "light": "#6D28D9"
       },
       {
         "name": "C/C++/GLSL",
         "short": "C/C++",
-        "pct": 4.7,
+        "pct": 6.4,
         "dark": "#34D399",
         "light": "#059669"
       },
       {
         "name": "Shell/Java/Bat",
         "short": "Other",
-        "pct": 6.6,
+        "pct": 6.4,
         "dark": "#94A3B8",
         "light": "#64748B"
       }
