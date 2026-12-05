@@ -125,7 +125,7 @@
   <!-- Titlebar Right Telemetry (clean, zero CloudTale text) -->
   <rect x="865.6" y="26" width="138.4" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.92" stroke="#0F172A" stroke-opacity="0.095" stroke-width="0.65"/>
   <circle cx="879.6" cy="37" r="3.2" fill="#0284C7"/>
-  <text x="889.6" y="40.5" fill="#334155" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="600">20 REPOS · 2.70 MB</text>
+  <text x="889.6" y="40.5" fill="#334155" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="600">20 REPOS · 2.75 MB</text>
 
   <rect x="1012.0" y="26" width="150.0" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.92" stroke="#0F172A" stroke-opacity="0.095" stroke-width="0.65"/>
   <circle cx="1026.0" cy="37" r="3.4" fill="#059669">
