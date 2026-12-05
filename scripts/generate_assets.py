@@ -4,14 +4,12 @@
 from __future__ import annotations
 
 import html
-import json
 import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-ASSETS_DIR = ROOT / "assets"
 
 FONT_SANS = (
     "-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Helvetica,Arial,sans-serif"
@@ -26,6 +24,7 @@ SKILL_GROUPS = [
         "accent_dark": "#22D3EE",
         "accent_light": "#0284C7",
         "begin": "0.0s",
+        "slot": 0,
         "icon": "spark",
         "skills": [
             "Artificial Intelligence (AI)",
@@ -41,7 +40,8 @@ SKILL_GROUPS = [
         "title": "Full-Stack, Python & UI Design",
         "accent_dark": "#A78BFA",
         "accent_light": "#6D28D9",
-        "begin": "0.9s",
+        "begin": "1.1s",
+        "slot": 1,
         "icon": "layers",
         "skills": [
             "Programming",
@@ -65,7 +65,8 @@ SKILL_GROUPS = [
         "title": "Robotics & Embedded Systems",
         "accent_dark": "#34D399",
         "accent_light": "#059669",
-        "begin": "1.8s",
+        "begin": "2.2s",
+        "slot": 2,
         "icon": "cpu",
         "skills": [
             "Robotics",
@@ -89,7 +90,8 @@ SKILL_GROUPS = [
         "title": "Game Dev & Interactive Media",
         "accent_dark": "#F472B6",
         "accent_light": "#DB2777",
-        "begin": "2.7s",
+        "begin": "3.3s",
+        "slot": 3,
         "icon": "gamepad",
         "skills": [
             "Godot",
@@ -151,7 +153,6 @@ BUTTONS = [
         "file": "btn-github.svg",
         "label": "GitHub",
         "title": "Vikalp-Sharma on GitHub",
-        "icon_type": "path",
         "icon": (
             '<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59'
             '.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94'
@@ -168,10 +169,9 @@ BUTTONS = [
         "file": "btn-linkedin.svg",
         "label": "LinkedIn",
         "title": "Vikalp Sharma on LinkedIn",
-        "icon_type": "stroke",
         "icon": (
             '<rect width="16" height="16" rx="3" fill="none" stroke="currentColor" '
-            'stroke-opacity="0.85" stroke-width="1.5"/>'
+            'stroke-opacity="0.88" stroke-width="1.5"/>'
             '<text x="8" y="11.8" text-anchor="middle" fill="currentColor" '
             'font-family="Arial,sans-serif" font-size="10" font-weight="bold">in</text>'
         ),
@@ -180,7 +180,6 @@ BUTTONS = [
         "file": "btn-instagram.svg",
         "label": "Instagram",
         "title": "@m4xcyan on Instagram",
-        "icon_type": "stroke",
         "icon": (
             '<rect x="0.5" y="0.5" width="15" height="15" rx="4" fill="none" '
             'stroke="currentColor" stroke-width="1.5"/>'
@@ -192,7 +191,6 @@ BUTTONS = [
         "file": "btn-org.svg",
         "label": "Organisation",
         "title": "Vikalp-SMXF Organisation",
-        "icon_type": "path",
         "icon": (
             '<path d="M3 1v14h4v-3h2v3h4V1H3zm2 11H4v-1h1v1zm0-3H4V8h1v1z'
             'm0-3H4V5h1v1zm3 3H7V8h1v1zm0-3H7V5h1v1zm3 6h-1v-1h1v1z'
@@ -203,100 +201,12 @@ BUTTONS = [
         "file": "btn-mail.svg",
         "label": "Email",
         "title": "Email m4xcyan@gmail.com",
-        "icon_type": "stroke",
         "icon": (
             '<rect x="0.5" y="2" width="15" height="12" rx="2.2" fill="none" '
             'stroke="currentColor" stroke-width="1.5"/>'
             '<path d="M1.6 3.5 L8 8.6 L14.4 3.5" fill="none" stroke="currentColor" '
             'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
         ),
-    },
-]
-
-FLAGSHIP_CARDS = [
-    {
-        "file": "card-ortho-ekr.svg",
-        "name": "ORTHO-EKR",
-        "domain": "POST-QUANTUM CRYPTO",
-        "lang": "Rust",
-        "lang_dark": "#FB923C",
-        "lang_light": "#C2410C",
-        "accent_dark": "#38BDF8",
-        "accent_light": "#0284C7",
-        "line1": "Five-layer orthogonal everlasting keychain & ratchet",
-        "line2": "combining FrodoKEM, HQC & RBG3 entropy architecture.",
-        "tags": ["forbid(unsafe_code)", "Edition 2024", "7/7 Security Tests"],
-        "icon": "shield",
-    },
-    {
-        "file": "card-mx5ic.svg",
-        "name": "Mx5ic v2",
-        "domain": "AUDIO DSP & NEURAL AI",
-        "lang": "Rust",
-        "lang_dark": "#FB923C",
-        "lang_light": "#C2410C",
-        "accent_dark": "#A78BFA",
-        "accent_light": "#6D28D9",
-        "line1": "Zero-alloc real-time 6-band Wiener ANC, spatial DSP,",
-        "line2": "Liquid Glass OpenGL 3.3 studio & 0.58B Conformer AI.",
-        "tags": ["Zero-Alloc RT", "PipeWire & Android", "0.58B Conformer"],
-        "icon": "wave",
-    },
-    {
-        "file": "card-darkmaxxer.svg",
-        "name": "DarkMaxxer 2.0",
-        "domain": "LOCAL AI WORKSPACE",
-        "lang": "Rust + Py",
-        "lang_dark": "#F472B6",
-        "lang_light": "#DB2777",
-        "accent_dark": "#F472B6",
-        "accent_light": "#DB2777",
-        "line1": "Native Rust local AI coding & agentic IDE engineered",
-        "line2": "for running 70B+ GGUF models on consumer Windows.",
-        "tags": ["Native Rust Core", "AirLLM / GGUF", "Zero Cloud"],
-        "icon": "terminal",
-    },
-    {
-        "file": "card-mxcp.svg",
-        "name": "MXCP",
-        "domain": "MCP BROWSER ENGINE",
-        "lang": "Python",
-        "lang_dark": "#34D399",
-        "lang_light": "#059669",
-        "accent_dark": "#34D399",
-        "accent_light": "#059669",
-        "line1": "Non-visual FastMCP 2.0 semantic DOM + CDP automation",
-        "line2": "server eliminating screenshot token overhead for agents.",
-        "tags": ["441 Tools", "FastMCP 2.0", "Win / Linux / macOS"],
-        "icon": "globe",
-    },
-    {
-        "file": "card-maix.svg",
-        "name": "MAIX",
-        "domain": "AI & RL ACADEMY",
-        "lang": "HTML / JS",
-        "lang_dark": "#60A5FA",
-        "lang_light": "#2563EB",
-        "accent_dark": "#22D3EE",
-        "accent_light": "#0284C7",
-        "line1": "Zero-build single-file handbook spanning neural basics,",
-        "line2": "Transformers, PPO/DPO/GRPO, live RL labs & Voice AI.",
-        "tags": ["57 Chapters", "Live 5x5 Q-Lab", "Built-In TTS"],
-        "icon": "book",
-    },
-    {
-        "file": "card-hdns.svg",
-        "name": "HdnS",
-        "domain": "3D RL SIMULATION",
-        "lang": "GDScript",
-        "lang_dark": "#38BDF8",
-        "accent_dark": "#818CF8",
-        "lang_light": "#0284C7",
-        "accent_light": "#4F46E5",
-        "line1": "Tri-window Godot 4 multi-agent Hide & Seek simulator",
-        "line2": "with pure GDScript DQNs & procedural BSP 80m arenas.",
-        "tags": ["Godot 4", "Pure GDScript DQN", "Tri-Window HUD"],
-        "icon": "cube",
     },
 ]
 
@@ -317,6 +227,9 @@ class ThemePalette:
     pill_op: str
     border: str
     border_op: str
+    specular_op: str
+    grid_color: str
+    grid_op: str
     text_hi: str
     text_mid: str
     text_lo: str
@@ -343,26 +256,29 @@ DARK = ThemePalette(
     name="dark",
     canvas="#030712",
     win_bg="#0B1120",
-    win_op="0.86",
+    win_op="0.88",
     title_bg="#0F172A",
-    title_op="0.78",
+    title_op="0.80",
     card_bg="#0F172A",
-    card_op="0.76",
+    card_op="0.78",
     inset_bg="#070D19",
-    inset_op="0.90",
-    pill_bg="#1E293B",
-    pill_op="0.82",
+    inset_op="0.92",
+    pill_bg="#182235",
+    pill_op="0.88",
     border="#FFFFFF",
     border_op="0.10",
+    specular_op="0.14",
+    grid_color="#94A3B8",
+    grid_op="0.06",
     text_hi="#F8FAFC",
     text_mid="#CBD5E1",
     text_lo="#94A3B8",
     text_pill="#CBD5E1",
     ag_stops=("#38BDF8", "#818CF8", "#34D399", "#F472B6"),
     beam=("#38BDF8", "#818CF8"),
-    aurora_op=("0.17", "0.14", "0.10"),
+    aurora_op=("0.18", "0.14", "0.11"),
     shimmer="#FFFFFF",
-    shimmer_op="0.18",
+    shimmer_op="0.20",
     badge_bg="#0EA5E9",
     badge_fg="#38BDF8",
     badge_stroke="#38BDF8",
@@ -370,9 +286,9 @@ DARK = ThemePalette(
     dot_live="#10B981",
     dot_repo="#38BDF8",
     noise_op="0.018",
-    sheen_op="0.035",
+    sheen_op="0.04",
     scan_color="#FFFFFF",
-    scan_op="0.012",
+    scan_op="0.013",
     use_shadow=False,
 )
 
@@ -380,26 +296,29 @@ LIGHT = ThemePalette(
     name="light",
     canvas="#FFFFFF",
     win_bg="#F8FAFC",
-    win_op="0.96",
+    win_op="0.97",
     title_bg="#F1F5F9",
-    title_op="0.95",
+    title_op="0.96",
     card_bg="#FFFFFF",
     card_op="0.98",
     inset_bg="#F1F5F9",
-    inset_op="0.92",
+    inset_op="0.94",
     pill_bg="#F1F5F9",
     pill_op="0.98",
     border="#0F172A",
-    border_op="0.09",
+    border_op="0.095",
+    specular_op="0.85",
+    grid_color="#334155",
+    grid_op="0.045",
     text_hi="#0F172A",
     text_mid="#334155",
     text_lo="#475569",
     text_pill="#334155",
     ag_stops=("#0284C7", "#4F46E5", "#059669", "#DB2777"),
     beam=("#0284C7", "#4F46E5"),
-    aurora_op=("0.07", "0.055", "0.045"),
+    aurora_op=("0.075", "0.06", "0.045"),
     shimmer="#0F172A",
-    shimmer_op="0.07",
+    shimmer_op="0.08",
     badge_bg="#0284C7",
     badge_fg="#0369A1",
     badge_stroke="#0284C7",
@@ -445,8 +364,7 @@ def measure_text_widths(items: list[dict[str, Any]]) -> dict[str, float]:
                 """(count) => {
                     const out = [];
                     for (let i = 0; i < count; i++) {
-                        const el = document.getElementById('m' + i);
-                        out.push(el.getComputedTextLength());
+                        out.push(document.getElementById('m' + i).getComputedTextLength());
                     }
                     return out;
                 }""",
@@ -467,13 +385,13 @@ def render_domain_icon(kind: str, x: float, y: float, color: str) -> str:
     """Render a crisp 12x12 vector domain icon positioned at (x, y)."""
     icons = {
         "spark": (
-            f'<path d="M6 0.5 L7.4 4.6 L11.5 6 L7.4 7.4 L6 11.5 L4.6 7.4 '
-            f'L0.5 6 L4.6 4.6 Z" fill="none" stroke="{color}" stroke-width="1.25" '
+            f'<path d="M6 0.6 L7.3 4.7 L11.4 6 L7.3 7.3 L6 11.4 L4.7 7.3 '
+            f'L0.6 6 L4.7 4.7 Z" fill="none" stroke="{color}" stroke-width="1.25" '
             f'stroke-linejoin="round"/>'
         ),
         "layers": (
-            f'<path d="M6 1 L11 3.6 L6 6.2 L1 3.6 Z M1 6.4 L6 9 L11 6.4 '
-            f'M1 9.1 L6 11.7 L11 9.1" fill="none" stroke="{color}" '
+            f'<path d="M6 1.1 L10.9 3.6 L6 6.1 L1.1 3.6 Z M1.1 6.3 L6 8.8 L10.9 6.3 '
+            f'M1.1 8.9 L6 11.4 L10.9 8.9" fill="none" stroke="{color}" '
             f'stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>'
         ),
         "cpu": (
@@ -490,37 +408,6 @@ def render_domain_icon(kind: str, x: float, y: float, color: str) -> str:
             f'stroke-linecap="round"/>'
             f'<circle cx="8.2" cy="5.5" r="0.7" fill="{color}"/>'
             f'<circle cx="9.2" cy="6.7" r="0.7" fill="{color}"/>'
-        ),
-        "shield": (
-            f'<path d="M6 0.8 L10.6 2.6 V6.1 C10.6 8.8 8.6 10.6 6 11.5 '
-            f'C3.4 10.6 1.4 8.8 1.4 6.1 V2.6 Z" fill="none" stroke="{color}" '
-            f'stroke-width="1.25" stroke-linejoin="round"/>'
-        ),
-        "wave": (
-            f'<path d="M1 6h1.6l1.3-3.5l1.9 7l1.8-5.2l1.4 3.2L10.3 6H11" '
-            f'fill="none" stroke="{color}" stroke-width="1.25" '
-            f'stroke-linecap="round" stroke-linejoin="round"/>'
-        ),
-        "terminal": (
-            f'<rect x="1" y="1.5" width="10" height="9" rx="1.8" fill="none" '
-            f'stroke="{color}" stroke-width="1.2"/>'
-            f'<path d="M3.2 4.5 L5.2 6.2 L3.2 7.9 M6 7.9 H8.6" fill="none" '
-            f'stroke="{color}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>'
-        ),
-        "globe": (
-            f'<circle cx="6" cy="6" r="4.8" fill="none" stroke="{color}" stroke-width="1.2"/>'
-            f'<ellipse cx="6" cy="6" rx="2.2" ry="4.8" fill="none" stroke="{color}" stroke-width="1.05"/>'
-            f'<line x1="1.3" y1="6" x2="10.7" y2="6" stroke="{color}" stroke-width="1.05"/>'
-        ),
-        "book": (
-            f'<path d="M1.5 2.2 C3.4 1.6 5 2 6 2.9 C7 2 8.6 1.6 10.5 2.2 V10 '
-            f'C8.6 9.4 7 9.8 6 10.7 C5 9.8 3.4 9.4 1.5 10 Z M6 2.9 V10.7" '
-            f'fill="none" stroke="{color}" stroke-width="1.2" stroke-linejoin="round"/>'
-        ),
-        "cube": (
-            f'<path d="M6 1 L10.5 3.5 V8.5 L6 11 L1.5 8.5 V3.5 Z '
-            f'M1.5 3.5 L6 6 L10.5 3.5 M6 6 V11" fill="none" stroke="{color}" '
-            f'stroke-width="1.2" stroke-linejoin="round"/>'
         ),
     }
     return f'<g transform="translate({x:.1f}, {y:.1f})">{icons[kind]}</g>'
@@ -548,8 +435,27 @@ def pack_skill_rows(skills: list[str], widths: dict[str, float], max_w: float) -
     return rows
 
 
+def slot_keytimes(slot: int, total: int = 4) -> tuple[str, str]:
+    """Return (keyTimes, opacity_values) for a smooth active card highlight cycle."""
+    w = 1.0 / total
+    s = slot * w
+    peak_in = s + w * 0.18
+    peak_out = s + w * 0.82
+    end = s + w
+    if slot == 0:
+        kt = f"0;{peak_in:.4f};{peak_out:.4f};{end:.4f};1"
+        vals = "0.22;1;1;0.22;0.22"
+    elif slot == total - 1:
+        kt = f"0;{s:.4f};{peak_in:.4f};{peak_out:.4f};1"
+        vals = "0.22;0.22;1;1;0.22"
+    else:
+        kt = f"0;{s:.4f};{peak_in:.4f};{peak_out:.4f};{end:.4f};1"
+        vals = "0.22;0.22;1;1;0.22;0.22"
+    return kt, vals
+
+
 def build_hero_svg(theme: ThemePalette, widths: dict[str, float]) -> str:
-    """Render the unified profile terminal SVG for the given theme."""
+    """Render the unified animated profile terminal SVG for the given theme."""
     t = theme
     W = 1200
     ds_attr = ' filter="url(#ds)"' if t.use_shadow else ""
@@ -563,17 +469,16 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float]) -> str:
     card_specs = []
     cur_y = 72
     for rows in packed_groups:
-        ch = 39 + len(rows) * row_pitch + 9
+        ch = 40 + len(rows) * row_pitch + 9
         card_specs.append({"y": cur_y, "h": ch})
         cur_y += ch + card_gap
     content_bottom = cur_y - card_gap
-    win_h = content_bottom + 18 - 18  # window starts at y=18, ends at content_bottom+18
-    H = content_bottom + 36  # 18px outer padding below window
-    tel_y = 400
+    win_h = content_bottom + 18 - 18
+    H = content_bottom + 36
+    tel_y = 402
     tel_h = content_bottom - tel_y
     left_w = 374
 
-    # Measure badge and telemetry pill widths dynamically
     role_text = "Researcher at CloudTale"
     role_w = max(218.0, round(widths["role"] + 46.0, 1))
     role_x = 42.0
@@ -584,8 +489,9 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float]) -> str:
     skills_badge_x = 1162.0 - skills_badge_w
     repos_badge_x = skills_badge_x - 8.0 - repos_badge_w
 
-    # Build right-pane skill cards
+    # Build right-pane skill cards with feathered optical beams & synchronized active glow cycle
     card_clips = []
+    card_defs = []
     cards_svg = []
     for idx, (group, rows, spec) in enumerate(zip(SKILL_GROUPS, packed_groups, card_specs), start=1):
         cy, ch = spec["y"], spec["h"]
@@ -593,13 +499,24 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float]) -> str:
         card_clips.append(
             f'<clipPath id="cc{idx}"><rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="12"/></clipPath>'
         )
+        card_defs.append(
+            f'<linearGradient id="cbeam{idx}" x1="0%" y1="0%" x2="100%" y2="0%">'
+            f'<stop offset="0%" stop-color="{accent}" stop-opacity="0"/>'
+            f'<stop offset="50%" stop-color="{accent}" stop-opacity="0.95"/>'
+            f'<stop offset="100%" stop-color="{accent}" stop-opacity="0"/>'
+            f'</linearGradient>'
+            f'<radialGradient id="cglow{idx}" cx="8%" cy="0%" r="55%">'
+            f'<stop offset="0%" stop-color="{accent}" stop-opacity="{"0.12" if t.name == "dark" else "0.07"}"/>'
+            f'<stop offset="100%" stop-color="{accent}" stop-opacity="0"/>'
+            f'</radialGradient>'
+        )
 
         count_label = f"{len(group['skills'])} skills"
         count_w = max(62.0, round(widths[f"count:{count_label}"] + 18.0, 1))
         count_x = cx + cw - inner_pad - count_w
 
         pills_out = []
-        row_start_y = cy + 39
+        row_start_y = cy + 40
         for r_idx, row in enumerate(rows):
             px = float(cx + inner_pad)
             py = float(row_start_y + r_idx * row_pitch)
@@ -615,19 +532,31 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float]) -> str:
                 )
                 px += pw + 6.0
 
-        icon_svg = render_domain_icon(group["icon"], cx + inner_pad, cy + 13.5, accent)
+        icon_svg = render_domain_icon(group["icon"], cx + inner_pad + 4, cy + 13.5, accent)
         title_esc = html.escape(group["title"])
+        act_kt, act_vals = slot_keytimes(group["slot"], 4)
+        glow_vals = act_vals.replace("0.22", "0")
+
         cards_svg.append(
             f'''  <g>
     <rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="12" fill="{t.card_bg}" fill-opacity="{t.card_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.85"{ds_attr}/>
-    <line x1="{cx + 14}" y1="{cy + 0.6}" x2="{cx + 178}" y2="{cy + 0.6}" stroke="{accent}" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
-    <rect x="308" y="{cy}" width="140" height="1.5" fill="{accent}" fill-opacity="0.72" clip-path="url(#cc{idx})">
-      <animate attributeName="x" values="308;1200" begin="{group["begin"]}" dur="5.6s" repeatCount="indefinite"/>
+    <!-- Synchronized Soft Active Glow & Border Highlight -->
+    <rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="12" fill="url(#cglow{idx})" opacity="0" clip-path="url(#cc{idx})">
+      <animate attributeName="opacity" values="{glow_vals}" keyTimes="{act_kt}" dur="16s" repeatCount="indefinite"/>
     </rect>
+    <rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="12" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="1" opacity="0.22">
+      <animate attributeName="opacity" values="{act_vals}" keyTimes="{act_kt}" dur="16s" repeatCount="indefinite"/>
+    </rect>
+    <line x1="{cx + 14}" y1="{cy + 0.8}" x2="{cx + cw - 14}" y2="{cy + 0.8}" stroke="{t.border}" stroke-opacity="{"0.08" if t.name == "dark" else "0.75"}" stroke-width="0.7" stroke-linecap="round"/>
+    <line x1="{cx + 14}" y1="{cy + 0.8}" x2="{cx + 190}" y2="{cy + 0.8}" stroke="{accent}" stroke-opacity="0.78" stroke-width="1.7" stroke-linecap="round"/>
+    <rect x="250" y="{cy}" width="200" height="1.8" fill="url(#cbeam{idx})" clip-path="url(#cc{idx})">
+      <animate attributeName="x" values="250;1220" begin="{group["begin"]}" dur="5.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="{cx + inner_pad}" y="{cy + 9.5}" width="20" height="20" rx="6" fill="{accent}" fill-opacity="0.14" stroke="{accent}" stroke-opacity="0.34" stroke-width="0.65"/>
     {icon_svg}
-    <text x="{cx + inner_pad + 18}" y="{cy + 23.5}" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="12.5" font-weight="700">{title_esc}</text>
-    <circle cx="{count_x - 12:.1f}" cy="{cy + 19.5}" r="3.2" fill="{accent}">
-      <animate attributeName="opacity" values="1;0.35;1" begin="{group["begin"]}" dur="3.4s" repeatCount="indefinite"/>
+    <text x="{cx + inner_pad + 27}" y="{cy + 23.5}" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="12.5" font-weight="700">{title_esc}</text>
+    <circle cx="{count_x - 12:.1f}" cy="{cy + 19.5}" r="3" fill="{accent}">
+      <animate attributeName="opacity" values="{act_vals}" keyTimes="{act_kt}" dur="16s" repeatCount="indefinite"/>
     </circle>
     <rect x="{count_x:.1f}" y="{cy + 10.5}" width="{count_w:.1f}" height="18" rx="9" fill="{accent}" fill-opacity="0.13" stroke="{accent}" stroke-opacity="0.34" stroke-width="0.65"/>
     <text x="{count_x + count_w / 2:.1f}" y="{cy + 22.8}" text-anchor="middle" fill="{accent}" font-family="{FONT_MONO}" font-size="10" font-weight="600">{count_label}</text>
@@ -635,25 +564,25 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float]) -> str:
   </g>'''
         )
 
-    # Vertical slot ticker (20s loop, 5 items -> 4s per item, clean slide+fade, zero cursor overlap)
+    # Vertical slot ticker (20s loop, 5 items -> 4s per item, zero cursor overlap + synced progress bar & discrete counter)
     ticker_items = []
+    counter_items = []
     n_items = len(FOCUS_TICKER)
     slot_h = 26
     for i, item in enumerate(FOCUS_TICKER):
-        # Timing window for item i inside 20s loop
         s = i / n_items
         enter = s + 0.025
         hold_end = s + 0.175
         exit_end = s + 0.200
-        # Build discrete/spline transform & opacity timeline
         if i == 0:
-            # Starts visible at y=0, slides up at exit_end, returns at end
             t_kt = f"0;{hold_end:.4f};{exit_end:.4f};0.9750;1"
             t_vals = f"0 0;0 0;0 -{slot_h};0 {slot_h};0 0"
             t_splines = "0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1"
             o_kt = f"0;{hold_end:.4f};{exit_end:.4f};0.9750;1"
             o_vals = "1;1;0;0;1"
             o_splines = "0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1"
+            c_kt = f"0;{exit_end:.4f};1"
+            c_vals = "1;0;0"
             init_y = 0
             init_op = 1
         else:
@@ -663,6 +592,8 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float]) -> str:
             o_kt = f"0;{s:.4f};{enter:.4f};{hold_end:.4f};{exit_end:.4f};1"
             o_vals = "0;0;1;1;0;0"
             o_splines = "0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1"
+            c_kt = f"0;{s:.4f};{exit_end:.4f};1" if i < n_items - 1 else f"0;{s:.4f};1"
+            c_vals = "0;1;0;0" if i < n_items - 1 else "0;1;1"
             init_y = slot_h
             init_op = 0
 
@@ -671,39 +602,47 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float]) -> str:
             f'''    <g opacity="{init_op}" transform="translate(0,{init_y})">
       <animateTransform attributeName="transform" type="translate" values="{t_vals}" keyTimes="{t_kt}" calcMode="spline" keySplines="{t_splines}" dur="20s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="{o_vals}" keyTimes="{o_kt}" calcMode="spline" keySplines="{o_splines}" dur="20s" repeatCount="indefinite"/>
-      <text x="84" y="206" fill="url(#ag)" font-family="{FONT_MONO}" font-size="12.2" font-weight="600">{item_esc}</text>
+      <text x="84" y="205.5" fill="url(#ag)" font-family="{FONT_MONO}" font-size="11.8" font-weight="600">{item_esc}</text>
     </g>'''
         )
+        counter_items.append(
+            f'<text x="{42 + left_w - 12}" y="205" text-anchor="end" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="9.5" opacity="{1 if i == 0 else 0}">0{i + 1}/0{n_items}'
+            f'<animate attributeName="opacity" values="{c_vals}" keyTimes="{c_kt}" calcMode="discrete" dur="20s" repeatCount="indefinite"/>'
+            f'</text>'
+        )
 
-    # $ whoami rows
+    # $ whoami rows with synchronized active dot pulse
     whoami_svg = []
     for i, (title, sub, c_dark, c_light) in enumerate(WHOAMI_ROWS):
         ry = 281 + i * 38
         col = c_dark if t.name == "dark" else c_light
+        if i == 0:
+            w_kt, w_vals = "0;0.28;0.35;0.95;1", "1;1;0.28;0.28;1"
+        elif i == 1:
+            w_kt, w_vals = "0;0.31;0.36;0.62;0.68;1", "0.28;0.28;1;1;0.28;0.28"
+        else:
+            w_kt, w_vals = "0;0.64;0.70;0.96;1", "0.28;0.28;1;1;0.28"
         whoami_svg.append(
-            f'  <text x="64" y="{ry}" fill="{col}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">&gt;</text>\n'
-            f'  <text x="78" y="{ry}" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="11.4" font-weight="600">{html.escape(title)}</text>\n'
-            f'  <text x="78" y="{ry + 14}" fill="{t.text_lo}" font-family="{FONT_SANS}" font-size="10.1">{html.escape(sub)}</text>'
+            f'  <g opacity="1">\n'
+            f'    <text x="64" y="{ry}" fill="{col}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">&gt;'
+            f'<animate attributeName="opacity" values="{w_vals}" keyTimes="{w_kt}" dur="9s" repeatCount="indefinite"/></text>\n'
+            f'    <text x="78" y="{ry}" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="11.4" font-weight="600">{html.escape(title)}</text>\n'
+            f'    <text x="78" y="{ry + 14}" fill="{t.text_lo}" font-family="{FONT_SANS}" font-size="10.1">{html.escape(sub)}</text>\n'
+            f'  </g>'
         )
 
-    # Bottom-left telemetry rows (5 balanced rows, zero dead void)
+    # Bottom-left telemetry rows (5 balanced rows, symmetric dividers)
     telemetry_svg = []
     for i, (k, v, style_kind) in enumerate(TELEMETRY_ROWS):
-        ty = 427 + i * 28
+        ty = 428 + i * 28
         if style_kind == "text":
-            v_col = t.text_hi
-            v_fw = "600"
-            v_ff = FONT_SANS
+            v_col, v_fw, v_ff = t.text_hi, "600", FONT_SANS
         elif style_kind == "accent":
-            v_col = t.badge_fg
-            v_fw = "600"
-            v_ff = FONT_MONO
+            v_col, v_fw, v_ff = t.badge_fg, "600", FONT_MONO
         else:
-            v_col = t.text_mid
-            v_fw = "500"
-            v_ff = FONT_SANS
+            v_col, v_fw, v_ff = t.text_mid, "500", FONT_SANS
         divider = (
-            f'<line x1="58" y1="{ty + 9}" x2="400" y2="{ty + 9}" stroke="{t.border}" stroke-opacity="0.055" stroke-width="0.6"/>'
+            f'<line x1="58" y1="{ty + 9.5}" x2="400" y2="{ty + 9.5}" stroke="{t.border}" stroke-opacity="0.06" stroke-width="0.6"/>'
             if i < len(TELEMETRY_ROWS) - 1
             else ""
         )
@@ -738,7 +677,7 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float]) -> str:
   <!-- Traveling Header Energy Beam -->
   <linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="0%">
     <stop offset="0%" stop-color="{b0}" stop-opacity="0"/>
-    <stop offset="50%" stop-color="{b0}" stop-opacity="0.9"/>
+    <stop offset="50%" stop-color="{b0}" stop-opacity="0.95"/>
     <stop offset="100%" stop-color="{b1}" stop-opacity="0"/>
   </linearGradient>
 
@@ -746,6 +685,16 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float]) -> str:
   <radialGradient id="gb" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0EA5E9" stop-opacity="{ao0}"/><stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/></radialGradient>
   <radialGradient id="gp" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7C3AED" stop-opacity="{ao1}"/><stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/></radialGradient>
   <radialGradient id="ge" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#10B981" stop-opacity="{ao2}"/><stop offset="100%" stop-color="#10B981" stop-opacity="0"/></radialGradient>
+
+  <!-- Precision Engineering Dot Grid -->
+  <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="1.2" cy="1.2" r="0.8" fill="{t.grid_color}" fill-opacity="{t.grid_op}"/>
+  </pattern>
+  <radialGradient id="gridfade" cx="50%" cy="50%" r="60%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="gridmask"><rect x="20" y="56" width="1160" height="{win_h - 38}" fill="url(#gridfade)"/></mask>
 
   <!-- Outer Border Prismatic Shimmer -->
   <linearGradient id="bs" x1="-0.5" y1="0" x2="0.5" y2="0" gradientUnits="objectBoundingBox">
@@ -767,11 +716,14 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float]) -> str:
 
   <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="{t.sheen_op}"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
   <filter id="nf" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="n"/><feColorMatrix type="saturate" values="0" in="n"/></filter>
+  <filter id="glow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="3.5"/></filter>
   {"<filter id=\"ds\" x=\"-3%\" y=\"-3%\" width=\"106%\" height=\"108%\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"4\" flood-color=\"#0F172A\" flood-opacity=\"0.055\"/></filter>" if t.use_shadow else ""}
   <clipPath id="mc"><rect width="{W}" height="{H}" rx="18"/></clipPath>
   <clipPath id="badge_clip"><rect x="{role_x:.1f}" y="147" width="{role_w:.1f}" height="27" rx="13.5"/></clipPath>
-  <clipPath id="ticker_clip"><rect x="82" y="189" width="328" height="{slot_h}"/></clipPath>
+  <clipPath id="ticker_clip"><rect x="82" y="189" width="286" height="{slot_h}"/></clipPath>
+  <clipPath id="prompt_clip"><rect x="42" y="186" width="{left_w}" height="32" rx="8.5"/></clipPath>
   {"".join(card_clips)}
+  {"".join(card_defs)}
 </defs>
 
 <!-- Background Canvas & Drifting Aurora -->
@@ -795,7 +747,9 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float]) -> str:
 <g clip-path="url(#mc)">
   <!-- Main Terminal Container -->
   <rect x="20" y="18" width="1160" height="{win_h}" rx="14" fill="{t.win_bg}" fill-opacity="{t.win_op}"{ds_attr}/>
+  <rect x="20" y="56" width="1160" height="{win_h - 38}" fill="url(#dotgrid)" mask="url(#gridmask)"/>
   <rect x="20" y="18" width="1160" height="{win_h}" rx="14" fill="none" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.85"/>
+  <line x1="36" y1="18.8" x2="1164" y2="18.8" stroke="#FFFFFF" stroke-opacity="{t.specular_op}" stroke-width="0.8" stroke-linecap="round"/>
 
   <!-- Window Titlebar -->
   <rect x="20" y="18" width="1160" height="38" rx="14" fill="{t.title_bg}" fill-opacity="{t.title_op}"/>
@@ -803,70 +757,88 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float]) -> str:
   <line x1="20" y1="56" x2="1180" y2="56" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.65"/>
 
   <!-- Traveling Light Beam along Titlebar Divider -->
-  <rect x="-180" y="55.2" width="180" height="1.6" fill="url(#beam)" clip-path="url(#mc)">
-    <animate attributeName="x" values="-180;1220" dur="5.2s" repeatCount="indefinite"/>
+  <rect x="-220" y="55.1" width="220" height="1.8" fill="url(#beam)" clip-path="url(#mc)">
+    <animate attributeName="x" values="-220;1220" dur="4.8s" repeatCount="indefinite"/>
   </rect>
 
-  <circle cx="44" cy="37" r="5" fill="#FF5F57" fill-opacity="0.9"/><circle cx="62" cy="37" r="5" fill="#FEBC2E" fill-opacity="0.9"/><circle cx="80" cy="37" r="5" fill="#28C840" fill-opacity="0.9"/>
+  <circle cx="44" cy="37" r="5" fill="#FF5F57" fill-opacity="0.92"/><circle cx="62" cy="37" r="5" fill="#FEBC2E" fill-opacity="0.92"/><circle cx="80" cy="37" r="5" fill="#28C840" fill-opacity="0.92"/>
   <text x="600" y="41" text-anchor="middle" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="11.8" font-weight="600">vikalp@smxf: ~</text>
 
   <!-- Titlebar Right Telemetry (clean, zero CloudTale text) -->
-  <rect x="{repos_badge_x:.1f}" y="26" width="{repos_badge_w:.1f}" height="22" rx="11" fill="{t.card_bg}" fill-opacity="0.9" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.65"/>
+  <rect x="{repos_badge_x:.1f}" y="26" width="{repos_badge_w:.1f}" height="22" rx="11" fill="{t.card_bg}" fill-opacity="0.92" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.65"/>
   <circle cx="{repos_badge_x + 14:.1f}" cy="37" r="3.2" fill="{t.dot_repo}"/>
   <text x="{repos_badge_x + 24:.1f}" y="40.5" fill="{t.text_mid}" font-family="{FONT_MONO}" font-size="10" font-weight="600">20 REPOS</text>
 
-  <rect x="{skills_badge_x:.1f}" y="26" width="{skills_badge_w:.1f}" height="22" rx="11" fill="{t.card_bg}" fill-opacity="0.9" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.65"/>
+  <rect x="{skills_badge_x:.1f}" y="26" width="{skills_badge_w:.1f}" height="22" rx="11" fill="{t.card_bg}" fill-opacity="0.92" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.65"/>
   <circle cx="{skills_badge_x + 14:.1f}" cy="37" r="3.4" fill="{t.dot_live}">
-    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0.25;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="{skills_badge_x + 14:.1f}" cy="37" r="3.4" fill="none" stroke="{t.dot_live}" stroke-width="0.9" opacity="0">
+    <animate attributeName="r" values="3.4;7.5" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.65;0" dur="2s" repeatCount="indefinite"/>
   </circle>
   <text x="{skills_badge_x + 24:.1f}" y="40.5" fill="{t.text_mid}" font-family="{FONT_MONO}" font-size="10" font-weight="600">50 VERIFIED SKILLS</text>
 
   <!-- ═══ LEFT COLUMN: IDENTITY, ROLE BADGE, FOCUS TICKER, $ whoami & TELEMETRY ═══ -->
   <g transform="translate(42, 74)">
-    <rect x="0" y="0" width="16" height="16" rx="4.5" fill="{t.badge_bg}" fill-opacity="0.16" stroke="{t.badge_stroke}" stroke-opacity="0.4" stroke-width="0.8"/>
+    <rect x="0" y="0" width="16" height="16" rx="4.5" fill="{t.badge_bg}" fill-opacity="0.16" stroke="{t.badge_stroke}" stroke-opacity="0.42" stroke-width="0.8"/>
     <path d="M4.5 5.2 L7.5 8 L4.5 10.8 M8.5 10.8 H11.5" fill="none" stroke="{t.badge_fg}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="66" y="86" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" letter-spacing="1.1">SYSTEMS · AI · ROBOTICS · EMBEDDED</text>
   <text x="42" y="123" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="29" font-weight="700" letter-spacing="-0.4">I'm Vikalp Sharma</text>
-  <rect x="42" y="132" width="256" height="2.5" rx="1.25" fill="url(#ag)" opacity="0.94"/>
+  <rect x="42" y="132" width="256" height="3.2" rx="1.6" fill="url(#ag)" opacity="{"0.55" if t.name == "dark" else "0.22"}" filter="url(#glow)"/>
+  <rect x="42" y="132" width="256" height="2.6" rx="1.3" fill="url(#ag)" opacity="0.96"/>
 
   <!-- Blue Role Pill (ONLY place mentioning Researcher at CloudTale) -->
-  <rect x="{role_x:.1f}" y="147" width="{role_w:.1f}" height="27" rx="13.5" fill="{t.badge_bg}" fill-opacity="0.14" stroke="{t.badge_stroke}" stroke-opacity="0.48" stroke-width="0.95"/>
+  <rect x="{role_x:.1f}" y="147" width="{role_w:.1f}" height="27" rx="13.5" fill="{t.badge_bg}" fill-opacity="0.14" stroke="{t.badge_stroke}" stroke-opacity="0.50" stroke-width="0.95"/>
   <circle cx="{role_x + 17:.1f}" cy="160.5" r="3.2" fill="{t.badge_fg}"/>
   <circle cx="{role_x + 17:.1f}" cy="160.5" r="3.2" fill="none" stroke="{t.badge_fg}" stroke-width="1" opacity="0">
-    <animate attributeName="r" values="3.2;8.5" dur="2.6s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.7;0" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="r" values="3.2;9" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.72;0" dur="2.6s" repeatCount="indefinite"/>
   </circle>
   <text x="{role_text_x:.1f}" y="164.5" text-anchor="middle" fill="{t.badge_fg}" font-family="{FONT_SANS}" font-size="11.8" font-weight="600">{role_text}</text>
   <rect x="-80" y="147" width="64" height="27" fill="url(#badge_glint)" clip-path="url(#badge_clip)">
     <animate attributeName="x" values="-80;320;320" keyTimes="0;0.42;1" dur="4.8s" repeatCount="indefinite"/>
   </rect>
 
-  <!-- Robust Focus Slot Ticker (font-metric-independent vertical slide+fade) -->
+  <!-- Robust Focus Slot Ticker with Synced Progress Sweep & Discrete Counter -->
   <rect x="42" y="186" width="{left_w}" height="32" rx="8.5" fill="{t.inset_bg}" fill-opacity="{t.inset_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.75"/>
-  <text x="54" y="206" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="12" font-weight="700">&gt;_</text>
-  <rect x="74" y="196.5" width="2.5" height="12.5" rx="1" fill="{t.cursor}">
+  <text x="54" y="205.5" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="12" font-weight="700">&gt;_</text>
+  <rect x="74" y="196" width="2.5" height="12.5" rx="1" fill="{t.cursor}">
     <animate attributeName="opacity" values="1;0.15;1" dur="1.1s" repeatCount="indefinite"/>
   </rect>
   <g clip-path="url(#ticker_clip)">
 {chr(10).join(ticker_items)}
   </g>
+  {"".join(counter_items)}
+  <rect x="42" y="216.3" width="0" height="1.7" fill="url(#ag)" opacity="0.8" clip-path="url(#prompt_clip)">
+    <animate attributeName="width" values="0;{left_w}" dur="4s" repeatCount="indefinite"/>
+  </rect>
 
   <!-- Integrated $ whoami Animated Terminal Card -->
   <rect x="42" y="230" width="{left_w}" height="158" rx="11" fill="{t.inset_bg}" fill-opacity="{t.inset_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.85"{ds_attr}/>
+  <line x1="56" y1="230.8" x2="{42 + left_w - 14}" y2="230.8" stroke="#FFFFFF" stroke-opacity="{t.specular_op}" stroke-width="0.75" stroke-linecap="round"/>
   <line x1="42" y1="258" x2="{42 + left_w}" y2="258" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.65"/>
   <text x="56" y="248" fill="{t.badge_fg}" font-family="{FONT_MONO}" font-size="11.2" font-weight="700">$ whoami</text>
   <rect x="118" y="238.5" width="6.5" height="11.5" rx="1" fill="{t.cursor}">
     <animate attributeName="opacity" values="0.9;0.1;0.9" dur="1.05s" repeatCount="indefinite"/>
   </rect>
+
+  <!-- Micro Activity Equalizer + Label -->
+  <g transform="translate({42 + left_w - 110}, 239)">
+    <rect x="0" y="5" width="2" height="5" rx="1" fill="{w_color0}"><animate attributeName="height" values="3;9;4;8;3" dur="1.6s" repeatCount="indefinite"/><animate attributeName="y" values="7;1;6;2;7" dur="1.6s" repeatCount="indefinite"/></rect>
+    <rect x="4" y="2" width="2" height="8" rx="1" fill="{w_color1}"><animate attributeName="height" values="8;3;9;4;8" dur="1.6s" repeatCount="indefinite"/><animate attributeName="y" values="2;7;1;6;2" dur="1.6s" repeatCount="indefinite"/></rect>
+    <rect x="8" y="4" width="2" height="6" rx="1" fill="{w_color2}"><animate attributeName="height" values="5;9;3;7;5" dur="1.6s" repeatCount="indefinite"/><animate attributeName="y" values="5;1;7;3;5" dur="1.6s" repeatCount="indefinite"/></rect>
+  </g>
   <text x="{42 + left_w - 14}" y="248" text-anchor="end" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="9.5">sys · profile</text>
 
   <!-- Animated Spotlight Band + Left Pulse Accent across whoami capability rows -->
-  <rect x="50" y="266" width="{left_w - 16}" height="33" rx="7" fill="{w_color0}" fill-opacity="0.075">
+  <rect x="50" y="266" width="{left_w - 16}" height="33" rx="7" fill="{w_color0}" fill-opacity="0.08" stroke="{w_color0}" stroke-opacity="0.26" stroke-width="0.7">
     <animate attributeName="y" values="266;304;342;266" keyTimes="0;0.3333;0.6667;1" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1" dur="9s" repeatCount="indefinite"/>
     <animate attributeName="fill" values="{w_color0};{w_color1};{w_color2};{w_color0}" keyTimes="0;0.3333;0.6667;1" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="stroke" values="{w_color0};{w_color1};{w_color2};{w_color0}" keyTimes="0;0.3333;0.6667;1" dur="9s" repeatCount="indefinite"/>
   </rect>
-  <rect x="52" y="270" width="2.5" height="25" rx="1.25" fill="{w_color0}" opacity="0.92">
+  <rect x="52" y="270" width="2.6" height="25" rx="1.3" fill="{w_color0}" opacity="0.95">
     <animate attributeName="y" values="270;308;346;270" keyTimes="0;0.3333;0.6667;1" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1" dur="9s" repeatCount="indefinite"/>
     <animate attributeName="fill" values="{w_color0};{w_color1};{w_color2};{w_color0}" keyTimes="0;0.3333;0.6667;1" dur="9s" repeatCount="indefinite"/>
   </rect>
@@ -875,6 +847,7 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float]) -> str:
 
   <!-- Telemetry Card (5 balanced rows, bottom aligned identically with right pane) -->
   <rect x="42" y="{tel_y}" width="{left_w}" height="{tel_h}" rx="11" fill="{t.card_bg}" fill-opacity="{t.card_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.85"{ds_attr}/>
+  <line x1="56" y1="{tel_y + 0.8}" x2="{42 + left_w - 14}" y2="{tel_y + 0.8}" stroke="#FFFFFF" stroke-opacity="{t.specular_op}" stroke-width="0.75" stroke-linecap="round"/>
 {chr(10).join(telemetry_svg)}
 
   <!-- Vertical Separator -->
@@ -903,7 +876,7 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float]) -> str:
 
 
 def build_button_svg(btn: dict[str, str], widths: dict[str, float]) -> str:
-    """Render a symmetric, dual-theme social action button SVG."""
+    """Render a symmetric, dual-theme glass social action button SVG."""
     label = btn["label"]
     tw = widths[f"btn:{label}"]
     pad_l = 16.0
@@ -918,96 +891,34 @@ def build_button_svg(btn: dict[str, str], widths: dict[str, float]) -> str:
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {svg_w:.0f} {svg_h}" width="{svg_w:.0f}" height="{svg_h}">
   <title>{html.escape(btn["title"])}</title>
+  <defs>
+    <linearGradient id="bg_dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#162036"/>
+      <stop offset="100%" stop-color="#0B1222"/>
+    </linearGradient>
+    <linearGradient id="bg_light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+  </defs>
   <style>
-    .bg {{ fill: #0F172A; stroke: rgba(255,255,255,0.10); }}
-    .hl {{ stroke: rgba(255,255,255,0.08); }}
+    .bg {{ fill: url(#bg_dark); stroke: rgba(255,255,255,0.11); }}
+    .hl {{ stroke: rgba(255,255,255,0.12); }}
     .text {{ fill: #F8FAFC; font-family: {FONT_SANS}; font-size: 13.5px; font-weight: 600; }}
     .icon {{ fill: #94A3B8; color: #94A3B8; }}
     @media (prefers-color-scheme: light) {{
-      .bg {{ fill: #F8FAFC; stroke: rgba(15,23,42,0.09); filter: drop-shadow(0px 1px 2.5px rgba(15,23,42,0.07)); }}
-      .hl {{ stroke: rgba(255,255,255,0.85); }}
+      .bg {{ fill: url(#bg_light); stroke: rgba(15,23,42,0.10); filter: drop-shadow(0px 1.5px 3px rgba(15,23,42,0.07)); }}
+      .hl {{ stroke: rgba(255,255,255,0.9); }}
       .text {{ fill: #0F172A; }}
       .icon {{ fill: #475569; color: #475569; }}
     }}
   </style>
   <rect x="2" y="2" width="{rect_w:.1f}" height="{rect_h}" rx="11.5" class="bg" stroke-width="1"/>
-  <line x1="14" y1="2.8" x2="{rect_w - 10:.1f}" y2="2.8" class="hl" stroke-width="0.8" stroke-linecap="round"/>
+  <line x1="14" y1="2.9" x2="{rect_w - 10:.1f}" y2="2.9" class="hl" stroke-width="0.8" stroke-linecap="round"/>
   <g class="icon" transform="translate({pad_l + 2:.1f}, 14)">
     {btn["icon"]}
   </g>
   <text x="{text_x:.1f}" y="26.8" class="text">{html.escape(label)}</text>
-</svg>
-'''
-
-
-def build_flagship_card_svg(card: dict[str, Any], widths: dict[str, float]) -> str:
-    """Render a dual-theme clickable Bento card SVG (560x148) for a flagship repository."""
-    W, H = 560, 148
-    ad, al = card["accent_dark"], card["accent_light"]
-    ld, ll = card["lang_dark"], card["lang_light"]
-    lang_w = max(56.0, round(widths[f"lang:{card['lang']}"] + 20.0, 1))
-    lang_x = W - 18.0 - lang_w
-
-    tags_svg = []
-    tx = 18.0
-    for tag in card["tags"]:
-        tw = widths[f"tag:{tag}"]
-        pw = round(tw + 18.0, 1)
-        tags_svg.append(
-            f'<rect x="{tx:.1f}" y="109" width="{pw:.1f}" height="21" rx="10.5" class="tag-bg" stroke-width="0.7"/>'
-            f'<text x="{tx + pw / 2:.1f}" y="123" text-anchor="middle" class="tag-text">{html.escape(tag)}</text>'
-        )
-        tx += pw + 7.0
-
-    icon_dark = render_domain_icon(card["icon"], 18, 17.5, ad)
-    icon_light = render_domain_icon(card["icon"], 18, 17.5, al)
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
-  <title>{html.escape(card["name"])} — {html.escape(card["domain"])}</title>
-  <style>
-    .card {{ fill: #0B1120; stroke: rgba(255,255,255,0.10); }}
-    .accent-bar {{ stroke: {ad}; stroke-opacity: 0.72; }}
-    .domain {{ fill: {ad}; font-family: {FONT_MONO}; font-size: 9.8px; font-weight: 700; letter-spacing: 0.9px; }}
-    .title {{ fill: #F8FAFC; font-family: {FONT_SANS}; font-size: 16px; font-weight: 700; }}
-    .desc {{ fill: #94A3B8; font-family: {FONT_SANS}; font-size: 11.4px; font-weight: 400; }}
-    .lang-bg {{ fill: {ld}; fill-opacity: 0.14; stroke: {ld}; stroke-opacity: 0.38; }}
-    .lang-txt {{ fill: {ld}; font-family: {FONT_MONO}; font-size: 10.2px; font-weight: 600; }}
-    .tag-bg {{ fill: #1E293B; fill-opacity: 0.85; stroke: rgba(255,255,255,0.09); }}
-    .tag-text {{ fill: #CBD5E1; font-family: {FONT_MONO}; font-size: 9.8px; font-weight: 500; }}
-    .arrow {{ stroke: #64748B; fill: none; }}
-    .ico-light {{ display: none; }}
-    @media (prefers-color-scheme: light) {{
-      .card {{ fill: #FFFFFF; stroke: rgba(15,23,42,0.10); filter: drop-shadow(0px 2px 6px rgba(15,23,42,0.05)); }}
-      .accent-bar {{ stroke: {al}; stroke-opacity: 0.78; }}
-      .domain {{ fill: {al}; }}
-      .title {{ fill: #0F172A; }}
-      .desc {{ fill: #475569; }}
-      .lang-bg {{ fill: {ll}; fill-opacity: 0.10; stroke: {ll}; stroke-opacity: 0.30; }}
-      .lang-txt {{ fill: {ll}; }}
-      .tag-bg {{ fill: #F1F5F9; fill-opacity: 1; stroke: rgba(15,23,42,0.09); }}
-      .tag-text {{ fill: #334155; }}
-      .arrow {{ stroke: #94A3B8; }}
-      .ico-dark {{ display: none; }}
-      .ico-light {{ display: inline; }}
-    }}
-  </style>
-  <rect x="2" y="2" width="{W - 4}" height="{H - 4}" rx="13" class="card" stroke-width="0.9"/>
-  <line x1="18" y1="2.6" x2="154" y2="2.6" class="accent-bar" stroke-width="2" stroke-linecap="round"/>
-
-  <g class="ico-dark">{icon_dark}</g>
-  <g class="ico-light">{icon_light}</g>
-  <text x="36" y="27" class="domain">{html.escape(card["domain"])}</text>
-
-  <rect x="{lang_x:.1f}" y="14" width="{lang_w:.1f}" height="20" rx="10" class="lang-bg" stroke-width="0.7"/>
-  <text x="{lang_x + lang_w / 2:.1f}" y="27.4" text-anchor="middle" class="lang-txt">{html.escape(card["lang"])}</text>
-
-  <text x="18" y="54" class="title">{html.escape(card["name"])}</text>
-  <path d="M{W - 31} 49 H{W - 21} M{W - 25} 45.5 L{W - 21} 49 L{W - 25} 52.5" class="arrow" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <text x="18" y="74" class="desc">{html.escape(card["line1"])}</text>
-  <text x="18" y="90" class="desc">{html.escape(card["line2"])}</text>
-
-  {"".join(tags_svg)}
 </svg>
 '''
 
@@ -1027,11 +938,6 @@ def main() -> None:
     for b in BUTTONS:
         measure_items.append({"key": f"btn:{b['label']}", "text": b["label"], "font_family": FONT_SANS, "font_size": "13.5", "font_weight": "600"})
 
-    for c in FLAGSHIP_CARDS:
-        measure_items.append({"key": f"lang:{c['lang']}", "text": c["lang"], "font_family": FONT_MONO, "font_size": "10.2", "font_weight": "600"})
-        for tag in c["tags"]:
-            measure_items.append({"key": f"tag:{tag}", "text": tag, "font_family": FONT_MONO, "font_size": "9.8", "font_weight": "500"})
-
     widths = measure_text_widths(measure_items)
     print(f"Measured {len(widths)} text items via Chromium.")
 
@@ -1041,11 +947,7 @@ def main() -> None:
     for btn in BUTTONS:
         (ROOT / btn["file"]).write_text(build_button_svg(btn, widths), encoding="utf-8")
 
-    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-    for card in FLAGSHIP_CARDS:
-        (ASSETS_DIR / card["file"]).write_text(build_flagship_card_svg(card, widths), encoding="utf-8")
-
-    print("Generated dark.svg, light.svg, 5 buttons, and 6 flagship cards.")
+    print("Generated upgraded dark.svg, light.svg, and 5 buttons.")
 
 
 if __name__ == "__main__":
