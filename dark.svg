@@ -94,17 +94,6 @@
   <circle cx="50" cy="40" r="5.2" fill="#FF5F57" fill-opacity="0.92"/><circle cx="69" cy="40" r="5.2" fill="#FEBC2E" fill-opacity="0.92"/><circle cx="88" cy="40" r="5.2" fill="#28C840" fill-opacity="0.92"/>
   <text x="600" y="44" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="600">vikalp@smxf: ~</text>
 
-  <!-- Single Clean Titlebar Telemetry Pill (zero CloudTale text) -->
-  <rect x="1013.6" y="29" width="138.4" height="22" rx="11" fill="#0F172A" fill-opacity="0.92" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="0.65"/>
-  <circle cx="1027.6" cy="40" r="3.4" fill="#10B981">
-    <animate attributeName="opacity" values="1;0.25;1" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="1027.6" cy="40" r="3.4" fill="none" stroke="#10B981" stroke-width="0.9" opacity="0">
-    <animate attributeName="r" values="3.4;7.5" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.65;0" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <text x="1037.6" y="43.5" fill="#CBD5E1" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="600">21 REPOS · 2.76 MB</text>
-
   <!-- ═══ LEFT COLUMN: SPACIOUS IDENTITY + $ whoami ═══ -->
   <g transform="translate(52, 82)">
     <rect x="0" y="0" width="17" height="17" rx="4.8" fill="#0EA5E9" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.42" stroke-width="0.8"/>
