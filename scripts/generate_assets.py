@@ -334,7 +334,14 @@ def fetch_github_stats(username: str = "Vikalp-Sharma") -> dict[str, Any]:
 
     repos = get_json(f"https://api.github.com/users/{username}/repos?per_page=100")
     totals: dict[str, int] = {}
+    repo_meta: dict[str, dict[str, Any]] = {}
     for repo in repos:
+        repo_meta[repo["name"]] = {
+            "stars": int(repo.get("stargazers_count", 0)),
+            "kb": int(repo.get("size", 0)),
+            "pushed_at": repo.get("pushed_at", ""),
+            "full_desc": repo.get("description") or "",
+        }
         langs = get_json(repo["languages_url"])
         for lang, b in langs.items():
             totals[lang] = totals.get(lang, 0) + int(b)
@@ -354,6 +361,7 @@ def fetch_github_stats(username: str = "Vikalp-Sharma") -> dict[str, Any]:
         "repo_count": len(repos),
         "total_bytes": total_bytes,
         "language_count": len(totals),
+        "repo_meta": repo_meta,
         "languages": [
             {"name": "Python", "short": "Py", "pct": pct(py_b), "dark": "#38BDF8", "light": "#0284C7"},
             {"name": "HTML/UI", "short": "HTML", "pct": pct(html_b), "dark": "#F472B6", "light": "#DB2777"},
@@ -581,8 +589,10 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
             lx = tx + tile_w - 8 - lw
             out.append(
                 f'<g class="hover-tile">'
+                f'<rect x="{tx + 1:.1f}" y="{ty + 2.5:.1f}" width="{tile_w:.1f}" height="{tile_h}" rx="8.5" fill="#000000" fill-opacity="{"0.28" if t.name == "dark" else "0.05"}"/>'
                 f'<rect class="tile-bg" x="{tx:.1f}" y="{ty:.1f}" width="{tile_w:.1f}" height="{tile_h}" rx="8.5" '
                 f'fill="{t.tile_bg}" fill-opacity="{t.tile_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.65"/>'
+                f'<line x1="{tx + 10:.1f}" y1="{ty + 0.7:.1f}" x2="{tx + tile_w - 10:.1f}" y2="{ty + 0.7:.1f}" stroke="#FFFFFF" stroke-opacity="{t.specular_op}" stroke-width="0.6" stroke-linecap="round"/>'
                 f'<text x="{tx + 10:.1f}" y="{ty + 15.5:.1f}" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="11.6" font-weight="700">{html.escape(name)}</text>'
                 f'<rect x="{lx:.1f}" y="{ty + 5.5:.1f}" width="{lw:.1f}" height="14.5" rx="7.25" fill="{accent}" fill-opacity="0.13" stroke="{accent}" stroke-opacity="0.30" stroke-width="0.55"/>'
                 f'<text x="{lx + lw / 2:.1f}" y="{ty + 15.5:.1f}" text-anchor="middle" fill="{accent}" font-family="{FONT_MONO}" font-size="8.8" font-weight="600">{html.escape(lang)}</text>'
@@ -1053,6 +1063,24 @@ def build_button_svg(btn: dict[str, str], widths: dict[str, float]) -> str:
 
 def build_profile_json(stats: dict[str, Any]) -> dict[str, Any]:
     """Export unified JSON payload consumed by the cursor-reactive interactive UI."""
+    repo_meta = stats.get("repo_meta", {})
+
+    def enrich(name: str, repo_key: str, lang: str, desc: str, url: str, cat: str) -> dict[str, Any]:
+        meta = repo_meta.get(repo_key, {})
+        return {
+            "name": name,
+            "repo": repo_key,
+            "lang": lang,
+            "desc": desc,
+            "full_desc": meta.get("full_desc") or desc,
+            "stars": meta.get("stars", 0),
+            "kb": meta.get("kb", 0),
+            "pushed_at": meta.get("pushed_at", ""),
+            "url": url,
+            "category": cat,
+        }
+
+    clean_stats = {k: v for k, v in stats.items() if k != "repo_meta"}
     return {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "identity": {
@@ -1064,22 +1092,22 @@ def build_profile_json(stats: dict[str, Any]) -> dict[str, Any]:
             "eyebrow": "SYSTEMS · CRYPTO · DSP · AI · MCU",
             "focus": "Systems · PQC · Audio DSP · AI · MCU",
         },
-        "stats": stats,
+        "stats": clean_stats,
         "ticker": FOCUS_TICKER,
         "whoami": [
             {"title": t, "sub": s, "dark": d, "light": l, "category": c}
             for t, s, d, l, c in WHOAMI_ROWS
         ],
         "projects": [
-            {"name": n, "lang": la, "desc": ds, "url": u, "category": "systems"}
+            enrich(n, u.rstrip("/").split("/")[-1], la, ds, u, "systems")
             for n, la, ds, u in SYSTEM_PROJECTS
         ]
         + [
-            {"name": n, "lang": la, "desc": ds, "url": u, "category": "ai"}
+            enrich(n, u.rstrip("/").split("/")[-1], la, ds, u, "ai")
             for n, la, ds, u in AI_PROJECTS
         ]
         + [
-            {"name": n, "lang": "C++ / MCU", "desc": ds, "url": u, "category": "embedded"}
+            enrich(n, u.rstrip("/").split("/")[-1], "C++ / MCU", ds, u, "embedded")
             for n, ds, u in EMBEDDED_MODULES
         ],
         "skills": CORE_SKILLS,
