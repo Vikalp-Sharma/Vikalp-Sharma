@@ -179,6 +179,16 @@ BUTTONS = [
             'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
         ),
     },
+    {
+        "file": "btn-live.svg",
+        "label": "Interactive UI",
+        "title": "Launch Cursor-Reactive Interactive UI",
+        "href": "https://vikalp-sharma.github.io/Vikalp-Sharma/",
+        "icon": (
+            '<polygon points="4,2 14,8 4,14" fill="none" stroke="currentColor" '
+            'stroke-width="1.5" stroke-linejoin="round"/>'
+        ),
+    },
 ]
 
 
@@ -746,19 +756,24 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
 <title>Vikalp Sharma — Systems, AI &amp; Embedded Engineering Profile</title>
 <defs>
   <style>
+    .hover-card, .hover-tile, .hover-pill {{ cursor: pointer; }}
     .hover-card .card-bg, .hover-tile .tile-bg, .hover-pill .pill-bg {{
-      transition: fill-opacity 0.25s ease, stroke-opacity 0.25s ease;
+      transition: fill-opacity 0.22s ease, stroke-opacity 0.22s ease, stroke 0.22s ease, transform 0.22s ease;
     }}
     .hover-card:hover .card-bg {{
-      stroke-opacity: 0.34;
+      fill-opacity: 0.96;
+      stroke: {t.badge_fg};
+      stroke-opacity: 0.45;
     }}
     .hover-tile:hover .tile-bg {{
       fill-opacity: 1;
-      stroke-opacity: 0.36;
+      stroke: {t.badge_fg};
+      stroke-opacity: 0.68;
     }}
     .hover-pill:hover .pill-bg {{
       fill-opacity: 1;
-      stroke-opacity: 0.38;
+      stroke: {t.badge_fg};
+      stroke-opacity: 0.62;
     }}
     @media (prefers-reduced-motion: reduce) {{
       * {{ animation: none !important; transition: none !important; }}
@@ -1005,18 +1020,21 @@ def build_button_svg(btn: dict[str, str], widths: dict[str, float]) -> str:
     </linearGradient>
   </defs>
   <style>
-    .btn {{ cursor: pointer; }}
-    .bg {{ fill: url(#bg_dark); stroke: rgba(255,255,255,0.11); transition: stroke 0.2s ease, transform 0.2s ease; }}
-    .btn:hover .bg {{ stroke: rgba(56,189,248,0.55); }}
+    .btn {{ cursor: pointer; transition: transform 0.2s ease; }}
+    .btn:hover {{ transform: translateY(-1.5px); }}
+    .bg {{ fill: url(#bg_dark); stroke: rgba(255,255,255,0.11); transition: stroke 0.2s ease, stroke-width 0.2s ease; }}
+    .btn:hover .bg {{ stroke: rgba(56,189,248,0.72); stroke-width: 1.25; }}
     .hl {{ stroke: rgba(255,255,255,0.12); }}
-    .text {{ fill: #F8FAFC; font-family: {FONT_SANS}; font-size: 13.5px; font-weight: 600; }}
+    .text {{ fill: #F8FAFC; font-family: {FONT_SANS}; font-size: 13.5px; font-weight: 600; transition: fill 0.2s ease; }}
+    .btn:hover .text {{ fill: #38BDF8; }}
     .icon {{ fill: #94A3B8; color: #94A3B8; transition: fill 0.2s ease, color 0.2s ease; }}
     .btn:hover .icon {{ fill: #38BDF8; color: #38BDF8; }}
     @media (prefers-color-scheme: light) {{
       .bg {{ fill: url(#bg_light); stroke: rgba(15,23,42,0.10); filter: drop-shadow(0px 1.5px 3px rgba(15,23,42,0.07)); }}
-      .btn:hover .bg {{ stroke: rgba(2,132,199,0.55); }}
+      .btn:hover .bg {{ stroke: rgba(2,132,199,0.72); }}
       .hl {{ stroke: rgba(255,255,255,0.9); }}
       .text {{ fill: #0F172A; }}
+      .btn:hover .text {{ fill: #0284C7; }}
       .icon {{ fill: #475569; color: #475569; }}
       .btn:hover .icon {{ fill: #0284C7; color: #0284C7; }}
     }}
@@ -1068,6 +1086,7 @@ def build_profile_json(stats: dict[str, Any]) -> dict[str, Any]:
         "links": [
             {"label": b["label"], "href": b["href"], "title": b["title"]}
             for b in BUTTONS
+            if b["file"] != "btn-live.svg"
         ],
     }
 

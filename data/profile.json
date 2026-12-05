@@ -11,48 +11,48 @@
   },
   "stats": {
     "repo_count": 20,
-    "total_bytes": 2699357,
+    "total_bytes": 2748167,
     "language_count": 12,
     "languages": [
       {
         "name": "Python",
         "short": "Py",
-        "pct": 42.0,
+        "pct": 41.6,
         "dark": "#38BDF8",
         "light": "#0284C7"
       },
       {
         "name": "HTML/UI",
         "short": "HTML",
-        "pct": 23.2,
+        "pct": 24.2,
         "dark": "#F472B6",
         "light": "#DB2777"
       },
       {
         "name": "Rust",
         "short": "Rust",
-        "pct": 18.2,
+        "pct": 17.8,
         "dark": "#FB923C",
         "light": "#EA580C"
       },
       {
         "name": "GDScript",
         "short": "GD",
-        "pct": 5.4,
+        "pct": 5.3,
         "dark": "#A78BFA",
         "light": "#6D28D9"
       },
       {
         "name": "C/C++/GLSL",
         "short": "C/C++",
-        "pct": 4.8,
+        "pct": 4.7,
         "dark": "#34D399",
         "light": "#059669"
       },
       {
         "name": "Shell/Java/Bat",
         "short": "Other",
-        "pct": 6.5,
+        "pct": 6.3,
         "dark": "#94A3B8",
         "light": "#64748B"
       }
