@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 148" width="560" height="148">
+  <title>Mx5ic v2 — AUDIO DSP &amp; NEURAL AI</title>
+  <style>
+    .card { fill: #0B1120; stroke: rgba(255,255,255,0.10); }
+    .accent-bar { stroke: #A78BFA; stroke-opacity: 0.72; }
+    .domain { fill: #A78BFA; font-family: ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace; font-size: 9.8px; font-weight: 700; letter-spacing: 0.9px; }
+    .title { fill: #F8FAFC; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Helvetica,Arial,sans-serif; font-size: 16px; font-weight: 700; }
+    .desc { fill: #94A3B8; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Helvetica,Arial,sans-serif; font-size: 11.4px; font-weight: 400; }
+    .lang-bg { fill: #FB923C; fill-opacity: 0.14; stroke: #FB923C; stroke-opacity: 0.38; }
+    .lang-txt { fill: #FB923C; font-family: ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace; font-size: 10.2px; font-weight: 600; }
+    .tag-bg { fill: #1E293B; fill-opacity: 0.85; stroke: rgba(255,255,255,0.09); }
+    .tag-text { fill: #CBD5E1; font-family: ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace; font-size: 9.8px; font-weight: 500; }
+    .arrow { stroke: #64748B; fill: none; }
+    .ico-light { display: none; }
+    @media (prefers-color-scheme: light) {
+      .card { fill: #FFFFFF; stroke: rgba(15,23,42,0.10); filter: drop-shadow(0px 2px 6px rgba(15,23,42,0.05)); }
+      .accent-bar { stroke: #6D28D9; stroke-opacity: 0.78; }
+      .domain { fill: #6D28D9; }
+      .title { fill: #0F172A; }
+      .desc { fill: #475569; }
+      .lang-bg { fill: #C2410C; fill-opacity: 0.10; stroke: #C2410C; stroke-opacity: 0.30; }
+      .lang-txt { fill: #C2410C; }
+      .tag-bg { fill: #F1F5F9; fill-opacity: 1; stroke: rgba(15,23,42,0.09); }
+      .tag-text { fill: #334155; }
+      .arrow { stroke: #94A3B8; }
+      .ico-dark { display: none; }
+      .ico-light { display: inline; }
+    }
+  </style>
+  <rect x="2" y="2" width="556" height="144" rx="13" class="card" stroke-width="0.9"/>
+  <line x1="18" y1="2.6" x2="154" y2="2.6" class="accent-bar" stroke-width="2" stroke-linecap="round"/>
+
+  <g class="ico-dark"><g transform="translate(18.0, 17.5)"><path d="M1 6h1.6l1.3-3.5l1.9 7l1.8-5.2l1.4 3.2L10.3 6H11" fill="none" stroke="#A78BFA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <g class="ico-light"><g transform="translate(18.0, 17.5)"><path d="M1 6h1.6l1.3-3.5l1.9 7l1.8-5.2l1.4 3.2L10.3 6H11" fill="none" stroke="#6D28D9" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <text x="36" y="27" class="domain">AUDIO DSP &amp; NEURAL AI</text>
+
+  <rect x="486.0" y="14" width="56.0" height="20" rx="10" class="lang-bg" stroke-width="0.7"/>
+  <text x="514.0" y="27.4" text-anchor="middle" class="lang-txt">Rust</text>
+
+  <text x="18" y="54" class="title">Mx5ic v2</text>
+  <path d="M529 49 H539 M535 45.5 L539 49 L535 52.5" class="arrow" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="18" y="74" class="desc">Zero-alloc real-time 6-band Wiener ANC, spatial DSP,</text>
+  <text x="18" y="90" class="desc">Liquid Glass OpenGL 3.3 studio &amp; 0.58B Conformer AI.</text>
+
+  <rect x="18.0" y="109" width="94.4" height="21" rx="10.5" class="tag-bg" stroke-width="0.7"/><text x="65.2" y="123" text-anchor="middle" class="tag-text">Zero-Alloc RT</text><rect x="119.4" y="109" width="123.8" height="21" rx="10.5" class="tag-bg" stroke-width="0.7"/><text x="181.3" y="123" text-anchor="middle" class="tag-text">PipeWire &amp; Android</text><rect x="250.2" y="109" width="106.2" height="21" rx="10.5" class="tag-bg" stroke-width="0.7"/><text x="303.3" y="123" text-anchor="middle" class="tag-text">0.58B Conformer</text>
+</svg>

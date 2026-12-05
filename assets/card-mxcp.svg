@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 148" width="560" height="148">
+  <title>MXCP — MCP BROWSER ENGINE</title>
+  <style>
+    .card { fill: #0B1120; stroke: rgba(255,255,255,0.10); }
+    .accent-bar { stroke: #34D399; stroke-opacity: 0.72; }
+    .domain { fill: #34D399; font-family: ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace; font-size: 9.8px; font-weight: 700; letter-spacing: 0.9px; }
+    .title { fill: #F8FAFC; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Helvetica,Arial,sans-serif; font-size: 16px; font-weight: 700; }
+    .desc { fill: #94A3B8; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Helvetica,Arial,sans-serif; font-size: 11.4px; font-weight: 400; }
+    .lang-bg { fill: #34D399; fill-opacity: 0.14; stroke: #34D399; stroke-opacity: 0.38; }
+    .lang-txt { fill: #34D399; font-family: ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace; font-size: 10.2px; font-weight: 600; }
+    .tag-bg { fill: #1E293B; fill-opacity: 0.85; stroke: rgba(255,255,255,0.09); }
+    .tag-text { fill: #CBD5E1; font-family: ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace; font-size: 9.8px; font-weight: 500; }
+    .arrow { stroke: #64748B; fill: none; }
+    .ico-light { display: none; }
+    @media (prefers-color-scheme: light) {
+      .card { fill: #FFFFFF; stroke: rgba(15,23,42,0.10); filter: drop-shadow(0px 2px 6px rgba(15,23,42,0.05)); }
+      .accent-bar { stroke: #059669; stroke-opacity: 0.78; }
+      .domain { fill: #059669; }
+      .title { fill: #0F172A; }
+      .desc { fill: #475569; }
+      .lang-bg { fill: #059669; fill-opacity: 0.10; stroke: #059669; stroke-opacity: 0.30; }
+      .lang-txt { fill: #059669; }
+      .tag-bg { fill: #F1F5F9; fill-opacity: 1; stroke: rgba(15,23,42,0.09); }
+      .tag-text { fill: #334155; }
+      .arrow { stroke: #94A3B8; }
+      .ico-dark { display: none; }
+      .ico-light { display: inline; }
+    }
+  </style>
+  <rect x="2" y="2" width="556" height="144" rx="13" class="card" stroke-width="0.9"/>
+  <line x1="18" y1="2.6" x2="154" y2="2.6" class="accent-bar" stroke-width="2" stroke-linecap="round"/>
+
+  <g class="ico-dark"><g transform="translate(18.0, 17.5)"><circle cx="6" cy="6" r="4.8" fill="none" stroke="#34D399" stroke-width="1.2"/><ellipse cx="6" cy="6" rx="2.2" ry="4.8" fill="none" stroke="#34D399" stroke-width="1.05"/><line x1="1.3" y1="6" x2="10.7" y2="6" stroke="#34D399" stroke-width="1.05"/></g></g>
+  <g class="ico-light"><g transform="translate(18.0, 17.5)"><circle cx="6" cy="6" r="4.8" fill="none" stroke="#059669" stroke-width="1.2"/><ellipse cx="6" cy="6" rx="2.2" ry="4.8" fill="none" stroke="#059669" stroke-width="1.05"/><line x1="1.3" y1="6" x2="10.7" y2="6" stroke="#059669" stroke-width="1.05"/></g></g>
+  <text x="36" y="27" class="domain">MCP BROWSER ENGINE</text>
+
+  <rect x="485.3" y="14" width="56.7" height="20" rx="10" class="lang-bg" stroke-width="0.7"/>
+  <text x="513.6" y="27.4" text-anchor="middle" class="lang-txt">Python</text>
+
+  <text x="18" y="54" class="title">MXCP</text>
+  <path d="M529 49 H539 M535 45.5 L539 49 L535 52.5" class="arrow" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="18" y="74" class="desc">Non-visual FastMCP 2.0 semantic DOM + CDP automation</text>
+  <text x="18" y="90" class="desc">server eliminating screenshot token overhead for agents.</text>
+
+  <rect x="18.0" y="109" width="70.9" height="21" rx="10.5" class="tag-bg" stroke-width="0.7"/><text x="53.5" y="123" text-anchor="middle" class="tag-text">441 Tools</text><rect x="95.9" y="109" width="82.7" height="21" rx="10.5" class="tag-bg" stroke-width="0.7"/><text x="137.2" y="123" text-anchor="middle" class="tag-text">FastMCP 2.0</text><rect x="185.6" y="109" width="129.7" height="21" rx="10.5" class="tag-bg" stroke-width="0.7"/><text x="250.5" y="123" text-anchor="middle" class="tag-text">Win / Linux / macOS</text>
+</svg>
