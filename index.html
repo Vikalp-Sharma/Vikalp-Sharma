@@ -784,7 +784,7 @@
         <div class="telemetry-pills">
           <button class="tele-pill" data-float="pill" id="themeToggle" type="button" title="Auto-follows OS theme; click to switch">
             <span class="pulse-dot"></span>
-            <span id="repoStatsPill">20 REPOS · 2.75 MB</span>
+            <span id="themeLabel">THEME: DARK</span>
           </button>
           <span class="tele-pill" data-float="pill" id="langStatsPill">50 SKILLS · 12 LANGS</span>
         </div>
@@ -1079,9 +1079,9 @@
       document.getElementById("eyebrowText").textContent = data.identity.eyebrow;
       document.getElementById("heroName").textContent = data.identity.name;
       document.getElementById("roleText").textContent = data.identity.role;
-      document.getElementById("repoStatsPill").textContent = `${data.stats.repo_count} REPOS · ${mb}`;
+      document.getElementById("themeLabel").textContent = isLight() ? "THEME: LIGHT" : "THEME: DARK";
       document.getElementById("langStatsPill").textContent = `50 SKILLS · ${data.stats.language_count} LANGS`;
-      document.getElementById("fpMeta").textContent = `${mb} · ${data.stats.language_count} LANGS`;
+      document.getElementById("fpMeta").textContent = `${data.stats.repo_count} REPOS · ${mb} · ${data.stats.language_count} LANGS`;
       document.getElementById("metaOrg").textContent = data.identity.org;
       document.getElementById("metaFocus").textContent = data.identity.focus;
       const mailEl = document.getElementById("metaMail");
@@ -1397,9 +1397,8 @@
         currentData = json;
         // Update live metrics in-place without tearing down hovered DOM nodes
         const mb = (json.stats.total_bytes / 1e6).toFixed(2) + " MB";
-        document.getElementById("repoStatsPill").textContent = `${json.stats.repo_count} REPOS · ${mb}`;
         document.getElementById("langStatsPill").textContent = `50 SKILLS · ${json.stats.language_count} LANGS`;
-        document.getElementById("fpMeta").textContent = `${mb} · ${json.stats.language_count} LANGS`;
+        document.getElementById("fpMeta").textContent = `${json.stats.repo_count} REPOS · ${mb} · ${json.stats.language_count} LANGS`;
       })
       .catch(() => {});
   </script>

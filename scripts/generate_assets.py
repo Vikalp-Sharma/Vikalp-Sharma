@@ -508,9 +508,6 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
     role_x = float(left_x)
     role_text_x = role_x + 24.0 + (role_w - 24.0) / 2.0
 
-    repos_badge_w = round(widths["badge_repos"] + 34.0, 1)
-    repos_badge_x = 1152.0 - repos_badge_w
-
     # Minimal 3-card right stack: 164 + 14 + 114 + 14 + 110 = 416px (y=80..496)
     card_specs = [
         {"y": 80,  "h": 164, "title": "Selected Systems",       "tag": "4 Flagship",              "icon": "shield", "dark": "#38BDF8", "light": "#0284C7", "begin": "0.0s", "slot": 0},
@@ -826,17 +823,6 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
   <circle cx="50" cy="40" r="5.2" fill="#FF5F57" fill-opacity="0.92"/><circle cx="69" cy="40" r="5.2" fill="#FEBC2E" fill-opacity="0.92"/><circle cx="88" cy="40" r="5.2" fill="#28C840" fill-opacity="0.92"/>
   <text x="600" y="44" text-anchor="middle" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="12" font-weight="600">vikalp@smxf: ~</text>
 
-  <!-- Single Clean Titlebar Telemetry Pill (zero CloudTale text) -->
-  <rect x="{repos_badge_x:.1f}" y="29" width="{repos_badge_w:.1f}" height="22" rx="11" fill="{t.card_bg}" fill-opacity="0.92" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.65"/>
-  <circle cx="{repos_badge_x + 14:.1f}" cy="40" r="3.4" fill="{t.dot_live}">
-    <animate attributeName="opacity" values="1;0.25;1" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="{repos_badge_x + 14:.1f}" cy="40" r="3.4" fill="none" stroke="{t.dot_live}" stroke-width="0.9" opacity="0">
-    <animate attributeName="r" values="3.4;7.5" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.65;0" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <text x="{repos_badge_x + 24:.1f}" y="43.5" fill="{t.text_mid}" font-family="{FONT_MONO}" font-size="10" font-weight="600">{html.escape(badge_repos_text)}</text>
-
   <!-- ═══ LEFT COLUMN: SPACIOUS IDENTITY + $ whoami ═══ -->
   <g transform="translate({left_x}, 82)">
     <rect x="0" y="0" width="17" height="17" rx="4.8" fill="{t.badge_bg}" fill-opacity="0.16" stroke="{t.badge_stroke}" stroke-opacity="0.42" stroke-width="0.8"/>
@@ -1058,7 +1044,6 @@ def main() -> None:
     minimal_skills = ["Rust", "Python", "C / C++", "GDScript", "Wayland", "OpenGL", "FastMCP", "ESP32 / RP2040", "Godot 4"]
     measure_items: list[dict[str, Any]] = [
         {"key": "role", "text": "Researcher at CloudTale", "font_family": FONT_SANS, "font_size": "12.0", "font_weight": "600"},
-        {"key": "badge_repos", "text": badge_repos_text, "font_family": FONT_MONO, "font_size": "10", "font_weight": "600"},
     ]
     for tag in ["4 Flagship", badge_repos_text, f"{stats['language_count']} Languages"]:
         measure_items.append({"key": f"ctag:{tag}", "text": tag, "font_family": FONT_MONO, "font_size": "9.8", "font_weight": "600"})
