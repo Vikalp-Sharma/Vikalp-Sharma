@@ -531,6 +531,100 @@
     .kv-v a { color: var(--accent); text-decoration: none; font-family: var(--font-mono); font-weight: 600; }
     .kv-v a:hover { text-decoration: underline; }
 
+    /* Interactive Bottom-Left Da-Ta Console Card (balances column height cleanly) */
+    .console-card {
+      flex: 1;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 170px;
+    }
+    .console-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .console-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9.5px;
+      color: var(--emerald);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.30);
+    }
+    .console-prompt {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--inset);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      transition: border-color 0.2s ease;
+    }
+    .console-prompt:focus-within { border-color: var(--border-hi); }
+    .cmd-host { color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .cmd-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-hi);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      outline: none;
+    }
+    .cmd-input::placeholder { color: var(--text-lo); opacity: 0.78; }
+    .cmd-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cmd-chip {
+      padding: 3.5px 9px;
+      border-radius: 999px;
+      background: var(--pill);
+      border: 1px solid var(--border);
+      color: var(--text-mid);
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+    .cmd-chip:hover {
+      border-color: var(--border-hi);
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+    .console-log {
+      font-family: var(--font-mono);
+      font-size: 10.2px;
+      line-height: 1.45;
+      color: var(--text-mid);
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: var(--inset);
+      border: 1px solid var(--border);
+    }
+    .telemetry-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--text-lo);
+    }
+
     .right-col { display: flex; flex-direction: column; gap: 13px; }
 
     .domain-card { padding: 14px 16px; }
@@ -845,6 +939,28 @@
               <div class="kv-row"><span class="kv-k">-&gt; mail</span><span class="kv-v"><a id="metaMail" href="mailto:m4xcyan@gmail.com">m4xcyan@gmail.com</a></span></div>
             </div>
           </div>
+
+          <div class="glass-card console-card">
+            <div class="console-head">
+              <span style="color:var(--accent);">&gt;_ da-ta console</span>
+              <span class="console-status"><span class="pulse-dot"></span>SYNC ACTIVE</span>
+            </div>
+            <div class="console-prompt">
+              <span class="cmd-host">~$</span>
+              <input class="cmd-input" id="cmdInput" type="text" autocomplete="off" spellcheck="false" placeholder="type skill or: help, theme, mail, clear" aria-label="Da-Ta Command Prompt" />
+            </div>
+            <div class="cmd-chips">
+              <button class="cmd-chip" data-float="pill" data-cmd="help" type="button">help</button>
+              <button class="cmd-chip" data-float="pill" data-cmd="theme" type="button">theme</button>
+              <button class="cmd-chip" data-float="pill" data-cmd="mail" type="button">copy mail</button>
+              <button class="cmd-chip" data-float="pill" data-cmd="clear" type="button">reset</button>
+            </div>
+            <div class="console-log" id="consoleLog">Filter skills live or click any card to inspect.</div>
+            <div class="telemetry-foot">
+              <span id="cursorCoords">CURSOR: READY</span>
+              <span id="floatCount">3D BODIES: ACTIVE</span>
+            </div>
+          </div>
         </div>
 
         <div class="right-col">
@@ -1000,25 +1116,103 @@
       updateFilterResetBtn();
     }
 
-    function applySkillHighlight(skill) {
-      activeSkill = activeSkill === skill ? null : skill;
-      document.querySelectorAll(".skill-pill").forEach((p) => p.classList.toggle("active", activeSkill === p.textContent));
-      const needle = activeSkill ? activeSkill.toLowerCase() : null;
-      document.querySelectorAll(".proj-tile, .mcu-tile").forEach((tile) => {
-        const hay = `${tile.textContent || ""} ${tile.dataset.tags || ""}`.toLowerCase();
-        tile.classList.toggle("highlighted", needle ? hay.includes(needle) : false);
-      });
-      updateFilterResetBtn();
+    function setConsoleLog(msg) {
+      const log = document.getElementById("consoleLog");
+      if (log) log.textContent = msg;
     }
 
-    document.getElementById("filterReset").addEventListener("click", () => {
+    function applyQueryHighlight(query) {
+      const needle = query.trim().toLowerCase();
+      let matched = 0;
+      document.querySelectorAll(".proj-tile, .mcu-tile").forEach((tile) => {
+        const hay = `${tile.textContent || ""} ${tile.dataset.tags || ""}`.toLowerCase();
+        const hit = Boolean(needle && hay.includes(needle));
+        tile.classList.toggle("highlighted", hit);
+        if (hit) matched++;
+      });
+      document.querySelectorAll(".skill-pill").forEach((p) => {
+        const hit = Boolean(needle && p.textContent.toLowerCase().includes(needle));
+        p.classList.toggle("active", hit);
+      });
+      updateFilterResetBtn();
+      return matched;
+    }
+
+    function applySkillHighlight(skill) {
+      activeSkill = activeSkill === skill ? null : skill;
+      const input = document.getElementById("cmdInput");
+      if (input) input.value = activeSkill || "";
+      const matched = activeSkill ? applyQueryHighlight(activeSkill) : applyQueryHighlight("");
+      if (activeSkill) {
+        setConsoleLog(`Matched ${matched} domain card${matched === 1 ? "" : "s"} for "${activeSkill}".`);
+      } else {
+        setConsoleLog("Filter skills live or click any card to inspect.");
+      }
+    }
+
+    function resetAllFilters() {
       activeFilter = null;
       activeSkill = null;
+      const input = document.getElementById("cmdInput");
+      if (input) input.value = "";
       document.querySelectorAll(".whoami-row").forEach((el) => el.classList.remove("active"));
       document.querySelectorAll(".domain-card").forEach((c) => c.classList.remove("dimmed"));
       document.querySelectorAll(".skill-pill").forEach((p) => p.classList.remove("active"));
       document.querySelectorAll(".proj-tile, .mcu-tile").forEach((t) => t.classList.remove("highlighted"));
       updateFilterResetBtn();
+      setConsoleLog("Workspace reset. Filter skills live or click any card.");
+    }
+
+    document.getElementById("filterReset").addEventListener("click", resetAllFilters);
+
+    function runConsoleCommand(raw) {
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+      if (cmd === "help") {
+        setConsoleLog("Commands: help, theme, mail, clear — or type any skill (e.g. rust, ros, flask).");
+      } else if (cmd === "theme") {
+        document.getElementById("themeToggle").click();
+        setConsoleLog(`Switched palette to ${isLight() ? "LIGHT" : "DARK"} mode.`);
+      } else if (cmd === "mail" || cmd === "copy mail") {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText("m4xcyan@gmail.com").catch(() => {});
+        }
+        setConsoleLog("Email ready: m4xcyan@gmail.com");
+      } else if (cmd === "clear" || cmd === "reset") {
+        resetAllFilters();
+      } else {
+        activeSkill = raw.trim();
+        const matched = applyQueryHighlight(activeSkill);
+        setConsoleLog(
+          matched > 0
+            ? `Highlighted ${matched} card${matched === 1 ? "" : "s"} matching "${raw.trim()}".`
+            : `No direct card match for "${raw.trim()}". Try rust, flask, ros, dsp, godot.`
+        );
+      }
+    }
+
+    document.getElementById("cmdInput").addEventListener("input", (e) => {
+      const val = e.target.value;
+      if (!val.trim()) {
+        activeSkill = null;
+        applyQueryHighlight("");
+        setConsoleLog("Filter skills live or click any card to inspect.");
+        return;
+      }
+      if (!["help", "theme", "mail", "clear", "reset"].includes(val.trim().toLowerCase())) {
+        activeSkill = val.trim();
+        const matched = applyQueryHighlight(activeSkill);
+        setConsoleLog(`Live match for "${val.trim()}": ${matched} card${matched === 1 ? "" : "s"}.`);
+      }
+    });
+    document.getElementById("cmdInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runConsoleCommand(e.target.value);
+      }
+    });
+    document.querySelectorAll(".cmd-chip").forEach((chip) => {
+      chip.addEventListener("click", () => runConsoleCommand(chip.dataset.cmd || ""));
     });
 
     // Skill capability detail modal
@@ -1066,6 +1260,8 @@
         b.el.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") b.hovered = true; });
         b.el.addEventListener("pointerleave", () => { b.hovered = false; });
       });
+      const countEl = document.getElementById("floatCount");
+      if (countEl) countEl.textContent = `3D BODIES: ${floatBodies.length}`;
     }
 
     function renderProfile(data) {
@@ -1215,6 +1411,8 @@
         pointerActive = true;
         rawX = e.clientX;
         rawY = e.clientY;
+        const coordsEl = document.getElementById("cursorCoords");
+        if (coordsEl) coordsEl.textContent = `CURSOR: ${Math.round(rawX)}, ${Math.round(rawY)}`;
 
         document.querySelectorAll(".glass-card").forEach((card) => {
           const r = card.getBoundingClientRect();
