@@ -42,30 +42,30 @@ DEFAULT_STATS = {
 }
 
 FOCUS_TICKER = [
-    "Systems · Rust, PQC & Audio DSP",
-    "AI · LLMs, Prompt Eng & FastMCP",
-    "Robotics · ROS, HRI & RP2040",
-    "Web & 3D · Flask, UI & Godot 4",
+    "Systems · Zero-Unsafe & Low Latency",
+    "Acoustics · Adaptive ANC & Spatial DSP",
+    "Applied AI · Local Inference & Agents",
+    "Silicon · Sensors, Buses & Tactile UI",
 ]
 
 WHOAMI_ROWS = [
     (
-        "Research & Systems Engineering",
-        "Rust, Pure-C Wayland, PQC & Real-Time DSP",
+        "Systems-First Builder",
+        "Memory safety, zero-bloat & offline execution",
         "#38BDF8",
         "#0284C7",
         "systems",
     ),
     (
-        "Applied AI, Agents & Automation",
-        "Local LLMs, Prompt Eng, FastMCP & Deep RL",
+        "Applied R&D & Toolmaker",
+        "Research-grade prototyping across AI & web",
         "#818CF8",
         "#4F46E5",
         "ai",
     ),
     (
-        "Robotics, Hardware & Game Dev",
-        "ROS, HRI, RP2040/ESP32, Godot 4 & Full-Stack",
+        "Cross-Disciplinary Explorer",
+        "Minimalist UX bridging physical hardware & 3D",
         "#34D399",
         "#059669",
         "robotics",
@@ -74,24 +74,24 @@ WHOAMI_ROWS = [
 
 SKILL_DOMAINS = [
     (
-        "AI, Research & Automation",
-        "AI · MCP",
-        "Prompt Eng, LLMs, CDP & Test Automation",
+        "Systems & Cryptography",
+        "Security",
+        "Post-quantum ratchets, Wayland daemons & tuning",
     ),
     (
-        "Robotics & Embedded IoT",
-        "ROS · MCU",
-        "ROS Control, HRI, Surgery & RP2040/ESP32",
+        "Real-Time Audio & Graphics",
+        "DSP · GPU",
+        "Wiener ANC, neural audio & custom visualizers",
     ),
     (
-        "Full-Stack, Web & UI/UX",
-        "Web · UI",
-        "Python, Flask, Back-End & Mobile UI/UX",
+        "AI, Automation & Voice",
+        "R&D · QA",
+        "Local inference, semantic CDP & Alexa skills",
     ),
     (
-        "Game Dev & Interactive 3D",
-        "Godot 4",
-        "GDScript, 3D Mechanics, OpenGL & Mobile",
+        "Robotics & Interactive 3D",
+        "HRI · Sim",
+        "Robot control, surgical/welding bots & 3D math",
     ),
 ]
 
@@ -250,17 +250,18 @@ CORE_SKILLS = [
 ]
 
 HERO_PILL_SKILLS = [
-    "Rust",
-    "Python",
-    "C / C++",
-    "Prompt Eng",
-    "ROS & HRI",
-    "Post-Quantum Crypto",
-    "Audio DSP",
-    "ESP32 / PIO",
-    "Alexa Skills Kit",
-    "Flask & UI",
+    "Prompt Engineering",
+    "Full-Stack Dev",
+    "Flask",
+    "UI / Mobile UX",
+    "Scikit-Learn",
+    "Pandas",
+    "ROS",
+    "ESP32 / RP2040",
     "Godot 4",
+    "OpenGL",
+    "Tkinter",
+    "Test Auto",
 ]
 
 BUTTONS = [
@@ -657,9 +658,9 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
 
     # Minimal 3-card right stack: 164 + 14 + 114 + 14 + 110 = 416px (y=80..496)
     card_specs = [
-        {"y": 80,  "h": 164, "title": "Engineering & Other Skills", "tag": "4 Domains",                       "icon": "shield", "dark": "#38BDF8", "light": "#0284C7", "begin": "0.0s", "slot": 0},
-        {"y": 258, "h": 114, "title": "Codebase & Languages",       "tag": f"{stats['language_count']} Languages", "icon": "spark",  "dark": "#A78BFA", "light": "#6D28D9", "begin": "1.2s", "slot": 1},
-        {"y": 386, "h": 110, "title": "Technical Skill Matrix",     "tag": "50 Verified Skills",              "icon": "layers", "dark": "#34D399", "light": "#059669", "begin": "2.4s", "slot": 2},
+        {"y": 80,  "h": 164, "title": "Multidisciplinary Craft",     "tag": "4 Pillars",                       "icon": "shield", "dark": "#38BDF8", "light": "#0284C7", "begin": "0.0s", "slot": 0},
+        {"y": 258, "h": 114, "title": "Codebase & Languages",        "tag": f"{stats['language_count']} Languages", "icon": "spark",  "dark": "#A78BFA", "light": "#6D28D9", "begin": "1.2s", "slot": 1},
+        {"y": 386, "h": 110, "title": "Other Skills & Toolkit",      "tag": "50 Verified Skills",              "icon": "layers", "dark": "#34D399", "light": "#059669", "begin": "2.4s", "slot": 2},
     ]
 
     card_clips = []
@@ -1144,7 +1145,7 @@ def main() -> None:
     measure_items: list[dict[str, Any]] = [
         {"key": "role", "text": "Researcher at CloudTale", "font_family": FONT_SANS, "font_size": "12.0", "font_weight": "600"},
     ]
-    for tag in ["4 Domains", f"{stats['language_count']} Languages", "50 Verified Skills"]:
+    for tag in ["4 Pillars", f"{stats['language_count']} Languages", "50 Verified Skills"]:
         measure_items.append({"key": f"ctag:{tag}", "text": tag, "font_family": FONT_MONO, "font_size": "9.8", "font_weight": "600"})
     for _name, badge, _desc in SKILL_DOMAINS:
         measure_items.append({"key": f"plang:{badge}", "text": badge, "font_family": FONT_MONO, "font_size": "9.2", "font_weight": "600"})

@@ -59,29 +59,29 @@
     ]
   },
   "ticker": [
-    "Systems \u00b7 Rust, PQC & Audio DSP",
-    "AI \u00b7 LLMs, Prompt Eng & FastMCP",
-    "Robotics \u00b7 ROS, HRI & RP2040",
-    "Web & 3D \u00b7 Flask, UI & Godot 4"
+    "Systems \u00b7 Zero-Unsafe & Low Latency",
+    "Acoustics \u00b7 Adaptive ANC & Spatial DSP",
+    "Applied AI \u00b7 Local Inference & Agents",
+    "Silicon \u00b7 Sensors, Buses & Tactile UI"
   ],
   "whoami": [
     {
-      "title": "Research & Systems Engineering",
-      "sub": "Rust, Pure-C Wayland, PQC & Real-Time DSP",
+      "title": "Systems-First Builder",
+      "sub": "Memory safety, zero-bloat & offline execution",
       "dark": "#38BDF8",
       "light": "#0284C7",
       "category": "systems"
     },
     {
-      "title": "Applied AI, Agents & Automation",
-      "sub": "Local LLMs, Prompt Eng, FastMCP & Deep RL",
+      "title": "Applied R&D & Toolmaker",
+      "sub": "Research-grade prototyping across AI & web",
       "dark": "#818CF8",
       "light": "#4F46E5",
       "category": "ai"
     },
     {
-      "title": "Robotics, Hardware & Game Dev",
-      "sub": "ROS, HRI, RP2040/ESP32, Godot 4 & Full-Stack",
+      "title": "Cross-Disciplinary Explorer",
+      "sub": "Minimalist UX bridging physical hardware & 3D",
       "dark": "#34D399",
       "light": "#059669",
       "category": "robotics"
