@@ -157,13 +157,13 @@ SKILL_CAPABILITIES = [
         "badge": "Web · UX",
         "desc": "Python Flask backends, Tkinter desktop apps & responsive UI/mobile systems.",
         "detail": "Designs high-craft interactive interfaces, Flask REST services, desktop utilities, and responsive multi-screen layouts calibrated for both dark and light themes.",
-        "category": "robotics",
+        "category": "ai",
         "tags": ["Full-Stack Dev", "Back-End Web", "Flask", "UI / Mobile Design", "Tkinter"],
     },
     {
         "title": "ROS & Robot Control",
         "badge": "Robotics",
-        "desc": "Kinematic pipelines, autonomy & telemetry",
+        "desc": "Kinematics, autonomy & telemetry",
         "detail": "Implements ROS nodes, closed-loop robot control pipelines, and sensor-fusion telemetry across physical and simulated robotic platforms.",
         "category": "robotics",
         "tags": ["ROS", "Robotics", "Robot Control"],
@@ -171,7 +171,7 @@ SKILL_CAPABILITIES = [
     {
         "title": "HRI & Specialized Bots",
         "badge": "Applied",
-        "desc": "Human-robot UX, surgical & welding",
+        "desc": "HRI, surgical & welding",
         "detail": "Explores safe human-robot interaction patterns alongside specialized industrial concepts including robotic welding and precision surgical actuation.",
         "category": "robotics",
         "tags": ["HRI", "Robotic Surgery", "Robotic Welding"],
@@ -187,7 +187,7 @@ SKILL_CAPABILITIES = [
     {
         "title": "Serial Buses & Displays",
         "badge": "UART · I2C",
-        "desc": "OLED graphics, CDC & HID decks",
+        "desc": "OLED, CDC & HID decks",
         "detail": "Engineers typed UART framing bridges, buffered SSD1306 I2C OLED renderers, and multi-gesture USB CDC/HID macropad firmware.",
         "category": "robotics",
         "tags": ["C / C++", "Esprit", "ESP"],
@@ -195,7 +195,7 @@ SKILL_CAPABILITIES = [
     {
         "title": "Godot 4 & GDScript",
         "badge": "Game Dev",
-        "desc": "3D engines, BSP maps & RL agents",
+        "desc": "3D engines, BSP & RL agents",
         "detail": "Builds real-time 3D worlds and pure-GDScript deep reinforcement learning environments inside Godot 4 with synced telemetry windows.",
         "category": "robotics",
         "tags": ["Godot 4", "GDScript", "Game Dev", "Game Programming"],
@@ -203,10 +203,10 @@ SKILL_CAPABILITIES = [
     {
         "title": "Game Design & QA",
         "badge": "Mechanics",
-        "desc": "Casual/mobile loops, art & testing",
+        "desc": "Casual/mobile loops & testing",
         "detail": "Designs responsive gameplay mechanics, casual and mobile game loops, procedural aesthetics, and structured playtest QA workflows.",
         "category": "robotics",
-        "tags": ["Game Design", "Mechanics & Art", "Mobile Games", "Casual Games", "Game Testing"],
+        "tags": ["Game Design", "Mechanics & Art", "Mobile & Casual Games", "Game Testing"],
     },
 ]
 
@@ -565,7 +565,7 @@ def measure_text_widths(items: list[dict[str, Any]]) -> dict[str, float]:
         print(f"[warn] Chromium measurement fallback ({exc})")
         out = {}
         for item in items:
-            scale = 0.58 if "monospace" in item["font_family"] else 0.54
+            scale = 0.60 if "monospace" in item["font_family"] else 0.57
             out[item["key"]] = round(len(item["text"]) * float(item["font_size"]) * scale, 2)
         return out
 

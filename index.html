@@ -42,11 +42,11 @@
         --titlebar: rgba(241, 245, 249, 0.95);
         --card: rgba(255, 255, 255, 0.94);
         --tile: linear-gradient(155deg, #FFFFFF, #F5F8FC);
-        --tile-hover: linear-gradient(155deg, #FFFFFF, #EEF5FF);
+        --tile-hover: linear-gradient(155deg, #FFFFFF, #E0EEFF);
         --inset: rgba(241, 245, 249, 0.96);
         --pill: linear-gradient(160deg, #FFFFFF, #F1F5F9);
-        --border: rgba(15, 23, 42, 0.10);
-        --border-hi: rgba(2, 132, 199, 0.68);
+        --border: rgba(15, 23, 42, 0.11);
+        --border-hi: rgba(2, 132, 199, 0.85);
         --specular: rgba(255, 255, 255, 0.96);
         --text-hi: #0F172A;
         --text-mid: #334155;
@@ -70,11 +70,11 @@
       --titlebar: rgba(241, 245, 249, 0.95);
       --card: rgba(255, 255, 255, 0.94);
       --tile: linear-gradient(155deg, #FFFFFF, #F5F8FC);
-      --tile-hover: linear-gradient(155deg, #FFFFFF, #EEF5FF);
+      --tile-hover: linear-gradient(155deg, #FFFFFF, #E0EEFF);
       --inset: rgba(241, 245, 249, 0.96);
       --pill: linear-gradient(160deg, #FFFFFF, #F1F5F9);
-      --border: rgba(15, 23, 42, 0.10);
-      --border-hi: rgba(2, 132, 199, 0.68);
+      --border: rgba(15, 23, 42, 0.11);
+      --border-hi: rgba(2, 132, 199, 0.85);
       --specular: rgba(255, 255, 255, 0.96);
       --text-hi: #0F172A;
       --text-mid: #334155;
@@ -84,14 +84,16 @@
       --emerald: #059669;
       --pink: #DB2777;
       --grid-dot: rgba(51, 65, 85, 0.06);
-      --spotlight: rgba(2, 132, 199, 0.15);
-      --spotlight-soft: rgba(99, 102, 241, 0.10);
+      --spotlight: rgba(2, 132, 199, 0.18);
+      --spotlight-soft: rgba(99, 102, 241, 0.12);
       --shadow-win: 0 26px 64px rgba(15, 23, 42, 0.11);
-      --shadow-float: 0 10px 24px rgba(15, 23, 42, 0.08);
+      --shadow-float: 0 10px 24px rgba(15, 23, 42, 0.09);
       --node-rgb: 2, 132, 199;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    *:focus:not(:focus-visible) { outline: none; }
+    *:focus-visible { outline: 1.5px solid var(--border-hi); outline-offset: 2px; }
 
     html, body {
       min-height: 100%;
@@ -535,7 +537,7 @@
     .domain-card.dimmed { opacity: 0.34; filter: saturate(0.55); }
     .domain-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 11px; }
     .domain-title-wrap { display: flex; align-items: center; gap: 9px; }
-    .domain-badge { font-family: var(--font-mono); font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid; white-space: nowrap; flex-shrink: 0; }
+    .domain-badge { display: inline-block; isolation: isolate; font-family: var(--font-mono); font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid; white-space: nowrap; flex-shrink: 0; }
     .domain-title { font-size: 13.2px; font-weight: 700; }
 
     .tile-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
@@ -579,12 +581,13 @@
     .proj-tile:hover {
       background: var(--tile-hover);
       border-color: var(--border-hi);
-      box-shadow: inset 0 1px 0 var(--specular), 0 14px 30px rgba(2, 132, 199, 0.22);
+      box-shadow: inset 0 1px 0 var(--specular), 0 0 0 1px rgba(56, 189, 248, 0.25), 0 14px 30px rgba(2, 132, 199, 0.24);
     }
 
-    .proj-tile.highlighted {
+    .proj-tile.highlighted,
+    .mcu-tile.highlighted {
       border-color: var(--border-hi);
-      box-shadow: 0 0 0 1px var(--border-hi), 0 10px 24px rgba(56, 189, 248, 0.22);
+      box-shadow: 0 0 0 1px var(--border-hi), 0 10px 24px rgba(56, 189, 248, 0.24);
     }
 
     .proj-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; position: relative; z-index: 1; }
@@ -850,7 +853,7 @@
               <div class="domain-title-wrap">
                 <span class="domain-title">Systems, Cryptography &amp; Audio DSP</span>
               </div>
-              <span class="domain-badge" data-float="pill" style="color:var(--accent);border-color:rgba(56,189,248,0.35);background:rgba(56,189,248,0.12);">Rust · C · Wayland · GLSL</span>
+              <span class="domain-badge" style="color:var(--accent);border-color:rgba(56,189,248,0.35);background:rgba(56,189,248,0.12);">Rust · C · Wayland · GLSL</span>
             </div>
             <div class="tile-grid-2" id="systemsGrid"></div>
           </div>
@@ -860,7 +863,7 @@
               <div class="domain-title-wrap">
                 <span class="domain-title">AI, Research, Web &amp; Automation</span>
               </div>
-              <span class="domain-badge" data-float="pill" style="color:var(--violet);border-color:rgba(167,139,250,0.35);background:rgba(167,139,250,0.12);">Python · LLMs · MCP · Flask</span>
+              <span class="domain-badge" style="color:var(--violet);border-color:rgba(167,139,250,0.35);background:rgba(167,139,250,0.12);">Python · LLMs · MCP · Flask</span>
             </div>
             <div class="tile-grid-2" id="aiGrid"></div>
           </div>
@@ -870,7 +873,7 @@
               <div class="domain-title-wrap">
                 <span class="domain-title">Robotics, Hardware &amp; Game Architecture</span>
               </div>
-              <span class="domain-badge" data-float="pill" style="color:var(--emerald);border-color:rgba(52,211,153,0.35);background:rgba(52,211,153,0.12);">ROS · HRI · RP2040 · Godot 4</span>
+              <span class="domain-badge" style="color:var(--emerald);border-color:rgba(52,211,153,0.35);background:rgba(52,211,153,0.12);">ROS · HRI · RP2040 · Godot 4</span>
             </div>
             <div class="tile-grid-3" id="embeddedGrid"></div>
           </div>
@@ -880,7 +883,7 @@
               <div class="domain-title-wrap">
                 <span class="domain-title">Full Technical Matrix &amp; Other Skills</span>
               </div>
-              <span class="domain-badge" data-float="pill" style="color:var(--pink);border-color:rgba(244,114,182,0.35);background:rgba(244,114,182,0.12);">Click any skill to highlight</span>
+              <span class="domain-badge" style="color:var(--pink);border-color:rgba(244,114,182,0.35);background:rgba(244,114,182,0.12);">Click any skill to highlight</span>
             </div>
             <div class="skills-wrap" id="skillsWrap"></div>
           </div>
@@ -1066,38 +1069,15 @@
     }
 
     function renderProfile(data) {
-      const mb = (data.stats.total_bytes / 1e6).toFixed(2) + " MB";
       document.getElementById("shellTitle").textContent = data.identity.handle;
       document.getElementById("eyebrowText").textContent = data.identity.eyebrow;
       document.getElementById("heroName").textContent = data.identity.name;
       document.getElementById("roleText").textContent = data.identity.role;
-      document.getElementById("themeLabel").textContent = isLight() ? "THEME: LIGHT" : "THEME: DARK";
-      document.getElementById("langStatsPill").textContent = `DA-TA · 50 SKILLS · ${data.stats.language_count} LANGS`;
-      document.getElementById("fpMeta").textContent = `${mb} · ${data.stats.language_count} LANGS`;
       document.getElementById("metaOrg").textContent = data.identity.org;
       document.getElementById("metaFocus").textContent = data.identity.focus;
       const mailEl = document.getElementById("metaMail");
       mailEl.textContent = data.identity.mail;
       mailEl.href = `mailto:${data.identity.mail}`;
-
-      const fpBar = document.getElementById("fpBar");
-      const fpLegend = document.getElementById("fpLegend");
-      fpBar.innerHTML = "";
-      fpLegend.innerHTML = "";
-      data.stats.languages.forEach((l) => {
-        const col = isLight() ? l.light : l.dark;
-        const seg = document.createElement("div");
-        seg.className = "fp-seg";
-        seg.style.width = `${l.pct}%`;
-        seg.style.background = col;
-        seg.title = `${l.name}: ${l.pct}%`;
-        fpBar.appendChild(seg);
-
-        const item = document.createElement("div");
-        item.className = "fp-item";
-        item.innerHTML = `<span class="fp-dot" style="background:${col}"></span><span>${l.short} ${l.pct.toFixed(1)}%</span>`;
-        fpLegend.appendChild(item);
-      });
 
       const whoBody = document.getElementById("whoamiBody");
       whoBody.innerHTML = "";
@@ -1112,6 +1092,8 @@
         row.addEventListener("click", () => applyFilter(w.category));
         whoBody.appendChild(row);
       });
+
+      updateThemeColors(data);
 
       const sysGrid = document.getElementById("systemsGrid");
       const aiGrid = document.getElementById("aiGrid");
@@ -1361,14 +1343,46 @@
       requestAnimationFrame(frame);
     })();
 
+    function updateThemeColors(data) {
+      const mb = (data.stats.total_bytes / 1e6).toFixed(2) + " MB";
+      document.getElementById("themeLabel").textContent = isLight() ? "THEME: LIGHT" : "THEME: DARK";
+      document.getElementById("langStatsPill").textContent = `DA-TA · 50 SKILLS · ${data.stats.language_count} LANGS`;
+      document.getElementById("fpMeta").textContent = `${mb} · ${data.stats.language_count} LANGS`;
+
+      const fpBar = document.getElementById("fpBar");
+      const fpLegend = document.getElementById("fpLegend");
+      fpBar.innerHTML = "";
+      fpLegend.innerHTML = "";
+      data.stats.languages.forEach((l) => {
+        const col = isLight() ? l.light : l.dark;
+        const seg = document.createElement("div");
+        seg.className = "fp-seg";
+        seg.style.width = `${l.pct}%`;
+        seg.style.background = col;
+        seg.title = `${l.name}: ${l.pct}%`;
+        fpBar.appendChild(seg);
+
+        const item = document.createElement("div");
+        item.className = "fp-item";
+        item.innerHTML = `<span class="fp-dot" style="background:${col}"></span><span>${l.short} ${l.pct.toFixed(1)}%</span>`;
+        fpLegend.appendChild(item);
+      });
+
+      document.querySelectorAll("#whoamiBody .whoami-row").forEach((row, idx) => {
+        const w = data.whoami[idx];
+        const chev = row.querySelector(".whoami-chev");
+        if (w && chev) chev.style.color = isLight() ? w.light : w.dark;
+      });
+    }
+
     let currentData = FALLBACK_DATA;
     document.getElementById("themeToggle").addEventListener("click", () => {
       const next = isLight() ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", next);
-      renderProfile(currentData);
+      updateThemeColors(currentData);
     });
     window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
-      if (!document.documentElement.getAttribute("data-theme")) renderProfile(currentData);
+      if (!document.documentElement.getAttribute("data-theme")) updateThemeColors(currentData);
     });
 
     renderProfile(FALLBACK_DATA);
@@ -1377,10 +1391,8 @@
       .then((json) => {
         if (!json || !json.stats) return;
         currentData = json;
-        // Update live metrics in-place without tearing down hovered DOM nodes
-        const mb = (json.stats.total_bytes / 1e6).toFixed(2) + " MB";
-        document.getElementById("langStatsPill").textContent = `DA-TA · 50 SKILLS · ${json.stats.language_count} LANGS`;
-        document.getElementById("fpMeta").textContent = `${mb} · ${json.stats.language_count} LANGS`;
+        // Update live telemetry & colors in-place without tearing down DOM nodes
+        updateThemeColors(json);
       })
       .catch(() => {});
   </script>
