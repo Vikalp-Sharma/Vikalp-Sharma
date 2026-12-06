@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-06T06:01:38Z",
+  "updated_at": "2026-12-06T06:14:07Z",
   "identity": {
     "name": "Vikalp Sharma",
     "handle": "vikalp@smxf: ~",
     "org": "Vikalp-SMXF (SMXF)",
     "role": "Researcher at CloudTale",
     "mail": "m4xcyan@gmail.com",
-    "eyebrow": "SYSTEMS \u00b7 CRYPTO \u00b7 DSP \u00b7 AI \u00b7 MCU",
-    "focus": "Systems \u00b7 PQC \u00b7 Audio DSP \u00b7 AI \u00b7 MCU"
+    "eyebrow": "RESEARCH \u00b7 SYSTEMS \u00b7 AI \u00b7 ROBOTICS",
+    "focus": "Systems \u00b7 AI \u00b7 Robotics \u00b7 UI \u00b7 Game Dev"
   },
   "stats": {
     "repo_count": 21,
@@ -59,221 +59,248 @@
     ]
   },
   "ticker": [
-    "ORTHO-EKR \u00b7 forbid(unsafe_code) PQC",
-    "Mx5ic v2 \u00b7 6-Band Wiener ANC + DSP",
-    "DarkMaxxer \u00b7 Local Rust 70B+ IDE",
-    "MXCP \u00b7 441-Tool Semantic CDP MCP",
-    "HdnS & MAIX \u00b7 3D RL + 57-Ch Lab"
+    "Systems \u00b7 Rust, PQC & Audio DSP",
+    "AI \u00b7 LLMs, Prompt Eng & FastMCP",
+    "Robotics \u00b7 ROS, HRI & RP2040",
+    "Web & 3D \u00b7 Flask, UI & Godot 4"
   ],
   "whoami": [
     {
-      "title": "Systems, PQC & Audio DSP",
-      "sub": "Rust, Pure-C Wayland, OpenGL 3.3 & Wiener ANC",
+      "title": "Research & Systems Engineering",
+      "sub": "Rust, Pure-C Wayland, PQC & Real-Time DSP",
       "dark": "#38BDF8",
       "light": "#0284C7",
       "category": "systems"
     },
     {
-      "title": "Local AI, MCP & RL Agents",
-      "sub": "441-tool CDP server, GGUF IDE & GDScript DQNs",
+      "title": "Applied AI, Agents & Automation",
+      "sub": "Local LLMs, Prompt Eng, FastMCP & Deep RL",
       "dark": "#818CF8",
       "light": "#4F46E5",
       "category": "ai"
     },
     {
-      "title": "Embedded & Edge Hardware",
-      "sub": "RP2040 PIO, ESP32, SSD1306 & Serial Buses",
+      "title": "Robotics, Hardware & Game Dev",
+      "sub": "ROS, HRI, RP2040/ESP32, Godot 4 & Full-Stack",
       "dark": "#34D399",
       "light": "#059669",
-      "category": "embedded"
+      "category": "robotics"
     }
   ],
-  "projects": [
+  "capabilities": [
     {
-      "name": "ORTHO-EKR",
-      "repo": "ORTHO-EKR",
-      "lang": "Rust",
-      "desc": "5-layer PQC ratchet \u00b7 forbid(unsafe_code)",
-      "full_desc": "#![forbid(unsafe_code)] Rust implementation of a five-layer orthogonal everlasting cryptographic keychain & ratchet beyond RSA-2048 and single-family PQC.",
-      "stars": 0,
-      "kb": 2318,
-      "pushed_at": "2026-12-05T11:07:24Z",
-      "url": "https://github.com/Vikalp-Sharma/ORTHO-EKR",
-      "category": "systems"
+      "title": "Memory-Safe Systems",
+      "badge": "Rust / C",
+      "desc": "Zero-unsafe systems engineering, Wayland daemons & low-overhead OS tooling.",
+      "detail": "Architects memory-safe native runtimes, Linux Wayland layer-shell compositing services, and cross-platform performance optimizers across Windows and Fedora/Arch/Debian.",
+      "category": "systems",
+      "tags": [
+        "Rust",
+        "C / C++",
+        "Wayland",
+        "Debugging"
+      ]
     },
     {
-      "name": "Mx5ic v2",
-      "repo": "Mx5ic",
-      "lang": "Rust",
-      "desc": "Zero-alloc RT DSP \u00b7 0.58B Conformer",
-      "full_desc": "Native Rust spatial audio, adaptive noise cancellation, and real-time DSP engine with GLFW glass UI, AI tone modeling, and Bluetooth sink scripts.",
-      "stars": 0,
-      "kb": 7917,
-      "pushed_at": "2026-12-05T11:07:11Z",
-      "url": "https://github.com/Vikalp-Sharma/Mx5ic",
-      "category": "systems"
+      "title": "Post-Quantum Security",
+      "badge": "Crypto",
+      "desc": "Multi-layer keychains, forward ratchets & verification test harnesses.",
+      "detail": "Designs hybrid orthogonal post-quantum key exchange and continuous ratcheting primitives built without unsafe memory blocks and backed by security benchmarks.",
+      "category": "systems",
+      "tags": [
+        "Post-Quantum Crypto",
+        "Rust",
+        "Technical Research"
+      ]
     },
     {
-      "name": "DarkMaxxer 2.0",
-      "repo": "DarkMaxxer",
-      "lang": "Rust + Py",
-      "desc": "Local AI IDE \u00b7 70B+ GGUF / AirLLM",
-      "full_desc": "The Ultimate Local AI Coding & Agentic IDE for Windows.",
-      "stars": 2,
-      "kb": 17664,
-      "pushed_at": "2026-11-27T17:47:28Z",
-      "url": "https://github.com/Vikalp-Sharma/DarkMaxxer",
-      "category": "systems"
+      "title": "Real-Time Audio DSP",
+      "badge": "Audio",
+      "desc": "Zero-alloc signal pipelines, 6-band Wiener ANC & neural audio enhancement.",
+      "detail": "Builds low-latency audio graphs featuring multiband adaptive noise cancellation, MFCC acoustic feature extraction, and neural spatial processing.",
+      "category": "systems",
+      "tags": [
+        "Real-Time DSP",
+        "Rust",
+        "Python"
+      ]
     },
     {
-      "name": "MaxPaper",
-      "repo": "MaxPaper",
-      "lang": "Pure C",
-      "desc": "Wayland wlr-layer-shell video daemon",
-      "full_desc": "Lightweight Wayland & GStreamer live video wallpaper daemon for Hyprland, Sway, and wlroots compositors with hardware-accelerated decoding.",
-      "stars": 0,
-      "kb": 84,
-      "pushed_at": "2026-12-05T11:06:59Z",
-      "url": "https://github.com/Vikalp-Sharma/MaxPaper",
-      "category": "systems"
+      "title": "Graphics & OS Tuning",
+      "badge": "OpenGL",
+      "desc": "GLSL shaders, desktop compositors & non-destructive latency tuning.",
+      "detail": "Develops GPU-accelerated visualizers, custom desktop shells, and safe kernel/network/scheduler optimization workflows keeping OS security intact.",
+      "category": "systems",
+      "tags": [
+        "GLSL / OpenGL",
+        "Wayland",
+        "C / C++"
+      ]
     },
     {
-      "name": "MXCP",
-      "repo": "MXCP",
-      "lang": "Python",
-      "desc": "FastMCP 2.0 \u00b7 441 semantic CDP tools",
-      "full_desc": "Multi-platform Playwright MCP server with 441 browser, frame, network, storage, and desktop automation tools for AI agents across Linux, Windows, and macOS.",
-      "stars": 0,
-      "kb": 320,
-      "pushed_at": "2026-12-05T11:07:13Z",
-      "url": "https://github.com/Vikalp-Sharma/MXCP",
-      "category": "ai"
+      "title": "AI & Prompt Engineering",
+      "badge": "LLM / R&D",
+      "desc": "CloudTale R&D, local 70B+ inference, structured prompts & model evals.",
+      "detail": "Conducts applied AI research at CloudTale, engineering deterministic prompt pipelines, offline local model orchestration, and multi-step agent reasoning workflows.",
+      "category": "ai",
+      "tags": [
+        "Artificial Intelligence (AI)",
+        "Prompt Engineering",
+        "Technical Research"
+      ]
     },
     {
-      "name": "MAIX",
-      "repo": "MAIX",
-      "lang": "HTML / JS",
-      "desc": "57-chapter AI, RL & Voice lab academy",
-      "full_desc": "Interactive single-file HTML handbook with 57 chapters covering AI engineering from neural foundations and transformers to RL, agents, and voice.",
-      "stars": 0,
-      "kb": 256,
-      "pushed_at": "2026-12-05T11:06:57Z",
-      "url": "https://github.com/Vikalp-Sharma/MAIX",
-      "category": "ai"
+      "title": "Automation & Test Tooling",
+      "badge": "FastMCP",
+      "desc": "Semantic DOM control, Chrome DevTools Protocol & automated QA runners.",
+      "detail": "Builds programmatic browser, storage, network, and desktop automation suites with structured tool schemas and automated test verification harnesses.",
+      "category": "ai",
+      "tags": [
+        "FastMCP / CDP",
+        "Automation",
+        "Test Automation Tools"
+      ]
     },
     {
-      "name": "HdnS",
-      "repo": "HdnS",
-      "lang": "GDScript",
-      "desc": "Godot 4 tri-window 3D multi-agent DQN",
-      "full_desc": "3D multi-agent Hide & Seek Reinforcement Learning simulation in Godot 4 with pure GDScript DQNs, procedural BSP maps, and live HUD telemetry.",
-      "stars": 1,
-      "kb": 91,
-      "pushed_at": "2026-12-05T11:06:55Z",
-      "url": "https://github.com/Vikalp-Sharma/HdnS",
-      "category": "ai"
+      "title": "ML, Voice & Vision",
+      "badge": "Scikit / ASK",
+      "desc": "Scikit-Learn, Pandas, OpenCV vision, TF-IDF NLP & Alexa Skills Kit.",
+      "detail": "Trains lightweight tabular, speech (MFCC), and computer-vision classifiers alongside voice interaction skills via Alexa Skills Kit (ASK).",
+      "category": "ai",
+      "tags": [
+        "Scikit-Learn",
+        "Pandas",
+        "Alexa Skills Kit (ASK)",
+        "Python"
+      ]
     },
     {
-      "name": "AIT",
-      "repo": "AIT",
-      "lang": "Python",
-      "desc": "Offline MFCC audio, gesture & text ML",
-      "full_desc": "Python & Arduino AI studio for training, testing, and deploying on-device edge audio, gesture, and text models with C++ header export.",
-      "stars": 0,
-      "kb": 286,
-      "pushed_at": "2026-12-05T11:06:50Z",
-      "url": "https://github.com/Vikalp-Sharma/AIT",
-      "category": "ai"
+      "title": "Full-Stack & Mobile UI",
+      "badge": "Web \u00b7 UX",
+      "desc": "Python Flask backends, Tkinter desktop apps & responsive UI/mobile systems.",
+      "detail": "Designs high-craft interactive interfaces, Flask REST services, desktop utilities, and responsive multi-screen layouts calibrated for both dark and light themes.",
+      "category": "robotics",
+      "tags": [
+        "Full-Stack Dev",
+        "Back-End Web",
+        "Flask",
+        "UI / Mobile Design",
+        "Tkinter"
+      ]
     },
     {
-      "name": "EX20",
-      "repo": "EX20",
-      "lang": "C++ / MCU",
-      "desc": "UART Bridge",
-      "full_desc": "Lightweight Arduino UART bridge library linking physical hardware controllers to laptops or other MCUs with auto-detected board pin maps.",
-      "stars": 0,
-      "kb": 37,
-      "pushed_at": "2026-12-05T11:06:52Z",
-      "url": "https://github.com/Vikalp-Sharma/EX20",
-      "category": "embedded"
+      "title": "ROS & Robot Control",
+      "badge": "Robotics",
+      "desc": "Kinematic pipelines, autonomy & telemetry",
+      "detail": "Implements ROS nodes, closed-loop robot control pipelines, and sensor-fusion telemetry across physical and simulated robotic platforms.",
+      "category": "robotics",
+      "tags": [
+        "ROS",
+        "Robotics",
+        "Robot Control"
+      ]
     },
     {
-      "name": "Olesm",
-      "repo": "Olesm",
-      "lang": "C++ / MCU",
-      "desc": "SSD1306 OLED",
-      "full_desc": "Minimal, dependency-free C++ library for 128x64 I2C SSD1306 OLED displays featuring fast buffered rendering, bitmap font text, shapes, and animations.",
-      "stars": 0,
-      "kb": 37,
-      "pushed_at": "2026-12-05T11:07:20Z",
-      "url": "https://github.com/Vikalp-Sharma/Olesm",
-      "category": "embedded"
+      "title": "HRI & Specialized Bots",
+      "badge": "Applied",
+      "desc": "Human-robot UX, surgical & welding",
+      "detail": "Explores safe human-robot interaction patterns alongside specialized industrial concepts including robotic welding and precision surgical actuation.",
+      "category": "robotics",
+      "tags": [
+        "HRI",
+        "Robotic Surgery",
+        "Robotic Welding"
+      ]
     },
     {
-      "name": "NPXLM",
-      "repo": "NPXLM",
-      "lang": "C++ / MCU",
-      "desc": "RP2040 PIO RGB",
-      "full_desc": "Ultra-lightweight Arduino RGB LED library driving onboard WS2812/NeoPixel hardware PIO on Seeed Xiao RP2040 plus standard PWM RGB strips.",
-      "stars": 0,
-      "kb": 48,
-      "pushed_at": "2026-12-05T11:07:17Z",
-      "url": "https://github.com/Vikalp-Sharma/NPXLM",
-      "category": "embedded"
+      "title": "MCU & Edge Hardware",
+      "badge": "RP2040 \u00b7 ESP32",
+      "desc": "Arduino, PIO RGB & sensor I/O",
+      "detail": "Authors zero-dependency C++ firmware libraries for RP2040 hardware PIO state machines, ESP32 nodes, analog sticks, and real-time hardware alerts.",
+      "category": "robotics",
+      "tags": [
+        "Arduino / IDE",
+        "ESP32",
+        "RP2040 PIO"
+      ]
     },
     {
-      "name": "Maxstick",
-      "repo": "Maxstick",
-      "lang": "C++ / MCU",
-      "desc": "Analog Stick",
-      "full_desc": "Lightweight Arduino & ESP32 library for analog joysticks with 8-direction detection, dynamic calibration, runtime deadzone tuning, and debug helper.",
-      "stars": 0,
-      "kb": 16,
-      "pushed_at": "2026-12-05T11:07:02Z",
-      "url": "https://github.com/Vikalp-Sharma/Maxstick",
-      "category": "embedded"
+      "title": "Serial Buses & Displays",
+      "badge": "UART \u00b7 I2C",
+      "desc": "OLED graphics, CDC & HID decks",
+      "detail": "Engineers typed UART framing bridges, buffered SSD1306 I2C OLED renderers, and multi-gesture USB CDC/HID macropad firmware.",
+      "category": "robotics",
+      "tags": [
+        "C / C++",
+        "Esprit",
+        "ESP"
+      ]
     },
     {
-      "name": "MexDex",
-      "repo": "MexDex",
-      "lang": "C++ / MCU",
-      "desc": "Macropad HID",
-      "full_desc": "RP2040 & Xiao Arduino macropad firmware translating multi-click, hold, and combo gestures over Serial for programmable custom desktop decks.",
-      "stars": 0,
-      "kb": 13,
-      "pushed_at": "2026-12-05T11:07:04Z",
-      "url": "https://github.com/Vikalp-Sharma/MexDex",
-      "category": "embedded"
+      "title": "Godot 4 & GDScript",
+      "badge": "Game Dev",
+      "desc": "3D engines, BSP maps & RL agents",
+      "detail": "Builds real-time 3D worlds and pure-GDScript deep reinforcement learning environments inside Godot 4 with synced telemetry windows.",
+      "category": "robotics",
+      "tags": [
+        "Godot 4",
+        "GDScript",
+        "Game Dev",
+        "Game Programming"
+      ]
     },
     {
-      "name": "PyAlert",
-      "repo": "PyAlert",
-      "lang": "C++ / MCU",
-      "desc": "Serial Alerts",
-      "full_desc": "Real-time Windows/Linux Python error notifier driving physical buzzer/LED hardware alerts via Arduino Serial with debounced Unix socket IPC.",
-      "stars": 0,
-      "kb": 49,
-      "pushed_at": "2026-12-05T11:07:26Z",
-      "url": "https://github.com/Vikalp-Sharma/PyAlert",
-      "category": "embedded"
+      "title": "Game Design & QA",
+      "badge": "Mechanics",
+      "desc": "Casual/mobile loops, art & testing",
+      "detail": "Designs responsive gameplay mechanics, casual and mobile game loops, procedural aesthetics, and structured playtest QA workflows.",
+      "category": "robotics",
+      "tags": [
+        "Game Design",
+        "Mechanics & Art",
+        "Mobile Games",
+        "Casual Games",
+        "Game Testing"
+      ]
     }
   ],
   "skills": [
-    "Rust",
+    "Artificial Intelligence (AI)",
+    "Prompt Engineering",
+    "Technical Research",
+    "Debugging",
+    "Alexa Skills Kit (ASK)",
+    "Automation",
+    "Test Automation Tools",
+    "Full-Stack Dev",
+    "Back-End Web",
+    "UI / Mobile Design",
     "Python",
+    "Rust",
     "C / C++",
-    "GDScript",
-    "GLSL / OpenGL",
-    "Wayland",
-    "FastMCP / CDP",
+    "Flask",
+    "Scikit-Learn",
+    "Pandas",
+    "Tkinter",
+    "ROS",
+    "Robotics",
+    "Robot Control",
+    "HRI",
+    "Robotic Surgery",
+    "Robotic Welding",
+    "Arduino / IDE",
+    "ESP32",
+    "RP2040 PIO",
     "Post-Quantum Crypto",
     "Real-Time DSP",
-    "ROS & Robotics",
-    "ESP32 / RP2040",
-    "Scikit-Learn",
-    "Flask",
+    "Wayland / OpenGL",
+    "FastMCP / CDP",
     "Godot 4",
-    "Prompt Engineering"
+    "GDScript",
+    "Game Design",
+    "Mechanics & Art",
+    "Mobile & Casual Games",
+    "Game Testing"
   ],
   "links": [
     {

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
-  <title>Vikalp Sharma — Systems, AI &amp; Embedded Engineering</title>
+  <title>Da-Ta — Vikalp Sharma | Engineering, Research &amp; Skills</title>
   <style>
     :root {
       --bg: #030712;
@@ -541,9 +541,11 @@
     .tile-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
     .tile-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
 
-    /* Independent Floating 3D Project & Hardware Cards */
+    /* Independent Floating 3D Skill & Capability Cards */
     .proj-tile, .mcu-tile {
       display: flex;
+      width: 100%;
+      font-family: inherit;
       text-decoration: none;
       color: inherit;
       position: relative;
@@ -596,10 +598,11 @@
     .proj-desc { font-size: 10.6px; color: var(--text-lo); line-height: 1.38; position: relative; z-index: 1; }
 
     .mcu-tile {
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 8.5px 11px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+      padding: 9.5px 12px;
       border-radius: 9px;
     }
 
@@ -786,14 +789,14 @@
             <span class="pulse-dot"></span>
             <span id="themeLabel">THEME: DARK</span>
           </button>
-          <span class="tele-pill" data-float="pill" id="langStatsPill">50 SKILLS · 12 LANGS</span>
+          <span class="tele-pill" data-float="pill" id="langStatsPill">DA-TA · 50 SKILLS · 12 LANGS</span>
         </div>
       </header>
 
       <div class="main-grid">
         <div class="left-col">
           <div class="hero-name-block">
-            <div class="eyebrow" data-float="pill"><span class="eyebrow-box">&gt;_</span><span id="eyebrowText">SYSTEMS · CRYPTO · DSP · AI · MCU</span></div>
+            <div class="eyebrow" data-float="pill"><span class="eyebrow-box">&gt;_</span><span id="eyebrowText">RESEARCH · SYSTEMS · AI · ROBOTICS</span></div>
             <div data-float="hero" style="margin-top:10px;width:100%;">
               <h1>I'm <span id="heroName">Vikalp Sharma</span></h1>
               <div class="name-underline"></div>
@@ -808,9 +811,9 @@
             <div class="ticker-left">
               <span class="prompt-glyph">&gt;_</span>
               <span class="cursor-bar"></span>
-              <span class="ticker-text" id="tickerText">ORTHO-EKR · forbid(unsafe_code) PQC</span>
+              <span class="ticker-text" id="tickerText">Systems · Rust, PQC &amp; Audio DSP</span>
             </div>
-            <span class="ticker-idx" id="tickerIdx">01/05</span>
+            <span class="ticker-idx" id="tickerIdx">01/04</span>
             <div class="ticker-progress" id="tickerProg"></div>
           </div>
 
@@ -828,14 +831,14 @@
 
           <div class="glass-card footprint-card" data-float="card">
             <div class="fp-head">
-              <span>CODEBASE FOOTPRINT</span>
-              <span id="fpMeta">2.75 MB · 12 LANGS</span>
+              <span>CODEBASE &amp; LANGUAGES</span>
+              <span id="fpMeta">2.83 MB · 12 LANGS</span>
             </div>
             <div class="fp-bar" id="fpBar"></div>
             <div class="fp-legend" id="fpLegend"></div>
             <div class="kv-list">
               <div class="kv-row"><span class="kv-k">-&gt; org</span><span class="kv-v" id="metaOrg">Vikalp-SMXF (SMXF)</span></div>
-              <div class="kv-row"><span class="kv-k">-&gt; focus</span><span class="kv-v" id="metaFocus">Systems · PQC · Audio DSP · AI · MCU</span></div>
+              <div class="kv-row"><span class="kv-k">-&gt; focus</span><span class="kv-v" id="metaFocus">Systems · AI · Robotics · UI · Game Dev</span></div>
               <div class="kv-row"><span class="kv-k">-&gt; mail</span><span class="kv-v"><a id="metaMail" href="mailto:m4xcyan@gmail.com">m4xcyan@gmail.com</a></span></div>
             </div>
           </div>
@@ -845,9 +848,9 @@
           <div class="glass-card domain-card" data-cat="systems">
             <div class="domain-head">
               <div class="domain-title-wrap">
-                <span class="domain-title">Flagship Systems &amp; Audio DSP</span>
+                <span class="domain-title">Systems, Cryptography &amp; Audio DSP</span>
               </div>
-              <span class="domain-badge" data-float="pill" style="color:var(--accent);border-color:rgba(56,189,248,0.35);background:rgba(56,189,248,0.12);">Rust · C · Wayland</span>
+              <span class="domain-badge" data-float="pill" style="color:var(--accent);border-color:rgba(56,189,248,0.35);background:rgba(56,189,248,0.12);">Rust · C · Wayland · GLSL</span>
             </div>
             <div class="tile-grid-2" id="systemsGrid"></div>
           </div>
@@ -855,19 +858,19 @@
           <div class="glass-card domain-card" data-cat="ai">
             <div class="domain-head">
               <div class="domain-title-wrap">
-                <span class="domain-title">AI Tooling, MCP &amp; 3D RL</span>
+                <span class="domain-title">AI, Research, Web &amp; Automation</span>
               </div>
-              <span class="domain-badge" data-float="pill" style="color:var(--violet);border-color:rgba(167,139,250,0.35);background:rgba(167,139,250,0.12);">Python · GDScript · HTML</span>
+              <span class="domain-badge" data-float="pill" style="color:var(--violet);border-color:rgba(167,139,250,0.35);background:rgba(167,139,250,0.12);">Python · LLMs · MCP · Flask</span>
             </div>
             <div class="tile-grid-2" id="aiGrid"></div>
           </div>
 
-          <div class="glass-card domain-card" data-cat="embedded">
+          <div class="glass-card domain-card" data-cat="robotics">
             <div class="domain-head">
               <div class="domain-title-wrap">
-                <span class="domain-title">Embedded Hardware &amp; Firmware</span>
+                <span class="domain-title">Robotics, Hardware &amp; Game Architecture</span>
               </div>
-              <span class="domain-badge" data-float="pill" style="color:var(--emerald);border-color:rgba(52,211,153,0.35);background:rgba(52,211,153,0.12);">RP2040 · ESP32 · AVR</span>
+              <span class="domain-badge" data-float="pill" style="color:var(--emerald);border-color:rgba(52,211,153,0.35);background:rgba(52,211,153,0.12);">ROS · HRI · RP2040 · Godot 4</span>
             </div>
             <div class="tile-grid-3" id="embeddedGrid"></div>
           </div>
@@ -875,9 +878,9 @@
           <div class="glass-card domain-card" data-cat="all">
             <div class="domain-head">
               <div class="domain-title-wrap">
-                <span class="domain-title">Core Engineering Stack &amp; Skills</span>
+                <span class="domain-title">Full Technical Matrix &amp; Other Skills</span>
               </div>
-              <span class="domain-badge" data-float="pill" style="color:var(--pink);border-color:rgba(244,114,182,0.35);background:rgba(244,114,182,0.12);">50 Verified Skills</span>
+              <span class="domain-badge" data-float="pill" style="color:var(--pink);border-color:rgba(244,114,182,0.35);background:rgba(244,114,182,0.12);">Click any skill to highlight</span>
             </div>
             <div class="skills-wrap" id="skillsWrap"></div>
           </div>
@@ -888,23 +891,23 @@
     <nav class="actions-bar" id="actionsBar" aria-label="Profile Links"></nav>
   </main>
 
-  <!-- 3D Glass Project Deep-Dive Modal -->
+  <!-- 3D Glass Skill Deep-Dive Modal -->
   <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <div class="domain-badge" id="modalLang" style="display:inline-block;margin-bottom:6px;color:var(--accent);border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);">Rust</div>
-          <h2 class="modal-title" id="modalTitle">ORTHO-EKR</h2>
+          <div class="domain-badge" id="modalLang" style="display:inline-block;margin-bottom:6px;color:var(--accent);border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);">Rust / C</div>
+          <h2 class="modal-title" id="modalTitle">Capability</h2>
         </div>
         <button class="modal-close" id="modalClose" type="button" aria-label="Close">✕</button>
       </div>
       <p class="modal-desc" id="modalDesc"></p>
       <div class="modal-stats">
-        <div class="modal-stat"><div class="modal-stat-k">SIZE</div><div class="modal-stat-v" id="modalSize">—</div></div>
-        <div class="modal-stat"><div class="modal-stat-k">STARS</div><div class="modal-stat-v" id="modalStars">0</div></div>
-        <div class="modal-stat"><div class="modal-stat-k">DOMAIN</div><div class="modal-stat-v" id="modalCat">systems</div></div>
+        <div class="modal-stat"><div class="modal-stat-k">DOMAIN</div><div class="modal-stat-v" id="modalCat">SYSTEMS</div></div>
+        <div class="modal-stat"><div class="modal-stat-k">STACK</div><div class="modal-stat-v" id="modalSize">—</div></div>
+        <div class="modal-stat"><div class="modal-stat-k">MODE</div><div class="modal-stat-v" id="modalStars">Research &amp; Build</div></div>
       </div>
-      <a class="modal-cta" id="modalLink" href="#" target="_blank" rel="noopener noreferrer">Open Repository on GitHub ↗</a>
+      <a class="modal-cta" id="modalLink" href="https://github.com/Vikalp-Sharma/" target="_blank" rel="noopener noreferrer">Explore Profile on GitHub ↗</a>
     </div>
   </div>
 
@@ -916,51 +919,54 @@
         org: "Vikalp-SMXF (SMXF)",
         role: "Researcher at CloudTale",
         mail: "m4xcyan@gmail.com",
-        eyebrow: "SYSTEMS · CRYPTO · DSP · AI · MCU",
-        focus: "Systems · PQC · Audio DSP · AI · MCU"
+        eyebrow: "RESEARCH · SYSTEMS · AI · ROBOTICS",
+        focus: "Systems · AI · Robotics · UI · Game Dev"
       },
       stats: {
-        repo_count: 20,
-        total_bytes: 2748167,
+        total_bytes: 2825233,
         language_count: 12,
         languages: [
-          { name: "Python", short: "Py", pct: 41.6, dark: "#38BDF8", light: "#0284C7" },
-          { name: "HTML/UI", short: "HTML", pct: 24.2, dark: "#F472B6", light: "#DB2777" },
-          { name: "Rust", short: "Rust", pct: 17.8, dark: "#FB923C", light: "#EA580C" },
-          { name: "GDScript", short: "GD", pct: 5.3, dark: "#A78BFA", light: "#6D28D9" },
-          { name: "C/C++/GLSL", short: "C/C++", pct: 4.7, dark: "#34D399", light: "#059669" },
-          { name: "Shell/Java/Bat", short: "Other", pct: 6.3, dark: "#94A3B8", light: "#64748B" }
+          { name: "Python", short: "Py", pct: 40.4, dark: "#38BDF8", light: "#0284C7" },
+          { name: "HTML/UI", short: "HTML", pct: 24.3, dark: "#F472B6", light: "#DB2777" },
+          { name: "Rust", short: "Rust", pct: 17.4, dark: "#FB923C", light: "#EA580C" },
+          { name: "GDScript", short: "GD", pct: 5.2, dark: "#A78BFA", light: "#6D28D9" },
+          { name: "C/C++/GLSL", short: "C/C++", pct: 6.4, dark: "#34D399", light: "#059669" },
+          { name: "Shell/Java/Bat", short: "Other", pct: 6.4, dark: "#94A3B8", light: "#64748B" }
         ]
       },
       ticker: [
-        "ORTHO-EKR · forbid(unsafe_code) PQC",
-        "Mx5ic v2 · 6-Band Wiener ANC + DSP",
-        "DarkMaxxer · Local Rust 70B+ IDE",
-        "MXCP · 441-Tool Semantic CDP MCP",
-        "HdnS & MAIX · 3D RL + 57-Ch Lab"
+        "Systems · Rust, PQC & Audio DSP",
+        "AI · LLMs, Prompt Eng & FastMCP",
+        "Robotics · ROS, HRI & RP2040",
+        "Web & 3D · Flask, UI & Godot 4"
       ],
       whoami: [
-        { title: "Systems, PQC & Audio DSP", sub: "Rust, Pure-C Wayland, OpenGL 3.3 & Wiener ANC", dark: "#38BDF8", light: "#0284C7", category: "systems" },
-        { title: "Local AI, MCP & RL Agents", sub: "441-tool CDP server, GGUF IDE & GDScript DQNs", dark: "#818CF8", light: "#4F46E5", category: "ai" },
-        { title: "Embedded & Edge Hardware", sub: "RP2040 PIO, ESP32, SSD1306 & Serial Buses", dark: "#34D399", light: "#059669", category: "embedded" }
+        { title: "Research & Systems Engineering", sub: "Rust, Pure-C Wayland, PQC & Real-Time DSP", dark: "#38BDF8", light: "#0284C7", category: "systems" },
+        { title: "Applied AI, Agents & Automation", sub: "Local LLMs, Prompt Eng, FastMCP & Deep RL", dark: "#818CF8", light: "#4F46E5", category: "ai" },
+        { title: "Robotics, Hardware & Game Dev", sub: "ROS, HRI, RP2040/ESP32, Godot 4 & Full-Stack", dark: "#34D399", light: "#059669", category: "robotics" }
       ],
-      projects: [
-        { name: "ORTHO-EKR", repo: "ORTHO-EKR", lang: "Rust", desc: "5-layer PQC ratchet · forbid(unsafe_code)", full_desc: "#![forbid(unsafe_code)] Rust implementation of a five-layer orthogonal everlasting cryptographic keychain & ratchet beyond RSA-2048 and single-family PQC.", kb: 2318, stars: 0, url: "https://github.com/Vikalp-Sharma/ORTHO-EKR", category: "systems" },
-        { name: "Mx5ic v2", repo: "Mx5ic", lang: "Rust", desc: "Zero-alloc RT DSP · 0.58B Conformer", full_desc: "Native Rust spatial audio, adaptive noise cancellation, and real-time DSP engine with GLFW glass UI, AI tone modeling, and Bluetooth sink scripts.", kb: 7917, stars: 0, url: "https://github.com/Vikalp-Sharma/Mx5ic", category: "systems" },
-        { name: "DarkMaxxer 2.0", repo: "DarkMaxxer", lang: "Rust + Py", desc: "Local AI IDE · 70B+ GGUF / AirLLM", full_desc: "The Ultimate Local AI Coding & Agentic IDE for Windows — native Rust core running 70B+ parameter language models locally.", kb: 17664, stars: 2, url: "https://github.com/Vikalp-Sharma/DarkMaxxer", category: "systems" },
-        { name: "MaxPaper", repo: "MaxPaper", lang: "Pure C", desc: "Wayland wlr-layer-shell video daemon", full_desc: "Lightweight Wayland & GStreamer live video wallpaper daemon for Hyprland, Sway, and wlroots compositors with hardware-accelerated decoding.", kb: 84, stars: 0, url: "https://github.com/Vikalp-Sharma/MaxPaper", category: "systems" },
-        { name: "MXCP", repo: "MXCP", lang: "Python", desc: "FastMCP 2.0 · 441 semantic CDP tools", full_desc: "Multi-platform Playwright MCP server with 441 browser, frame, network, storage, and desktop automation tools for AI agents across Linux, Windows, and macOS.", kb: 320, stars: 0, url: "https://github.com/Vikalp-Sharma/MXCP", category: "ai" },
-        { name: "MAIX", repo: "MAIX", lang: "HTML / JS", desc: "57-chapter AI, RL & Voice lab academy", full_desc: "Interactive single-file HTML handbook with 57 chapters covering AI engineering from neural foundations and transformers to RL, agents, and voice.", kb: 256, stars: 0, url: "https://github.com/Vikalp-Sharma/MAIX", category: "ai" },
-        { name: "HdnS", repo: "HdnS", lang: "GDScript", desc: "Godot 4 tri-window 3D multi-agent DQN", full_desc: "3D multi-agent Hide & Seek Reinforcement Learning simulation in Godot 4 with pure GDScript DQNs, procedural BSP maps, and live HUD telemetry.", kb: 91, stars: 1, url: "https://github.com/Vikalp-Sharma/HdnS", category: "ai" },
-        { name: "AIT", repo: "AIT", lang: "Python", desc: "Offline MFCC audio, gesture & text ML", full_desc: "Python & Arduino AI studio for training, testing, and deploying on-device edge audio, gesture, and text models with C++ header export.", kb: 286, stars: 0, url: "https://github.com/Vikalp-Sharma/AIT", category: "ai" },
-        { name: "EX20", repo: "EX20", lang: "C++ / MCU", desc: "UART Bridge", full_desc: "Lightweight Arduino UART bridge library linking physical hardware controllers to laptops or other MCUs with auto-detected board pin maps.", kb: 37, stars: 0, url: "https://github.com/Vikalp-Sharma/EX20", category: "embedded" },
-        { name: "Olesm", repo: "Olesm", lang: "C++ / MCU", desc: "SSD1306 OLED", full_desc: "Minimal, dependency-free C++ library for 128x64 I2C SSD1306 OLED displays featuring fast buffered rendering, bitmap font text, shapes, and animations.", kb: 37, stars: 0, url: "https://github.com/Vikalp-Sharma/Olesm", category: "embedded" },
-        { name: "NPXLM", repo: "NPXLM", lang: "C++ / MCU", desc: "RP2040 PIO RGB", full_desc: "Ultra-lightweight Arduino RGB LED library driving onboard WS2812/NeoPixel hardware PIO on Seeed Xiao RP2040 plus standard PWM RGB strips.", kb: 48, stars: 0, url: "https://github.com/Vikalp-Sharma/NPXLM", category: "embedded" },
-        { name: "Maxstick", repo: "Maxstick", lang: "C++ / MCU", desc: "Analog Stick", full_desc: "Lightweight Arduino & ESP32 library for analog joysticks with 8-direction detection, dynamic calibration, runtime deadzone tuning, and debug helper.", kb: 16, stars: 0, url: "https://github.com/Vikalp-Sharma/Maxstick", category: "embedded" },
-        { name: "MexDex", repo: "MexDex", lang: "C++ / MCU", desc: "Macropad HID", full_desc: "RP2040 & Xiao Arduino macropad firmware translating multi-click, hold, and combo gestures over Serial for programmable custom desktop decks.", kb: 13, stars: 0, url: "https://github.com/Vikalp-Sharma/MexDex", category: "embedded" },
-        { name: "PyAlert", repo: "PyAlert", lang: "C++ / MCU", desc: "Serial Alerts", full_desc: "Real-time Windows/Linux Python error notifier driving physical buzzer/LED hardware alerts via Arduino Serial with debounced Unix socket IPC.", kb: 49, stars: 0, url: "https://github.com/Vikalp-Sharma/PyAlert", category: "embedded" }
+      capabilities: [
+        { title: "Memory-Safe Systems", badge: "Rust / C", desc: "Zero-unsafe systems engineering, Wayland daemons & low-overhead OS tooling.", detail: "Architects memory-safe native runtimes, Linux Wayland layer-shell compositing services, and cross-platform performance optimizers across Windows and Fedora/Arch/Debian.", category: "systems", tags: ["Rust", "C / C++", "Wayland", "Debugging"] },
+        { title: "Post-Quantum Security", badge: "Crypto", desc: "Multi-layer keychains, forward ratchets & verification test harnesses.", detail: "Designs hybrid orthogonal post-quantum key exchange and continuous ratcheting primitives built without unsafe memory blocks and backed by security benchmarks.", category: "systems", tags: ["Post-Quantum Crypto", "Rust", "Technical Research"] },
+        { title: "Real-Time Audio DSP", badge: "Audio", desc: "Zero-alloc signal pipelines, 6-band Wiener ANC & neural audio enhancement.", detail: "Builds low-latency audio graphs featuring multiband adaptive noise cancellation, MFCC acoustic feature extraction, and neural spatial processing.", category: "systems", tags: ["Real-Time DSP", "Rust", "Python"] },
+        { title: "Graphics & OS Tuning", badge: "OpenGL", desc: "GLSL shaders, desktop compositors & non-destructive latency tuning.", detail: "Develops GPU-accelerated visualizers, custom desktop shells, and safe kernel/network/scheduler optimization workflows keeping OS security intact.", category: "systems", tags: ["GLSL / OpenGL", "Wayland", "C / C++"] },
+        { title: "AI & Prompt Engineering", badge: "LLM / R&D", desc: "CloudTale R&D, local 70B+ inference, structured prompts & model evals.", detail: "Conducts applied AI research at CloudTale, engineering deterministic prompt pipelines, offline local model orchestration, and multi-step agent reasoning workflows.", category: "ai", tags: ["Artificial Intelligence (AI)", "Prompt Engineering", "Technical Research"] },
+        { title: "Automation & Test Tooling", badge: "FastMCP", desc: "Semantic DOM control, Chrome DevTools Protocol & automated QA runners.", detail: "Builds programmatic browser, storage, network, and desktop automation suites with structured tool schemas and automated test verification harnesses.", category: "ai", tags: ["FastMCP / CDP", "Automation", "Test Automation Tools"] },
+        { title: "ML, Voice & Vision", badge: "Scikit / ASK", desc: "Scikit-Learn, Pandas, OpenCV vision, TF-IDF NLP & Alexa Skills Kit.", detail: "Trains lightweight tabular, speech (MFCC), and computer-vision classifiers alongside voice interaction skills via Alexa Skills Kit (ASK).", category: "ai", tags: ["Scikit-Learn", "Pandas", "Alexa Skills Kit (ASK)", "Python"] },
+        { title: "Full-Stack & Mobile UI", badge: "Web · UX", desc: "Python Flask backends, Tkinter desktop apps & responsive UI/mobile systems.", detail: "Designs high-craft interactive interfaces, Flask REST services, desktop utilities, and responsive multi-screen layouts calibrated for both dark and light themes.", category: "ai", tags: ["Full-Stack Dev", "Back-End Web", "Flask", "UI / Mobile Design", "Tkinter"] },
+        { title: "ROS & Robot Control", badge: "Robotics", desc: "Kinematics, autonomy & telemetry", detail: "Implements ROS nodes, closed-loop robot control pipelines, and sensor-fusion telemetry across physical and simulated robotic platforms.", category: "robotics", tags: ["ROS", "Robotics", "Robot Control"] },
+        { title: "HRI & Specialized Bots", badge: "Applied", desc: "HRI, surgical & welding", detail: "Explores safe human-robot interaction patterns alongside specialized industrial concepts including robotic welding and precision surgical actuation.", category: "robotics", tags: ["HRI", "Robotic Surgery", "Robotic Welding"] },
+        { title: "MCU & Edge Hardware", badge: "RP2040 · ESP32", desc: "Arduino, PIO RGB & sensor I/O", detail: "Authors zero-dependency C++ firmware libraries for RP2040 hardware PIO state machines, ESP32 nodes, analog sticks, and real-time hardware alerts.", category: "robotics", tags: ["Arduino / IDE", "ESP32", "RP2040 PIO"] },
+        { title: "Serial Buses & Displays", badge: "UART · I2C", desc: "OLED, CDC & HID decks", detail: "Engineers typed UART framing bridges, buffered SSD1306 I2C OLED renderers, and multi-gesture USB CDC/HID macropad firmware.", category: "robotics", tags: ["C / C++", "Esprit", "ESP"] },
+        { title: "Godot 4 & GDScript", badge: "Game Dev", desc: "3D engines, BSP & RL agents", detail: "Builds real-time 3D worlds and pure-GDScript deep reinforcement learning environments inside Godot 4 with synced telemetry windows.", category: "robotics", tags: ["Godot 4", "GDScript", "Game Dev", "Game Programming"] },
+        { title: "Game Design & QA", badge: "Mechanics", desc: "Casual/mobile loops & testing", detail: "Designs responsive gameplay mechanics, casual and mobile game loops, procedural aesthetics, and structured playtest QA workflows.", category: "robotics", tags: ["Game Design", "Mechanics & Art", "Mobile & Casual Games", "Game Testing"] }
       ],
-      skills: ["Rust","Python","C / C++","GDScript","GLSL / OpenGL","Wayland","FastMCP / CDP","Post-Quantum Crypto","Real-Time DSP","ROS & Robotics","ESP32 / RP2040","Scikit-Learn","Flask","Godot 4","Prompt Engineering"],
+      skills: [
+        "Artificial Intelligence (AI)","Prompt Engineering","Technical Research","Debugging","Alexa Skills Kit (ASK)","Automation","Test Automation Tools",
+        "Full-Stack Dev","Back-End Web","UI / Mobile Design","Python","Rust","C / C++","Flask","Scikit-Learn","Pandas","Tkinter",
+        "ROS","Robotics","Robot Control","HRI","Robotic Surgery","Robotic Welding","Arduino / IDE","ESP32","RP2040 PIO",
+        "Post-Quantum Crypto","Real-Time DSP","Wayland / OpenGL","FastMCP / CDP","Godot 4","GDScript","Game Design","Mechanics & Art","Mobile & Casual Games","Game Testing"
+      ],
       links: [
         { label: "GitHub", href: "https://github.com/Vikalp-Sharma/", title: "Vikalp-Sharma on GitHub" },
         { label: "LinkedIn", href: "https://www.linkedin.com/in/vikalp-sharma-170ba5356/", title: "Vikalp Sharma on LinkedIn" },
@@ -968,20 +974,6 @@
         { label: "Organisation", href: "https://github.com/Vikalp-SMXF/", title: "Vikalp-SMXF Organisation" },
         { label: "Email", href: "mailto:m4xcyan@gmail.com", title: "Email m4xcyan@gmail.com" }
       ]
-    };
-
-    const SKILL_KEYWORDS = {
-      "Rust": ["rust"],
-      "Python": ["python", "py", "fastmcp", "mfcc"],
-      "C / C++": ["pure c", "c++", "uart", "oled", "pio", "analog", "hid"],
-      "GDScript": ["gdscript", "godot"],
-      "GLSL / OpenGL": ["dsp", "conformer", "3d"],
-      "Wayland": ["wayland"],
-      "FastMCP / CDP": ["fastmcp", "cdp"],
-      "Post-Quantum Crypto": ["pqc"],
-      "Real-Time DSP": ["dsp"],
-      "ESP32 / RP2040": ["rp2040", "uart", "oled", "analog", "hid", "serial"],
-      "Godot 4": ["godot"]
     };
 
     const isLight = () => {
@@ -1008,10 +1000,10 @@
     function applySkillHighlight(skill) {
       activeSkill = activeSkill === skill ? null : skill;
       document.querySelectorAll(".skill-pill").forEach((p) => p.classList.toggle("active", activeSkill === p.textContent));
-      const kws = activeSkill ? (SKILL_KEYWORDS[activeSkill] || [activeSkill.toLowerCase()]) : null;
+      const needle = activeSkill ? activeSkill.toLowerCase() : null;
       document.querySelectorAll(".proj-tile, .mcu-tile").forEach((tile) => {
-        const hay = (tile.textContent || "").toLowerCase();
-        tile.classList.toggle("highlighted", kws ? kws.some((k) => hay.includes(k)) : false);
+        const hay = `${tile.textContent || ""} ${tile.dataset.tags || ""}`.toLowerCase();
+        tile.classList.toggle("highlighted", needle ? hay.includes(needle) : false);
       });
       updateFilterResetBtn();
     }
@@ -1026,16 +1018,16 @@
       updateFilterResetBtn();
     });
 
-    // Project modal inspector
+    // Skill capability detail modal
     const modal = document.getElementById("projectModal");
-    function openProjectModal(proj) {
-      document.getElementById("modalTitle").textContent = proj.name;
-      document.getElementById("modalLang").textContent = proj.lang;
-      document.getElementById("modalDesc").textContent = proj.full_desc || proj.desc;
-      document.getElementById("modalSize").textContent = proj.kb ? (proj.kb >= 1024 ? `${(proj.kb / 1024).toFixed(1)} MB` : `${proj.kb} KB`) : "—";
-      document.getElementById("modalStars").textContent = String(proj.stars ?? 0);
-      document.getElementById("modalCat").textContent = proj.category.toUpperCase();
-      document.getElementById("modalLink").href = proj.url;
+    function openCapabilityModal(cap) {
+      document.getElementById("modalTitle").textContent = cap.title;
+      document.getElementById("modalLang").textContent = cap.badge;
+      document.getElementById("modalDesc").textContent = cap.detail || cap.desc;
+      document.getElementById("modalCat").textContent = cap.category.toUpperCase();
+      document.getElementById("modalSize").textContent = (cap.tags || []).slice(0, 2).join(" · ") || cap.badge;
+      document.getElementById("modalStars").textContent = "Applied R&D";
+      document.getElementById("modalLink").href = "https://github.com/Vikalp-Sharma/";
       modal.classList.add("open");
     }
     document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("open"));
@@ -1080,8 +1072,8 @@
       document.getElementById("heroName").textContent = data.identity.name;
       document.getElementById("roleText").textContent = data.identity.role;
       document.getElementById("themeLabel").textContent = isLight() ? "THEME: LIGHT" : "THEME: DARK";
-      document.getElementById("langStatsPill").textContent = `50 SKILLS · ${data.stats.language_count} LANGS`;
-      document.getElementById("fpMeta").textContent = `${data.stats.repo_count} REPOS · ${mb} · ${data.stats.language_count} LANGS`;
+      document.getElementById("langStatsPill").textContent = `DA-TA · 50 SKILLS · ${data.stats.language_count} LANGS`;
+      document.getElementById("fpMeta").textContent = `${mb} · ${data.stats.language_count} LANGS`;
       document.getElementById("metaOrg").textContent = data.identity.org;
       document.getElementById("metaFocus").textContent = data.identity.focus;
       const mailEl = document.getElementById("metaMail");
@@ -1128,40 +1120,30 @@
       aiGrid.innerHTML = "";
       mcuGrid.innerHTML = "";
 
-      data.projects.forEach((p) => {
-        if (p.category === "embedded") {
-          const a = document.createElement("a");
-          a.className = "mcu-tile";
-          a.setAttribute("data-float", "mcu");
-          a.href = p.url;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.innerHTML = `<span class="mcu-name"><span class="fp-dot" style="background:var(--emerald)"></span>${p.name}</span><span class="mcu-role">${p.desc}</span>`;
-          a.addEventListener("click", (e) => {
-            if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
-              e.preventDefault();
-              openProjectModal(p);
-            }
-          });
-          mcuGrid.appendChild(a);
+      (data.capabilities || []).forEach((cap) => {
+        if (cap.category === "robotics") {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mcu-tile";
+          btn.setAttribute("data-float", "mcu");
+          btn.dataset.tags = (cap.tags || []).join(" ");
+          btn.style.textAlign = "left";
+          btn.innerHTML = `<span class="mcu-name"><span class="fp-dot" style="background:var(--emerald)"></span>${cap.title}</span><span class="mcu-role">${cap.desc}</span>`;
+          btn.addEventListener("click", () => openCapabilityModal(cap));
+          mcuGrid.appendChild(btn);
         } else {
-          const isSys = p.category === "systems";
+          const isSys = cap.category === "systems";
           const col = isSys ? "var(--accent)" : "var(--violet)";
           const bg = isSys ? "rgba(56,189,248,0.12)" : "rgba(167,139,250,0.12)";
-          const a = document.createElement("a");
-          a.className = "proj-tile";
-          a.setAttribute("data-float", "tile");
-          a.href = p.url;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.innerHTML = `<div class="proj-top"><span class="proj-name-wrap"><span class="proj-name">${p.name}</span><span class="proj-arrow">↗</span></span><span class="proj-lang" style="color:${col};background:${bg};">${p.lang}</span></div><div class="proj-desc">${p.desc}</div>`;
-          a.addEventListener("click", (e) => {
-            if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
-              e.preventDefault();
-              openProjectModal(p);
-            }
-          });
-          (isSys ? sysGrid : aiGrid).appendChild(a);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "proj-tile";
+          btn.setAttribute("data-float", "tile");
+          btn.dataset.tags = (cap.tags || []).join(" ");
+          btn.style.textAlign = "left";
+          btn.innerHTML = `<div class="proj-top"><span class="proj-name-wrap"><span class="proj-name">${cap.title}</span><span class="proj-arrow">↗</span></span><span class="proj-lang" style="color:${col};background:${bg};">${cap.badge}</span></div><div class="proj-desc">${cap.desc}</div>`;
+          btn.addEventListener("click", () => openCapabilityModal(cap));
+          (isSys ? sysGrid : aiGrid).appendChild(btn);
         }
       });
 
@@ -1397,8 +1379,8 @@
         currentData = json;
         // Update live metrics in-place without tearing down hovered DOM nodes
         const mb = (json.stats.total_bytes / 1e6).toFixed(2) + " MB";
-        document.getElementById("langStatsPill").textContent = `50 SKILLS · ${json.stats.language_count} LANGS`;
-        document.getElementById("fpMeta").textContent = `${json.stats.repo_count} REPOS · ${mb} · ${json.stats.language_count} LANGS`;
+        document.getElementById("langStatsPill").textContent = `DA-TA · 50 SKILLS · ${json.stats.language_count} LANGS`;
+        document.getElementById("fpMeta").textContent = `${mb} · ${json.stats.language_count} LANGS`;
       })
       .catch(() => {});
   </script>

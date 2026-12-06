@@ -28,90 +28,239 @@ FONT_MONO = (
 
 # Verified GitHub baseline (refreshed dynamically when --fetch-github is passed)
 DEFAULT_STATS = {
-    "repo_count": 20,
-    "total_bytes": 2699357,
+    "repo_count": 21,
+    "total_bytes": 2825233,
     "language_count": 12,
     "languages": [
-        {"name": "Python", "short": "Py", "pct": 42.0, "dark": "#38BDF8", "light": "#0284C7"},
-        {"name": "HTML/UI", "short": "HTML", "pct": 23.1, "dark": "#F472B6", "light": "#DB2777"},
-        {"name": "Rust", "short": "Rust", "pct": 18.2, "dark": "#FB923C", "light": "#EA580C"},
-        {"name": "GDScript", "short": "GD", "pct": 5.4, "dark": "#A78BFA", "light": "#6D28D9"},
-        {"name": "C/C++/GLSL", "short": "C/C++", "pct": 4.7, "dark": "#34D399", "light": "#059669"},
-        {"name": "Shell/Java/Bat", "short": "Other", "pct": 6.6, "dark": "#94A3B8", "light": "#64748B"},
+        {"name": "Python", "short": "Py", "pct": 40.4, "dark": "#38BDF8", "light": "#0284C7"},
+        {"name": "HTML/UI", "short": "HTML", "pct": 24.3, "dark": "#F472B6", "light": "#DB2777"},
+        {"name": "Rust", "short": "Rust", "pct": 17.4, "dark": "#FB923C", "light": "#EA580C"},
+        {"name": "GDScript", "short": "GD", "pct": 5.2, "dark": "#A78BFA", "light": "#6D28D9"},
+        {"name": "C/C++/GLSL", "short": "C/C++", "pct": 6.4, "dark": "#34D399", "light": "#059669"},
+        {"name": "Shell/Java/Bat", "short": "Other", "pct": 6.4, "dark": "#94A3B8", "light": "#64748B"},
     ],
 }
 
 FOCUS_TICKER = [
-    "ORTHO-EKR · forbid(unsafe_code) PQC",
-    "Mx5ic v2 · 6-Band Wiener ANC + DSP",
-    "DarkMaxxer · Local Rust 70B+ IDE",
-    "MXCP · 441-Tool Semantic CDP MCP",
-    "HdnS & MAIX · 3D RL + 57-Ch Lab",
+    "Systems · Rust, PQC & Audio DSP",
+    "AI · LLMs, Prompt Eng & FastMCP",
+    "Robotics · ROS, HRI & RP2040",
+    "Web & 3D · Flask, UI & Godot 4",
 ]
 
 WHOAMI_ROWS = [
     (
-        "Systems, PQC & Audio DSP",
-        "Rust, Pure-C Wayland, OpenGL 3.3 & Wiener ANC",
+        "Research & Systems Engineering",
+        "Rust, Pure-C Wayland, PQC & Real-Time DSP",
         "#38BDF8",
         "#0284C7",
         "systems",
     ),
     (
-        "Local AI, MCP & RL Agents",
-        "441-tool CDP server, GGUF IDE & GDScript DQNs",
+        "Applied AI, Agents & Automation",
+        "Local LLMs, Prompt Eng, FastMCP & Deep RL",
         "#818CF8",
         "#4F46E5",
         "ai",
     ),
     (
-        "Embedded & Edge Hardware",
-        "RP2040 PIO, ESP32, SSD1306 & Serial Buses",
+        "Robotics, Hardware & Game Dev",
+        "ROS, HRI, RP2040/ESP32, Godot 4 & Full-Stack",
         "#34D399",
         "#059669",
-        "embedded",
+        "robotics",
     ),
 ]
 
-SYSTEM_PROJECTS = [
-    ("ORTHO-EKR", "Rust", "5-layer PQC ratchet · forbid(unsafe_code)", "https://github.com/Vikalp-Sharma/ORTHO-EKR"),
-    ("Mx5ic v2", "Rust", "Zero-alloc RT DSP · 0.58B Conformer", "https://github.com/Vikalp-Sharma/Mx5ic"),
-    ("DarkMaxxer 2.0", "Rust + Py", "Local AI IDE · 70B+ GGUF / AirLLM", "https://github.com/Vikalp-Sharma/DarkMaxxer"),
-    ("MaxPaper", "Pure C", "Wayland wlr-layer-shell video daemon", "https://github.com/Vikalp-Sharma/MaxPaper"),
+SKILL_DOMAINS = [
+    (
+        "AI, Research & Automation",
+        "AI · MCP",
+        "Prompt Eng, LLMs, CDP & Test Automation",
+    ),
+    (
+        "Robotics & Embedded IoT",
+        "ROS · MCU",
+        "ROS Control, HRI, Surgery & RP2040/ESP32",
+    ),
+    (
+        "Full-Stack, Web & UI/UX",
+        "Web · UI",
+        "Python, Flask, Back-End & Mobile UI/UX",
+    ),
+    (
+        "Game Dev & Interactive 3D",
+        "Godot 4",
+        "GDScript, 3D Mechanics, OpenGL & Mobile",
+    ),
 ]
 
-AI_PROJECTS = [
-    ("MXCP", "Python", "FastMCP 2.0 · 441 semantic CDP tools", "https://github.com/Vikalp-Sharma/MXCP"),
-    ("MAIX", "HTML / JS", "57-chapter AI, RL & Voice lab academy", "https://github.com/Vikalp-Sharma/MAIX"),
-    ("HdnS", "GDScript", "Godot 4 tri-window 3D multi-agent DQN", "https://github.com/Vikalp-Sharma/HdnS"),
-    ("AIT", "Python", "Offline MFCC audio, gesture & text ML", "https://github.com/Vikalp-Sharma/AIT"),
-]
-
-EMBEDDED_MODULES = [
-    ("EX20", "UART Bridge", "https://github.com/Vikalp-Sharma/EX20"),
-    ("Olesm", "SSD1306 OLED", "https://github.com/Vikalp-Sharma/Olesm"),
-    ("NPXLM", "RP2040 PIO RGB", "https://github.com/Vikalp-Sharma/NPXLM"),
-    ("Maxstick", "Analog Stick", "https://github.com/Vikalp-Sharma/Maxstick"),
-    ("MexDex", "Macropad HID", "https://github.com/Vikalp-Sharma/MexDex"),
-    ("PyAlert", "Serial Alerts", "https://github.com/Vikalp-Sharma/PyAlert"),
+SKILL_CAPABILITIES = [
+    {
+        "title": "Memory-Safe Systems",
+        "badge": "Rust / C",
+        "desc": "Zero-unsafe systems engineering, Wayland daemons & low-overhead OS tooling.",
+        "detail": "Architects memory-safe native runtimes, Linux Wayland layer-shell compositing services, and cross-platform performance optimizers across Windows and Fedora/Arch/Debian.",
+        "category": "systems",
+        "tags": ["Rust", "C / C++", "Wayland", "Debugging"],
+    },
+    {
+        "title": "Post-Quantum Security",
+        "badge": "Crypto",
+        "desc": "Multi-layer keychains, forward ratchets & verification test harnesses.",
+        "detail": "Designs hybrid orthogonal post-quantum key exchange and continuous ratcheting primitives built without unsafe memory blocks and backed by security benchmarks.",
+        "category": "systems",
+        "tags": ["Post-Quantum Crypto", "Rust", "Technical Research"],
+    },
+    {
+        "title": "Real-Time Audio DSP",
+        "badge": "Audio",
+        "desc": "Zero-alloc signal pipelines, 6-band Wiener ANC & neural audio enhancement.",
+        "detail": "Builds low-latency audio graphs featuring multiband adaptive noise cancellation, MFCC acoustic feature extraction, and neural spatial processing.",
+        "category": "systems",
+        "tags": ["Real-Time DSP", "Rust", "Python"],
+    },
+    {
+        "title": "Graphics & OS Tuning",
+        "badge": "OpenGL",
+        "desc": "GLSL shaders, desktop compositors & non-destructive latency tuning.",
+        "detail": "Develops GPU-accelerated visualizers, custom desktop shells, and safe kernel/network/scheduler optimization workflows keeping OS security intact.",
+        "category": "systems",
+        "tags": ["GLSL / OpenGL", "Wayland", "C / C++"],
+    },
+    {
+        "title": "AI & Prompt Engineering",
+        "badge": "LLM / R&D",
+        "desc": "CloudTale R&D, local 70B+ inference, structured prompts & model evals.",
+        "detail": "Conducts applied AI research at CloudTale, engineering deterministic prompt pipelines, offline local model orchestration, and multi-step agent reasoning workflows.",
+        "category": "ai",
+        "tags": ["Artificial Intelligence (AI)", "Prompt Engineering", "Technical Research"],
+    },
+    {
+        "title": "Automation & Test Tooling",
+        "badge": "FastMCP",
+        "desc": "Semantic DOM control, Chrome DevTools Protocol & automated QA runners.",
+        "detail": "Builds programmatic browser, storage, network, and desktop automation suites with structured tool schemas and automated test verification harnesses.",
+        "category": "ai",
+        "tags": ["FastMCP / CDP", "Automation", "Test Automation Tools"],
+    },
+    {
+        "title": "ML, Voice & Vision",
+        "badge": "Scikit / ASK",
+        "desc": "Scikit-Learn, Pandas, OpenCV vision, TF-IDF NLP & Alexa Skills Kit.",
+        "detail": "Trains lightweight tabular, speech (MFCC), and computer-vision classifiers alongside voice interaction skills via Alexa Skills Kit (ASK).",
+        "category": "ai",
+        "tags": ["Scikit-Learn", "Pandas", "Alexa Skills Kit (ASK)", "Python"],
+    },
+    {
+        "title": "Full-Stack & Mobile UI",
+        "badge": "Web · UX",
+        "desc": "Python Flask backends, Tkinter desktop apps & responsive UI/mobile systems.",
+        "detail": "Designs high-craft interactive interfaces, Flask REST services, desktop utilities, and responsive multi-screen layouts calibrated for both dark and light themes.",
+        "category": "robotics",
+        "tags": ["Full-Stack Dev", "Back-End Web", "Flask", "UI / Mobile Design", "Tkinter"],
+    },
+    {
+        "title": "ROS & Robot Control",
+        "badge": "Robotics",
+        "desc": "Kinematic pipelines, autonomy & telemetry",
+        "detail": "Implements ROS nodes, closed-loop robot control pipelines, and sensor-fusion telemetry across physical and simulated robotic platforms.",
+        "category": "robotics",
+        "tags": ["ROS", "Robotics", "Robot Control"],
+    },
+    {
+        "title": "HRI & Specialized Bots",
+        "badge": "Applied",
+        "desc": "Human-robot UX, surgical & welding",
+        "detail": "Explores safe human-robot interaction patterns alongside specialized industrial concepts including robotic welding and precision surgical actuation.",
+        "category": "robotics",
+        "tags": ["HRI", "Robotic Surgery", "Robotic Welding"],
+    },
+    {
+        "title": "MCU & Edge Hardware",
+        "badge": "RP2040 · ESP32",
+        "desc": "Arduino, PIO RGB & sensor I/O",
+        "detail": "Authors zero-dependency C++ firmware libraries for RP2040 hardware PIO state machines, ESP32 nodes, analog sticks, and real-time hardware alerts.",
+        "category": "robotics",
+        "tags": ["Arduino / IDE", "ESP32", "RP2040 PIO"],
+    },
+    {
+        "title": "Serial Buses & Displays",
+        "badge": "UART · I2C",
+        "desc": "OLED graphics, CDC & HID decks",
+        "detail": "Engineers typed UART framing bridges, buffered SSD1306 I2C OLED renderers, and multi-gesture USB CDC/HID macropad firmware.",
+        "category": "robotics",
+        "tags": ["C / C++", "Esprit", "ESP"],
+    },
+    {
+        "title": "Godot 4 & GDScript",
+        "badge": "Game Dev",
+        "desc": "3D engines, BSP maps & RL agents",
+        "detail": "Builds real-time 3D worlds and pure-GDScript deep reinforcement learning environments inside Godot 4 with synced telemetry windows.",
+        "category": "robotics",
+        "tags": ["Godot 4", "GDScript", "Game Dev", "Game Programming"],
+    },
+    {
+        "title": "Game Design & QA",
+        "badge": "Mechanics",
+        "desc": "Casual/mobile loops, art & testing",
+        "detail": "Designs responsive gameplay mechanics, casual and mobile game loops, procedural aesthetics, and structured playtest QA workflows.",
+        "category": "robotics",
+        "tags": ["Game Design", "Mechanics & Art", "Mobile Games", "Casual Games", "Game Testing"],
+    },
 ]
 
 CORE_SKILLS = [
+    "Artificial Intelligence (AI)",
+    "Prompt Engineering",
+    "Technical Research",
+    "Debugging",
+    "Alexa Skills Kit (ASK)",
+    "Automation",
+    "Test Automation Tools",
+    "Full-Stack Dev",
+    "Back-End Web",
+    "UI / Mobile Design",
+    "Python",
+    "Rust",
+    "C / C++",
+    "Flask",
+    "Scikit-Learn",
+    "Pandas",
+    "Tkinter",
+    "ROS",
+    "Robotics",
+    "Robot Control",
+    "HRI",
+    "Robotic Surgery",
+    "Robotic Welding",
+    "Arduino / IDE",
+    "ESP32",
+    "RP2040 PIO",
+    "Post-Quantum Crypto",
+    "Real-Time DSP",
+    "Wayland / OpenGL",
+    "FastMCP / CDP",
+    "Godot 4",
+    "GDScript",
+    "Game Design",
+    "Mechanics & Art",
+    "Mobile & Casual Games",
+    "Game Testing",
+]
+
+HERO_PILL_SKILLS = [
     "Rust",
     "Python",
     "C / C++",
-    "GDScript",
-    "GLSL / OpenGL",
-    "Wayland",
-    "FastMCP / CDP",
+    "Prompt Eng",
+    "ROS & HRI",
     "Post-Quantum Crypto",
-    "Real-Time DSP",
-    "ROS & Robotics",
-    "ESP32 / RP2040",
-    "Scikit-Learn",
-    "Flask",
+    "Audio DSP",
+    "ESP32 / PIO",
+    "Alexa Skills Kit",
+    "Flask & UI",
     "Godot 4",
-    "Prompt Engineering",
 ]
 
 BUTTONS = [
@@ -181,8 +330,8 @@ BUTTONS = [
     },
     {
         "file": "btn-live.svg",
-        "label": "Interactive UI",
-        "title": "Launch Cursor-Reactive Interactive UI",
+        "label": "Da-Ta",
+        "title": "Launch Da-Ta Interactive Showcase",
         "href": "https://vikalp-sharma.github.io/Vikalp-Sharma/",
         "icon": (
             '<polygon points="4,2 14,8 4,14" fill="none" stroke="currentColor" '
@@ -500,8 +649,6 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
     inner_pad = 20
 
     ds_attr = ' filter="url(#ds)"' if t.use_shadow else ""
-    mb_str = f"{stats['total_bytes'] / 1_000_000:.2f} MB"
-    badge_repos_text = f"{stats['repo_count']} REPOS · {mb_str}"
 
     role_text = "Researcher at CloudTale"
     role_w = max(224.0, round(widths["role"] + 48.0, 1))
@@ -510,9 +657,9 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
 
     # Minimal 3-card right stack: 164 + 14 + 114 + 14 + 110 = 416px (y=80..496)
     card_specs = [
-        {"y": 80,  "h": 164, "title": "Selected Systems",       "tag": "4 Flagship",              "icon": "shield", "dark": "#38BDF8", "light": "#0284C7", "begin": "0.0s", "slot": 0},
-        {"y": 258, "h": 114, "title": "Codebase & Languages",   "tag": badge_repos_text,        "icon": "spark",  "dark": "#A78BFA", "light": "#6D28D9", "begin": "1.2s", "slot": 1},
-        {"y": 386, "h": 110, "title": "Core Engineering Stack", "tag": f"{stats['language_count']} Languages", "icon": "layers", "dark": "#34D399", "light": "#059669", "begin": "2.4s", "slot": 2},
+        {"y": 80,  "h": 164, "title": "Engineering & Other Skills", "tag": "4 Domains",                       "icon": "shield", "dark": "#38BDF8", "light": "#0284C7", "begin": "0.0s", "slot": 0},
+        {"y": 258, "h": 114, "title": "Codebase & Languages",       "tag": f"{stats['language_count']} Languages", "icon": "spark",  "dark": "#A78BFA", "light": "#6D28D9", "begin": "1.2s", "slot": 1},
+        {"y": 386, "h": 110, "title": "Technical Skill Matrix",     "tag": "50 Verified Skills",              "icon": "layers", "dark": "#34D399", "light": "#059669", "begin": "2.4s", "slot": 2},
     ]
 
     card_clips = []
@@ -567,36 +714,30 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
     {body_svg}
   </g>'''
 
-    # Card 1: 4 spacious flagship tiles in a 2x2 grid
-    minimal_projects = [
-        ("ORTHO-EKR", "Rust", "5-Layer Post-Quantum Keychain"),
-        ("Mx5ic v2", "Rust", "Real-Time Wiener ANC & DSP"),
-        ("MXCP", "Python", "441-Tool Semantic Browser MCP"),
-        ("DarkMaxxer", "Rust", "Local 70B+ Agentic AI IDE"),
-    ]
+    # Card 1: 4 spacious multidisciplinary skill domain tiles in a 2x2 grid
     tile_gap = 12.0
     tile_w = (cw - 2 * inner_pad - tile_gap) / 2.0  # 302px
     tile_h = 47.0
     sys_accent = "#38BDF8" if t.name == "dark" else "#0284C7"
-    proj_tiles_svg = []
-    for idx, (name, lang, desc) in enumerate(minimal_projects):
+    skill_tiles_svg = []
+    for idx, (name, badge, desc) in enumerate(SKILL_DOMAINS):
         col, row = idx % 2, idx // 2
         tx = cx + inner_pad + col * (tile_w + tile_gap)
         ty = 124.0 + row * (tile_h + 10.0)
-        lw = round(widths[f"plang:{lang}"] + 16.0, 1)
+        lw = round(widths[f"plang:{badge}"] + 16.0, 1)
         lx = tx + tile_w - 11.0 - lw
-        proj_tiles_svg.append(
+        skill_tiles_svg.append(
             f'<g class="hover-tile">'
             f'<rect x="{tx + 1:.1f}" y="{ty + 2.5:.1f}" width="{tile_w:.1f}" height="{tile_h:.1f}" rx="9.5" fill="#000000" fill-opacity="{"0.26" if t.name == "dark" else "0.05"}"/>'
             f'<rect class="tile-bg" x="{tx:.1f}" y="{ty:.1f}" width="{tile_w:.1f}" height="{tile_h:.1f}" rx="9.5" fill="{t.tile_bg}" fill-opacity="{t.tile_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.7"/>'
             f'<line x1="{tx + 12:.1f}" y1="{ty + 0.7:.1f}" x2="{tx + tile_w - 12:.1f}" y2="{ty + 0.7:.1f}" stroke="#FFFFFF" stroke-opacity="{t.specular_op}" stroke-width="0.6" stroke-linecap="round"/>'
-            f'<text x="{tx + 13:.1f}" y="{ty + 19.5:.1f}" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="12.4" font-weight="700">{html.escape(name)}</text>'
+            f'<text x="{tx + 13:.1f}" y="{ty + 19.5:.1f}" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="12.2" font-weight="700">{html.escape(name)}</text>'
             f'<rect x="{lx:.1f}" y="{ty + 7.5:.1f}" width="{lw:.1f}" height="16" rx="8" fill="{sys_accent}" fill-opacity="0.13" stroke="{sys_accent}" stroke-opacity="0.32" stroke-width="0.6"/>'
-            f'<text x="{lx + lw / 2:.1f}" y="{ty + 18.4:.1f}" text-anchor="middle" fill="{sys_accent}" font-family="{FONT_MONO}" font-size="9.2" font-weight="600">{html.escape(lang)}</text>'
-            f'<text x="{tx + 13:.1f}" y="{ty + 36.5:.1f}" fill="{t.text_lo}" font-family="{FONT_SANS}" font-size="10.8" font-weight="500">{html.escape(desc)}</text>'
+            f'<text x="{lx + lw / 2:.1f}" y="{ty + 18.4:.1f}" text-anchor="middle" fill="{sys_accent}" font-family="{FONT_MONO}" font-size="9.2" font-weight="600">{html.escape(badge)}</text>'
+            f'<text x="{tx + 13:.1f}" y="{ty + 36.5:.1f}" fill="{t.text_lo}" font-family="{FONT_SANS}" font-size="10.4" font-weight="500">{html.escape(desc)}</text>'
             f'</g>'
         )
-    cards_svg.append(card_shell(1, card_specs[0], "".join(proj_tiles_svg)))
+    cards_svg.append(card_shell(1, card_specs[0], "".join(skill_tiles_svg)))
 
     # Card 2: Spacious single-row Language Footprint Bar + top 5 chips
     bar_x, bar_y, bar_w, bar_h = float(cx + inner_pad), 308.0, float(cw - 2 * inner_pad), 10.0
@@ -629,9 +770,8 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
     )
     cards_svg.append(card_shell(2, card_specs[1], card2_body))
 
-    # Card 3: 9 crisp, generously padded stack pills across 2 rows
-    minimal_skills = ["Rust", "Python", "C / C++", "GDScript", "Wayland", "OpenGL", "FastMCP", "ESP32 / RP2040", "Godot 4"]
-    skill_rows = pack_pills(minimal_skills, widths, "mskill", cw - 2 * inner_pad, pad_x=22.0, gap=8.0)
+    # Card 3: Crisp, generously padded extended skill pills across 2 rows
+    skill_rows = pack_pills(HERO_PILL_SKILLS, widths, "mskill", cw - 2 * inner_pad, pad_x=20.0, gap=8.0)
     assert len(skill_rows) <= 2, f"Minimal skills wrapped to {len(skill_rows)} rows"
     skill_out = []
     for r_idx, row in enumerate(skill_rows):
@@ -642,19 +782,14 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
                 f'<g class="hover-pill">'
                 f'<rect class="pill-bg" x="{px:.1f}" y="{py:.1f}" width="{pw:.1f}" height="24" rx="12" '
                 f'fill="{t.pill_bg}" fill-opacity="{t.pill_op}" stroke="{t.border}" stroke-opacity="{t.border_op}" stroke-width="0.75"/>'
-                f'<text x="{px + pw / 2:.1f}" y="{py + 15.8:.1f}" text-anchor="middle" fill="{t.text_pill}" font-family="{FONT_SANS}" font-size="11.2" font-weight="500">{html.escape(s_name)}</text>'
+                f'<text x="{px + pw / 2:.1f}" y="{py + 15.8:.1f}" text-anchor="middle" fill="{t.text_pill}" font-family="{FONT_SANS}" font-size="11.0" font-weight="500">{html.escape(s_name)}</text>'
                 f'</g>'
             )
             px += pw + 8.0
     cards_svg.append(card_shell(3, card_specs[2], "".join(skill_out)))
 
     # Minimal 4-item vertical slot ticker (16s loop -> 4s per item)
-    minimal_ticker = [
-        "ORTHO-EKR · Post-Quantum Rust",
-        "Mx5ic v2 · Real-Time Audio DSP",
-        "MXCP · 441-Tool Browser MCP",
-        "DarkMaxxer · Local 70B+ IDE",
-    ]
+    minimal_ticker = FOCUS_TICKER
     ticker_items = []
     counter_items = []
     n_items = len(minimal_ticker)
@@ -686,7 +821,7 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
             f'''    <g opacity="{init_op}" transform="translate(0,{init_y})">
       <animateTransform attributeName="transform" type="translate" values="{t_vals}" keyTimes="{t_kt}" calcMode="spline" keySplines="{t_splines}" dur="16s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="{o_vals}" keyTimes="{o_kt}" calcMode="spline" keySplines="{o_splines}" dur="16s" repeatCount="indefinite"/>
-      <text x="{left_x + 44}" y="227" fill="url(#ag)" font-family="{FONT_MONO}" font-size="12.0" font-weight="600">{html.escape(item)}</text>
+      <text x="{left_x + 44}" y="227" fill="url(#ag)" font-family="{FONT_MONO}" font-size="11.5" font-weight="600">{html.escape(item)}</text>
     </g>'''
         )
         counter_items.append(
@@ -696,13 +831,8 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
         )
 
     # Spacious $ whoami rows (44px pitch)
-    minimal_whoami = [
-        ("Systems, PQC & Audio DSP", "Rust, Pure-C Wayland & Wiener ANC", "#38BDF8", "#0284C7"),
-        ("AI Tooling, MCP & 3D RL", "441-tool CDP, GGUF IDE & Godot 4", "#818CF8", "#4F46E5"),
-        ("Embedded & Firmware", "RP2040 PIO, ESP32 & SSD1306", "#34D399", "#059669"),
-    ]
     whoami_svg = []
-    for i, (title, sub, c_dark, c_light) in enumerate(minimal_whoami):
+    for i, (title, sub, c_dark, c_light, _cat) in enumerate(WHOAMI_ROWS):
         ry = 315 + i * 44
         col = c_dark if t.name == "dark" else c_light
         if i == 0:
@@ -723,12 +853,12 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
     ag0, ag1, ag2, ag3 = t.ag_stops
     b0, b1 = t.beam
     ao0, ao1, ao2 = t.aurora_op
-    w_c0 = minimal_whoami[0][2] if t.name == "dark" else minimal_whoami[0][3]
-    w_c1 = minimal_whoami[1][2] if t.name == "dark" else minimal_whoami[1][3]
-    w_c2 = minimal_whoami[2][2] if t.name == "dark" else minimal_whoami[2][3]
+    w_c0 = WHOAMI_ROWS[0][2] if t.name == "dark" else WHOAMI_ROWS[0][3]
+    w_c1 = WHOAMI_ROWS[1][2] if t.name == "dark" else WHOAMI_ROWS[1][3]
+    w_c2 = WHOAMI_ROWS[2][2] if t.name == "dark" else WHOAMI_ROWS[2][3]
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
-<title>Vikalp Sharma — Systems, AI &amp; Embedded Engineering Profile</title>
+<title>Vikalp Sharma — Research, Systems, AI &amp; Robotics Profile</title>
 <defs>
   <style>
     .hover-card, .hover-tile, .hover-pill {{ cursor: pointer; }}
@@ -781,7 +911,7 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
   {"<filter id=\"ds\" x=\"-3%\" y=\"-3%\" width=\"106%\" height=\"108%\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"4\" flood-color=\"#0F172A\" flood-opacity=\"0.055\"/></filter>" if t.use_shadow else ""}
   <clipPath id="mc"><rect width="{W}" height="{H}" rx="20"/></clipPath>
   <clipPath id="badge_clip"><rect x="{role_x:.1f}" y="160" width="{role_w:.1f}" height="28" rx="14"/></clipPath>
-  <clipPath id="ticker_clip"><rect x="{left_x + 42}" y="209" width="290" height="{slot_h}"/></clipPath>
+  <clipPath id="ticker_clip"><rect x="{left_x + 42}" y="209" width="294" height="{slot_h}"/></clipPath>
   <clipPath id="prompt_clip"><rect x="{left_x}" y="206" width="{left_w}" height="34" rx="9"/></clipPath>
   <clipPath id="bar_clip"><rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="5"/></clipPath>
   {"".join(card_clips)}
@@ -828,7 +958,7 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
     <rect x="0" y="0" width="17" height="17" rx="4.8" fill="{t.badge_bg}" fill-opacity="0.16" stroke="{t.badge_stroke}" stroke-opacity="0.42" stroke-width="0.8"/>
     <path d="M4.8 5.5 L7.8 8.5 L4.8 11.5 M8.8 11.5 H12.2" fill="none" stroke="{t.badge_fg}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="{left_x + 25}" y="94.5" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.2">SYSTEMS · AI · EMBEDDED</text>
+  <text x="{left_x + 25}" y="94.5" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.2">RESEARCH · SYSTEMS · AI · ROBOTICS</text>
   <text x="{left_x}" y="133" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="31" font-weight="700" letter-spacing="-0.4">I'm Vikalp Sharma</text>
   <rect x="{left_x}" y="143" width="268" height="3.2" rx="1.6" fill="url(#ag)" opacity="{"0.55" if t.name == "dark" else "0.22"}" filter="url(#glow)"/>
   <rect x="{left_x}" y="143" width="268" height="2.6" rx="1.3" fill="url(#ag)" opacity="0.96"/>
@@ -969,24 +1099,7 @@ def build_button_svg(btn: dict[str, str], widths: dict[str, float]) -> str:
 
 
 def build_profile_json(stats: dict[str, Any]) -> dict[str, Any]:
-    """Export unified JSON payload consumed by the cursor-reactive interactive UI."""
-    repo_meta = stats.get("repo_meta", {})
-
-    def enrich(name: str, repo_key: str, lang: str, desc: str, url: str, cat: str) -> dict[str, Any]:
-        meta = repo_meta.get(repo_key, {})
-        return {
-            "name": name,
-            "repo": repo_key,
-            "lang": lang,
-            "desc": desc,
-            "full_desc": meta.get("full_desc") or desc,
-            "stars": meta.get("stars", 0),
-            "kb": meta.get("kb", 0),
-            "pushed_at": meta.get("pushed_at", ""),
-            "url": url,
-            "category": cat,
-        }
-
+    """Export unified JSON payload consumed by the Da-Ta interactive UI."""
     clean_stats = {k: v for k, v in stats.items() if k != "repo_meta"}
     return {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -996,8 +1109,8 @@ def build_profile_json(stats: dict[str, Any]) -> dict[str, Any]:
             "org": "Vikalp-SMXF (SMXF)",
             "role": "Researcher at CloudTale",
             "mail": "m4xcyan@gmail.com",
-            "eyebrow": "SYSTEMS · CRYPTO · DSP · AI · MCU",
-            "focus": "Systems · PQC · Audio DSP · AI · MCU",
+            "eyebrow": "RESEARCH · SYSTEMS · AI · ROBOTICS",
+            "focus": "Systems · AI · Robotics · UI · Game Dev",
         },
         "stats": clean_stats,
         "ticker": FOCUS_TICKER,
@@ -1005,18 +1118,7 @@ def build_profile_json(stats: dict[str, Any]) -> dict[str, Any]:
             {"title": t, "sub": s, "dark": d, "light": l, "category": c}
             for t, s, d, l, c in WHOAMI_ROWS
         ],
-        "projects": [
-            enrich(n, u.rstrip("/").split("/")[-1], la, ds, u, "systems")
-            for n, la, ds, u in SYSTEM_PROJECTS
-        ]
-        + [
-            enrich(n, u.rstrip("/").split("/")[-1], la, ds, u, "ai")
-            for n, la, ds, u in AI_PROJECTS
-        ]
-        + [
-            enrich(n, u.rstrip("/").split("/")[-1], "C++ / MCU", ds, u, "embedded")
-            for n, ds, u in EMBEDDED_MODULES
-        ],
+        "capabilities": SKILL_CAPABILITIES,
         "skills": CORE_SKILLS,
         "links": [
             {"label": b["label"], "href": b["href"], "title": b["title"]}
@@ -1039,18 +1141,15 @@ def main() -> None:
         except Exception as exc:
             print(f"[warn] GitHub API fetch failed, using cached baseline ({exc})")
 
-    mb_str = f"{stats['total_bytes'] / 1_000_000:.2f} MB"
-    badge_repos_text = f"{stats['repo_count']} REPOS · {mb_str}"
-    minimal_skills = ["Rust", "Python", "C / C++", "GDScript", "Wayland", "OpenGL", "FastMCP", "ESP32 / RP2040", "Godot 4"]
     measure_items: list[dict[str, Any]] = [
         {"key": "role", "text": "Researcher at CloudTale", "font_family": FONT_SANS, "font_size": "12.0", "font_weight": "600"},
     ]
-    for tag in ["4 Flagship", badge_repos_text, f"{stats['language_count']} Languages"]:
+    for tag in ["4 Domains", f"{stats['language_count']} Languages", "50 Verified Skills"]:
         measure_items.append({"key": f"ctag:{tag}", "text": tag, "font_family": FONT_MONO, "font_size": "9.8", "font_weight": "600"})
-    for lang in ["Rust", "Python"]:
-        measure_items.append({"key": f"plang:{lang}", "text": lang, "font_family": FONT_MONO, "font_size": "9.2", "font_weight": "600"})
-    for sk in minimal_skills:
-        measure_items.append({"key": f"mskill:{sk}", "text": sk, "font_family": FONT_SANS, "font_size": "11.2", "font_weight": "500"})
+    for _name, badge, _desc in SKILL_DOMAINS:
+        measure_items.append({"key": f"plang:{badge}", "text": badge, "font_family": FONT_MONO, "font_size": "9.2", "font_weight": "600"})
+    for sk in HERO_PILL_SKILLS:
+        measure_items.append({"key": f"mskill:{sk}", "text": sk, "font_family": FONT_SANS, "font_size": "11.0", "font_weight": "500"})
     for b in BUTTONS:
         measure_items.append({"key": f"btn:{b['label']}", "text": b["label"], "font_family": FONT_SANS, "font_size": "13.5", "font_weight": "600"})
 
@@ -1067,7 +1166,7 @@ def main() -> None:
     (DATA_DIR / "profile.json").write_text(
         json.dumps(build_profile_json(stats), indent=2) + "\n", encoding="utf-8"
     )
-    print("Generated dark.svg, light.svg, 5 buttons, and data/profile.json.")
+    print("Generated dark.svg, light.svg, 6 buttons, and data/profile.json.")
 
 
 if __name__ == "__main__":
