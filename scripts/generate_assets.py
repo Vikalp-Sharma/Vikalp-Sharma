@@ -42,30 +42,30 @@ DEFAULT_STATS = {
 }
 
 FOCUS_TICKER = [
-    "Systems · Zero-Unsafe & Low Latency",
-    "Acoustics · Adaptive ANC & Spatial DSP",
-    "Applied AI · Local Inference & Agents",
-    "Silicon · Sensors, Buses & Tactile UI",
+    "Zero-Unsafe Logic & Offline-First R&D",
+    "Acoustic Signal Processing & Custom UI",
+    "Autonomous Agents & Semantic Tooling",
+    "Hardware Prototyping & Simulation Craft",
 ]
 
 WHOAMI_ROWS = [
     (
-        "Systems-First Builder",
-        "Memory safety, zero-bloat & offline execution",
+        "First-Principles Thinker",
+        "Zero-bloat software tuned down to the metal",
         "#38BDF8",
         "#0284C7",
         "systems",
     ),
     (
-        "Applied R&D & Toolmaker",
-        "Research-grade prototyping across AI & web",
+        "Privacy-Focused R&D",
+        "Local-first workflows running completely offline",
         "#818CF8",
         "#4F46E5",
         "ai",
     ),
     (
-        "Cross-Disciplinary Explorer",
-        "Minimalist UX bridging physical hardware & 3D",
+        "End-to-End Creator",
+        "From schematic wiring to responsive glass UIs",
         "#34D399",
         "#059669",
         "robotics",
@@ -74,24 +74,24 @@ WHOAMI_ROWS = [
 
 SKILL_DOMAINS = [
     (
-        "Systems & Cryptography",
-        "Security",
-        "Post-quantum ratchets, Wayland daemons & tuning",
+        "Cryptography & Security",
+        "PQC · Safe",
+        "Orthogonal keychains & memory-safe protocols",
     ),
     (
-        "Real-Time Audio & Graphics",
-        "DSP · GPU",
-        "Wiener ANC, neural audio & custom visualizers",
+        "Acoustics & GPU Graphics",
+        "DSP · GLSL",
+        "Adaptive Wiener ANC, neural audio & shaders",
     ),
     (
-        "AI, Automation & Voice",
-        "R&D · QA",
-        "Local inference, semantic CDP & Alexa skills",
+        "Robotics & Autonomy",
+        "ROS · HRI",
+        "Closed-loop control, surgical & welding R&D",
     ),
     (
-        "Robotics & Interactive 3D",
-        "HRI · Sim",
-        "Robot control, surgical/welding bots & 3D math",
+        "Voice & Intelligent Ops",
+        "LLMs · ASK",
+        "Prompt workflows, CDP ops & Alexa skills",
     ),
 ]
 
@@ -250,18 +250,17 @@ CORE_SKILLS = [
 ]
 
 HERO_PILL_SKILLS = [
-    "Prompt Engineering",
     "Full-Stack Dev",
+    "Back-End Web",
     "Flask",
     "UI / Mobile UX",
+    "Godot 4",
+    "Game Design",
     "Scikit-Learn",
     "Pandas",
-    "ROS",
     "ESP32 / RP2040",
-    "Godot 4",
-    "OpenGL",
     "Tkinter",
-    "Test Auto",
+    "Test Automation",
 ]
 
 BUTTONS = [
@@ -658,9 +657,9 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
 
     # Minimal 3-card right stack: 164 + 14 + 114 + 14 + 110 = 416px (y=80..496)
     card_specs = [
-        {"y": 80,  "h": 164, "title": "Multidisciplinary Craft",     "tag": "4 Pillars",                       "icon": "shield", "dark": "#38BDF8", "light": "#0284C7", "begin": "0.0s", "slot": 0},
-        {"y": 258, "h": 114, "title": "Codebase & Languages",        "tag": f"{stats['language_count']} Languages", "icon": "spark",  "dark": "#A78BFA", "light": "#6D28D9", "begin": "1.2s", "slot": 1},
-        {"y": 386, "h": 110, "title": "Other Skills & Toolkit",      "tag": "50 Verified Skills",              "icon": "layers", "dark": "#34D399", "light": "#059669", "begin": "2.4s", "slot": 2},
+        {"y": 80,  "h": 164, "title": "Applied Disciplines",    "tag": "4 Pillars",                       "icon": "shield", "dark": "#38BDF8", "light": "#0284C7", "begin": "0.0s", "slot": 0},
+        {"y": 258, "h": 114, "title": "Codebase & Languages",   "tag": f"{stats['language_count']} Languages", "icon": "spark",  "dark": "#A78BFA", "light": "#6D28D9", "begin": "1.2s", "slot": 1},
+        {"y": 386, "h": 110, "title": "Other Skills & Toolkit", "tag": "50 Verified Skills",              "icon": "layers", "dark": "#34D399", "light": "#059669", "begin": "2.4s", "slot": 2},
     ]
 
     card_clips = []
@@ -959,7 +958,7 @@ def build_hero_svg(theme: ThemePalette, widths: dict[str, float], stats: dict[st
     <rect x="0" y="0" width="17" height="17" rx="4.8" fill="{t.badge_bg}" fill-opacity="0.16" stroke="{t.badge_stroke}" stroke-opacity="0.42" stroke-width="0.8"/>
     <path d="M4.8 5.5 L7.8 8.5 L4.8 11.5 M8.8 11.5 H12.2" fill="none" stroke="{t.badge_fg}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="{left_x + 25}" y="94.5" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.2">RESEARCH · SYSTEMS · AI · ROBOTICS</text>
+  <text x="{left_x + 25}" y="94.5" fill="{t.text_lo}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.2">RESEARCHER · INVENTOR · MAKER</text>
   <text x="{left_x}" y="133" fill="{t.text_hi}" font-family="{FONT_SANS}" font-size="31" font-weight="700" letter-spacing="-0.4">I'm Vikalp Sharma</text>
   <rect x="{left_x}" y="143" width="268" height="3.2" rx="1.6" fill="url(#ag)" opacity="{"0.55" if t.name == "dark" else "0.22"}" filter="url(#glow)"/>
   <rect x="{left_x}" y="143" width="268" height="2.6" rx="1.3" fill="url(#ag)" opacity="0.96"/>
@@ -1110,8 +1109,8 @@ def build_profile_json(stats: dict[str, Any]) -> dict[str, Any]:
             "org": "Vikalp-SMXF (SMXF)",
             "role": "Researcher at CloudTale",
             "mail": "m4xcyan@gmail.com",
-            "eyebrow": "RESEARCH · SYSTEMS · AI · ROBOTICS",
-            "focus": "Systems · AI · Robotics · UI · Game Dev",
+            "eyebrow": "RESEARCHER · INVENTOR · MAKER",
+            "focus": "Crypto · DSP · AI · Robotics · UI",
         },
         "stats": clean_stats,
         "ticker": FOCUS_TICKER,

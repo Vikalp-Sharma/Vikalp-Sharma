@@ -6,8 +6,8 @@
     "org": "Vikalp-SMXF (SMXF)",
     "role": "Researcher at CloudTale",
     "mail": "m4xcyan@gmail.com",
-    "eyebrow": "RESEARCH \u00b7 SYSTEMS \u00b7 AI \u00b7 ROBOTICS",
-    "focus": "Systems \u00b7 AI \u00b7 Robotics \u00b7 UI \u00b7 Game Dev"
+    "eyebrow": "RESEARCHER \u00b7 INVENTOR \u00b7 MAKER",
+    "focus": "Crypto \u00b7 DSP \u00b7 AI \u00b7 Robotics \u00b7 UI"
   },
   "stats": {
     "repo_count": 21,
@@ -59,29 +59,29 @@
     ]
   },
   "ticker": [
-    "Systems \u00b7 Zero-Unsafe & Low Latency",
-    "Acoustics \u00b7 Adaptive ANC & Spatial DSP",
-    "Applied AI \u00b7 Local Inference & Agents",
-    "Silicon \u00b7 Sensors, Buses & Tactile UI"
+    "Zero-Unsafe Logic & Offline-First R&D",
+    "Acoustic Signal Processing & Custom UI",
+    "Autonomous Agents & Semantic Tooling",
+    "Hardware Prototyping & Simulation Craft"
   ],
   "whoami": [
     {
-      "title": "Systems-First Builder",
-      "sub": "Memory safety, zero-bloat & offline execution",
+      "title": "First-Principles Thinker",
+      "sub": "Zero-bloat software tuned down to the metal",
       "dark": "#38BDF8",
       "light": "#0284C7",
       "category": "systems"
     },
     {
-      "title": "Applied R&D & Toolmaker",
-      "sub": "Research-grade prototyping across AI & web",
+      "title": "Privacy-Focused R&D",
+      "sub": "Local-first workflows running completely offline",
       "dark": "#818CF8",
       "light": "#4F46E5",
       "category": "ai"
     },
     {
-      "title": "Cross-Disciplinary Explorer",
-      "sub": "Minimalist UX bridging physical hardware & 3D",
+      "title": "End-to-End Creator",
+      "sub": "From schematic wiring to responsive glass UIs",
       "dark": "#34D399",
       "light": "#059669",
       "category": "robotics"
