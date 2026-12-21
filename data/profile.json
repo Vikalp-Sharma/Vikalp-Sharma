@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T04:13:10Z",
+  "updated_at": "2026-12-21T20:51:18Z",
   "identity": {
     "name": "Vikalp Sharma",
     "handle": "vikalp@smxf: ~",
@@ -11,13 +11,13 @@
   },
   "stats": {
     "repo_count": 23,
-    "total_bytes": 3903539,
+    "total_bytes": 3922361,
     "language_count": 16,
     "languages": [
       {
         "name": "Python",
         "short": "Py",
-        "pct": 30.1,
+        "pct": 29.9,
         "dark": "#38BDF8",
         "light": "#0284C7"
       },
@@ -31,7 +31,7 @@
       {
         "name": "Rust",
         "short": "Rust",
-        "pct": 32.9,
+        "pct": 33.3,
         "dark": "#FB923C",
         "light": "#EA580C"
       },
@@ -45,7 +45,7 @@
       {
         "name": "C/C++/GLSL",
         "short": "C/C++",
-        "pct": 5.3,
+        "pct": 5.2,
         "dark": "#34D399",
         "light": "#059669"
       },
