@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T06:05:19Z",
+  "updated_at": "2026-12-29T19:39:33Z",
   "identity": {
     "name": "Vikalp Sharma",
     "handle": "vikalp@smxf: ~",
@@ -10,49 +10,49 @@
     "focus": "Crypto \u00b7 DSP \u00b7 AI \u00b7 Robotics \u00b7 UI"
   },
   "stats": {
-    "repo_count": 23,
-    "total_bytes": 3980351,
+    "repo_count": 24,
+    "total_bytes": 4048599,
     "language_count": 16,
     "languages": [
       {
         "name": "Python",
         "short": "Py",
-        "pct": 29.5,
+        "pct": 29.7,
         "dark": "#38BDF8",
         "light": "#0284C7"
       },
       {
         "name": "HTML/UI",
         "short": "HTML",
-        "pct": 18.9,
+        "pct": 18.6,
         "dark": "#F472B6",
         "light": "#DB2777"
       },
       {
         "name": "Rust",
         "short": "Rust",
-        "pct": 34.2,
+        "pct": 33.6,
         "dark": "#FB923C",
         "light": "#EA580C"
       },
       {
         "name": "GDScript",
         "short": "GD",
-        "pct": 5.4,
+        "pct": 5.3,
         "dark": "#A78BFA",
         "light": "#6D28D9"
       },
       {
         "name": "C/C++/GLSL",
         "short": "C/C++",
-        "pct": 5.2,
+        "pct": 5.1,
         "dark": "#34D399",
         "light": "#059669"
       },
       {
         "name": "Shell/Java/Bat",
         "short": "Other",
-        "pct": 6.8,
+        "pct": 7.7,
         "dark": "#94A3B8",
         "light": "#64748B"
       }
